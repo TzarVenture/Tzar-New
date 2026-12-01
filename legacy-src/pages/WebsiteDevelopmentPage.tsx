@@ -17,6 +17,7 @@ import { LeadCaptureForm } from '@/legacy-src/components/ui/LeadCaptureForm';
 import { LazyLoopVideo } from '@/legacy-src/components/ui/LazyLoopVideo';
 import { COMPANY } from '@/data/company';
 import { WEB_CASE_STUDIES } from '@/app/portfolio/caseStudies';
+import { MOCKUP_SLIDES, type MockupSlide } from '@/legacy-src/components/home/tech/ShowcaseMockupSection';
 import { WaveHero, DarkBackdrop, BrowserFrame, TechMark, WAVE_CURVE } from "@/app/components/brand/BrandUI";
 import { DARK_GRADIENT } from "@/app/components/brand/theme";
 import { CardIllustration, IndustryArt, type IllustrationName, type IndustryName } from "@/app/components/brand/Illustrations";
@@ -196,26 +197,8 @@ const INDUSTRIES = [
   { name: 'Books & stationery', art: 'books' as IndustryName, highlight: 'Fast search across authors' },
 ];
 
-// 5. Mobile Mockup Showcase Slides (from WebDesignMock.js)
-const MOCKUP_SLIDES = [
-  { id: 1, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-01.webp', title: 'Brand Flagship Store' },
-  { id: 2, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-02.webp', title: 'Product Catalog View' },
-  { id: 3, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-03.webp', title: 'Interactive Product Detail' },
-  { id: 4, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-04.webp', title: 'Seamless Mobile Checkout' },
-  { id: 5, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-05.webp', title: 'Modern Clean Feed' },
-  { id: 6, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-06.webp', title: 'Dynamic Brand Header' },
-  { id: 7, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-07.webp', title: 'Category Navigation' },
-  { id: 8, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-08.webp', title: 'Mobile Cart Experience' },
-  { id: 9, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-09.webp', title: 'Order Tracking Screen' },
-  { id: 10, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-10.webp', title: 'Customer Profile Page' },
-  { id: 11, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-11.webp', title: 'Filter & Search Grid' },
-  { id: 13, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-13.webp', title: 'Brand Story Showcase' },
-  { id: 14, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-14.webp', title: 'Promotion Grid Screen' },
-  { id: 15, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-15.webp', title: 'Customer Reviews Carousel' },
-  { id: 16, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-16.webp', title: 'Retention & Email Signup' },
-  { id: 17, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-17.webp', title: 'Mobile Footer & FAQs' },
-  { id: 18, img: '/optimized/assets/images/MobileShowcase/Home/Showcase-18.webp', title: 'Fast-Loading Experience' },
-];
+// 5. Mobile showcase: same 15 client screens as the home page carousel
+// (MOCKUP_SLIDES, imported from ShowcaseMockupSection).
 
 // 6. Measurable Business Benefits (from BenefitsWD.js)
 const BUSINESS_BENEFITS = [
@@ -364,16 +347,18 @@ function CountUpPrice({ value, className = '' }: { value: string; className?: st
   );
 }
 
-function PhoneSlide({ slide }: { slide: (typeof MOCKUP_SLIDES)[number] }) {
+function PhoneSlide({ slide }: { slide: MockupSlide }) {
   return (
     <figure className="flex-none w-44 sm:w-52 md:w-56">
       <div className="rounded-[26px] bg-[#0E2015] border border-[#244A2C] p-1.5">
-        <div className="relative aspect-9/18 overflow-hidden rounded-[20px] bg-[#12301A]">
-          <img src={slide.img} alt={slide.title} className="w-full h-full object-cover" decoding="async" />
+        {/* 600:1301 matches the screenshots exactly, so nothing is cropped */}
+        <div className="relative aspect-[600/1301] overflow-hidden rounded-[20px] bg-[#12301A]">
+          <img src={slide.img} alt={slide.title} className="w-full h-full object-cover object-top" decoding="async" />
         </div>
       </div>
-      <figcaption className="mt-3 text-center font-montserrat font-semibold text-xs sm:text-sm text-white/80 truncate">
-        {slide.title}
+      <figcaption className="mt-3 text-center">
+        <span className="block font-montserrat font-semibold text-xs sm:text-sm text-white/85 truncate">{slide.title}</span>
+        <span className="block mt-0.5 text-[11px] sm:text-xs text-[#B6F8DD]/60 truncate">{slide.tag}</span>
       </figcaption>
     </figure>
   );

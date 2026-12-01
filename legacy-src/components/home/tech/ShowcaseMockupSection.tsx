@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useIsOnScreen } from "./useIsOnScreen";
 
-interface MockupSlide {
+export interface MockupSlide {
   id: number;
   img: string;
   /** Optional looping clip; `img` doubles as its poster and as the still for far-off cards. */
@@ -18,7 +18,8 @@ const SHOWCASE_DIR = "/optimized/assets/images/MobileShowcase/Home";
 
 // 15 screens, each 600×1301 with an iOS status bar baked in so the
 // Dynamic Island sits over the status bar, not the site's navbar.
-const MOCKUP_SLIDES: MockupSlide[] = [
+// Also used by the Website Development page's phone marquee.
+export const MOCKUP_SLIDES: MockupSlide[] = [
   // Muted 9.6s loop of Titepo's hero video under its real header and nav (~1 MB MP4).
   { id: 1, img: `${SHOWCASE_DIR}/sc-titepo-poster.webp`, video: `${SHOWCASE_DIR}/sc-titepo-motion.mp4`, title: "Titepo", tag: "Kids store" },
   { id: 2, img: `${SHOWCASE_DIR}/sc-kaammilega-light.webp`, title: "Kaammilega", tag: "Jobs platform" },
@@ -174,7 +175,7 @@ export const ShowcaseMockupSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12">
         <div className="flex items-center justify-center text-center">
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
-            Showcase Mockup
+            Our work, on mobile
           </h2>
         </div>
       </div>
@@ -370,7 +371,7 @@ export const ShowcaseMockupSkeleton: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12">
         <div className="flex items-center justify-center text-center">
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
-            Showcase Mockup
+            Our work, on mobile
           </h2>
         </div>
       </div>

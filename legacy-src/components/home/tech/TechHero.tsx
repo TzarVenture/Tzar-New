@@ -11,6 +11,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CalendarCheck } from "@phosphor-icons/react";
 import "./TechHero.css";
 import { useIsOnScreen } from "./useIsOnScreen";
+import { useFirstInteraction } from "./useFirstInteraction";
 
 // ── SLIDE REGISTRY ────────────────────────────────────────────────────────
 const HERO_SLIDES = [
@@ -224,6 +225,8 @@ export const TechHero: React.FC = () => {
   const heroOnScreen = useIsOnScreen(heroRef);
   // Wider margin: pause the hero art loops once it is well out of view.
   const heroNear = useIsOnScreen(heroRef, "200px 0px");
+  // Looping hero art waits for the first scroll, mouse move, touch or key press.
+  const motionReady = useFirstInteraction();
 
   useEffect(() => {
     if (isDragging || !heroOnScreen) return;
@@ -284,7 +287,7 @@ export const TechHero: React.FC = () => {
   };
 
   return (
-    <section ref={heroRef} className={`tech-hero-section relative w-full${heroNear ? "" : " is-offscreen"}`}>
+    <section ref={heroRef} className={`tech-hero-section relative w-full${heroNear ? "" : " is-offscreen"}${motionReady ? "" : " motion-wait"}`}>
       {/* Edge navigation arrows (PC) */}
       <button
         onClick={handlePrev}

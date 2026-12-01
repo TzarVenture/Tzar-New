@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
    quota is small and often refuses requests. */
 
 export const runtime = "nodejs";
-export const maxDuration = 90;
+export const maxDuration = 120;
 
 const PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
 const CATEGORIES = ["performance", "seo", "accessibility", "best-practices"] as const;
@@ -129,7 +129,7 @@ export async function POST(req: Request) {
   if (process.env.PAGESPEED_API_KEY) qs.set("key", process.env.PAGESPEED_API_KEY);
 
   try {
-    const res = await fetch(`${PSI}?${qs}`, { signal: AbortSignal.timeout(85_000), cache: "no-store" });
+    const res = await fetch(`${PSI}?${qs}`, { signal: AbortSignal.timeout(115_000), cache: "no-store" });
     const data = await res.json();
     if (!res.ok || !data.lighthouseResult) {
       const msg: string = data?.error?.message ?? "";

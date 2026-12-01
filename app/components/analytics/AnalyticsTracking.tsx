@@ -22,20 +22,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       />
 
       {/* ── 02. GOOGLE ANALYTICS (GA4) ──
-          The library loads once the page is idle; the gtag() stub below is set up
-          straight away, so anything sent before then is queued and not lost. */}
-      <Script
-        strategy="lazyOnload"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
+          GA4 (GA_MEASUREMENT_ID) is loaded and configured by the GTM container
+          above, so it is not loaded again here (that downloaded gtag.js twice and
+          could count page views twice). Only the gtag() helper is defined, so
+          gtag('event', ...) calls queue on the dataLayer for GTM's GA4 to send. */}
       <Script
         id="google-analytics"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');`,
+function gtag(){dataLayer.push(arguments);}`,
         }}
       />
 

@@ -43,6 +43,23 @@ interface WebProject {
 }
 
 const WEB_PROJECTS: WebProject[] = [
+  // Newest builds first so they show in the 8-card preview.
+  {
+    id: 23,
+    title: "Kaammilega",
+    link: "https://kaammilega.com/",
+    img: "/optimized/assets/images/projects/kaammilega-devices.webp",
+    logo: "",
+    services: ["Custom Web Development", "UI/UX Strategy"],
+  },
+  {
+    id: 24,
+    title: "Veritas HR",
+    link: "https://veritashr.in/",
+    img: "/optimized/assets/images/projects/veritashr-devices.webp",
+    logo: "",
+    services: ["WordPress Website Development", "UI/UX Strategy"],
+  },
   {
     id: 1,
     title: "Apollo India",

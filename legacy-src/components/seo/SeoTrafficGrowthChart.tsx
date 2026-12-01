@@ -1,325 +1,196 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { TypewriterHeadline } from '@/legacy-src/components/ui/TypewriterHeadline';
-import {
-  ResponsiveContainer,
-  ComposedChart,
-  Bar,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Cell,
-} from 'recharts';
+/* Example 12-month SEO curve, drawn as plain SVG (no chart library).
+   Bars: keywords ranking in the top 10. Line: organic visitors a month.
+   The line draws itself once on load; pointing at a month shows its numbers. */
+
+import React, { useEffect, useState } from 'react';
 
 export interface GrowthPoint {
   month: string;
   fullMonth: string;
   visitors: number;
-  label: string;
   keywords: number;
-  keywordsLabel: string;
-  growth: string;
   milestone: string;
-  isMilestone?: boolean;
-  guaranteed?: boolean;
 }
 
-// Full 12-month data for desktop / tablet
-export const SEO_GROWTH_DATA_FULL: GrowthPoint[] = [
-  { month: 'JAN', fullMonth: 'January', visitors: 200, label: '200', keywords: 45, keywordsLabel: '45', growth: 'Baseline', milestone: 'Technical Audit & Indexing Setup' },
-  { month: 'FEB', fullMonth: 'February', visitors: 1000, label: '1,000', keywords: 180, keywordsLabel: '180', growth: '+400%', milestone: 'On-Page Architecture & Core Fixes' },
-  { month: 'MAR', fullMonth: 'March', visitors: 1500, label: '1,500', keywords: 320, keywordsLabel: '320', growth: '+50%', milestone: 'Keyword Mapping & Content Strategy' },
-  { month: 'APRIL', fullMonth: 'April', visitors: 2500, label: '2,500', keywords: 580, keywordsLabel: '580', growth: '+67%', milestone: 'Authority Link Building Initiated' },
-  { month: 'MAY', fullMonth: 'May', visitors: 3500, label: '3,500', keywords: 890, keywordsLabel: '890', growth: '+40%', milestone: 'Core Web Vitals & Speed Boost' },
-  { month: 'JUN', fullMonth: 'June', visitors: 5000, label: '5,000', keywords: 1250, keywordsLabel: '1,250', growth: '+43%', milestone: '100% Guaranteed 6-Month Result', guaranteed: true, isMilestone: true },
-  { month: 'JULY', fullMonth: 'July', visitors: 7000, label: '7,000', keywords: 1680, keywordsLabel: '1,680', growth: '+40%', milestone: 'High-Intent Keywords Rank in Top 5' },
-  { month: 'AUG', fullMonth: 'August', visitors: 8000, label: '8,000', keywords: 1950, keywordsLabel: '1,950', growth: '+14%', milestone: 'Local Pack & Map Optimization' },
-  { month: 'SEPT', fullMonth: 'September', visitors: 9000, label: '9,000', keywords: 2400, keywordsLabel: '2,400', growth: '+12%', milestone: 'Featured Snippets & Schema Win' },
-  { month: 'OCT', fullMonth: 'October', visitors: 11000, label: '11,000', keywords: 3100, keywordsLabel: '3,100', growth: '+22%', milestone: 'Multi-Page Organic Conversions' },
-  { month: 'NOV', fullMonth: 'November', visitors: 15000, label: '15,000', keywords: 3900, keywordsLabel: '3,900', growth: '+36%', milestone: 'High-Authority Content Flywheel' },
-  { month: 'DEC', fullMonth: 'December', visitors: 25000, label: '25,000', keywords: 4800, keywordsLabel: '4,800', growth: '+67%', milestone: 'Market Leadership: 25,000+ Visitors', isMilestone: true },
+export const SEO_GROWTH_DATA: GrowthPoint[] = [
+  { month: 'Jan', fullMonth: 'January', visitors: 200, keywords: 45, milestone: 'Technical audit and indexing setup' },
+  { month: 'Feb', fullMonth: 'February', visitors: 1000, keywords: 180, milestone: 'On-page structure and core fixes' },
+  { month: 'Mar', fullMonth: 'March', visitors: 1500, keywords: 320, milestone: 'Keyword mapping and content plan' },
+  { month: 'Apr', fullMonth: 'April', visitors: 2500, keywords: 580, milestone: 'Link building starts' },
+  { month: 'May', fullMonth: 'May', visitors: 3500, keywords: 890, milestone: 'Core Web Vitals and speed work' },
+  { month: 'Jun', fullMonth: 'June', visitors: 5000, keywords: 1250, milestone: 'Six-month review and new targets' },
+  { month: 'Jul', fullMonth: 'July', visitors: 7000, keywords: 1680, milestone: 'Buyer keywords reach the top five' },
+  { month: 'Aug', fullMonth: 'August', visitors: 8000, keywords: 1950, milestone: 'Local pack and map work' },
+  { month: 'Sep', fullMonth: 'September', visitors: 9000, keywords: 2400, milestone: 'Featured snippets and schema' },
+  { month: 'Oct', fullMonth: 'October', visitors: 11000, keywords: 3100, milestone: 'More pages bringing in leads' },
+  { month: 'Nov', fullMonth: 'November', visitors: 15000, keywords: 3900, milestone: 'Content starts compounding' },
+  { month: 'Dec', fullMonth: 'December', visitors: 25000, keywords: 4800, milestone: '25,000 visitors a month' },
 ];
 
-// Streamlined 5 key milestones for mobile to eliminate label collision
-export const SEO_GROWTH_DATA_MOBILE: GrowthPoint[] = [
-  { month: 'JAN', fullMonth: 'January', visitors: 200, label: '200', keywords: 45, keywordsLabel: '45', growth: 'Baseline', milestone: 'Technical Audit & Indexing Setup' },
-  { month: 'MAR', fullMonth: 'March', visitors: 1500, label: '1,500', keywords: 320, keywordsLabel: '320', growth: '+50%', milestone: 'Keyword Mapping & Content Strategy' },
-  { month: 'JUN', fullMonth: 'June', visitors: 5000, label: '5,000', keywords: 1250, keywordsLabel: '1,250', growth: '+43%', milestone: '100% Guaranteed 6-Month Result', guaranteed: true, isMilestone: true },
-  { month: 'SEPT', fullMonth: 'September', visitors: 9000, label: '9,000', keywords: 2400, keywordsLabel: '2,400', growth: '+12%', milestone: 'Featured Snippets & Schema Win' },
-  { month: 'DEC', fullMonth: 'December', visitors: 25000, label: '25,000', keywords: 4800, keywordsLabel: '4,800', growth: '+67%', milestone: 'Market Leadership: 25,000+ Visitors', isMilestone: true },
-];
+const MAX_V = 27000;
+const MAX_K = 5200;
 
-interface SeoTrafficGrowthChartProps {
-  className?: string;
+/* Two drawings: wide (640 x 300) and phone (360 x 240), so labels stay a
+   readable size instead of shrinking with the chart. */
+function geometry(W: number, H: number, L: number) {
+  const R = 10;
+  const T = 20;
+  const B = 30; // month labels
+  const PW = W - L - R;
+  const PH = H - T - B;
+  const STEP = PW / SEO_GROWTH_DATA.length;
+  const x = (i: number) => L + STEP * i + STEP / 2;
+  const yV = (v: number) => T + PH - (v / MAX_V) * PH;
+  const yK = (k: number) => T + PH - (k / MAX_K) * PH;
+  const LINE = smoothPath(SEO_GROWTH_DATA.map((p, i) => [x(i), yV(p.visitors)]));
+  return { W, H, L, R, T, B, PH, STEP, x, yV, yK, LINE };
 }
 
-// Custom Tooltip component with high z-index displaying both metrics
-const CustomTooltip = ({ active, payload }: any) => {
-  if (active && payload && payload.length) {
-    const data: GrowthPoint = payload[0].payload;
-    return (
-      <div className="relative z-50 rounded-xl bg-[#07130A]/95 border border-[#1D4224] p-3 shadow-2xl shadow-black/90 text-white min-w-50 backdrop-blur-md">
-        <div className="flex items-center justify-between gap-2 border-b border-[#1D4224]/60 pb-1.5 mb-2">
-          <span className="font-montserrat font-bold text-xs text-[#FFAE00]">
-            {data.fullMonth} ({data.month})
-          </span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1D4224] text-[#22C55E]">
-            {data.growth}
-          </span>
-        </div>
-        <div className="space-y-1.5 mb-2">
-          <div className="flex items-center justify-between gap-3 text-xs">
-            <span className="text-white/70 flex items-center gap-1.5">
-              <span className="w-2.5 h-0.5 bg-[#FFAE00] rounded-full inline-block" /> Organic Traffic:
-            </span>
-            <span className="font-montserrat font-black text-white">{data.label} <span className="text-[10px] text-white/50 font-normal">/mo</span></span>
-          </div>
-          <div className="flex items-center justify-between gap-3 text-xs">
-            <span className="text-white/70 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-xs bg-[#22C55E] inline-block" /> Ranked Keywords:
-            </span>
-            <span className="font-montserrat font-black text-[#B6F8DD]">{data.keywordsLabel}</span>
-          </div>
-        </div>
-        <div className="text-[10px] sm:text-[11px] text-white/80 font-inter pt-1.5 border-t border-white/10 leading-snug">
-          {data.milestone}
-        </div>
-      </div>
-    );
+/* Smooth line through the points (Catmull-Rom to Bezier). */
+function smoothPath(pts: [number, number][]) {
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
   }
-  return null;
-};
+  return d;
+}
 
-// Custom Dot for Line Data points
-const CustomDot = (props: any) => {
-  const { cx, cy, payload } = props;
-  const isTarget = payload?.month === 'DEC';
+const WIDE = geometry(640, 300, 44);
+const PHONE = geometry(360, 240, 32);
+const fmt = (n: number) => n.toLocaleString('en-IN');
 
-  if (isTarget) {
-    return (
-      <circle cx={cx} cy={cy} r={5} fill="#22C55E" stroke="#FFAE00" strokeWidth={2} />
-    );
-  }
-
-  return (
-    <circle cx={cx} cy={cy} r={3.5} fill="#22C55E" stroke="#09160E" strokeWidth={1.5} />
-  );
-};
-
-// Custom Label above each data point
-const CustomLabel = (props: any) => {
-  const { x, y, value } = props;
-
-  return (
-    <text
-      x={x}
-      y={y - 9}
-      fill="#FFFFFF"
-      fontSize={9}
-      fontFamily="monospace"
-      fontWeight="normal"
-      textAnchor="middle"
-      fillOpacity={0.9}
-    >
-      {value >= 1000 ? value.toLocaleString() : value}
-    </text>
-  );
-};
-
-export default function SeoTrafficGrowthChart({ className = '' }: SeoTrafficGrowthChartProps) {
-  const [mounted, setMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
+export default function SeoTrafficGrowthChart({ className = '' }: { className?: string }) {
+  const [active, setActive] = useState<number | null>(null);
+  const [narrow, setNarrow] = useState(false);
   useEffect(() => {
-    setMounted(true);
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    const mq = window.matchMedia('(max-width: 639px)');
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
   }, []);
-
-  if (!mounted) {
-    return (
-      <div className={`w-full h-60 sm:h-70 md:h-100 lg:h-120 flex items-center justify-center ${className}`}>
-        <div className="w-7 h-7 rounded-full border-2 border-[#22C55E] border-t-transparent animate-spin" />
-      </div>
-    );
-  }
-
-  const chartData = isMobile ? SEO_GROWTH_DATA_MOBILE : SEO_GROWTH_DATA_FULL;
+  const { W, H, L, R, T, B, PH, STEP, x, yV, yK, LINE } = narrow ? PHONE : WIDE;
+  const point = active === null ? null : SEO_GROWTH_DATA[active];
 
   return (
-    <div className={`w-full select-none relative ${className}`}>
-      {/* Metric Indicator Ribbon Bar */}
-      <div className="flex items-center justify-start gap-4 sm:gap-6 mb-2 px-1 text-xs font-mono">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-xs bg-linear-to-t from-[#1D4224] to-[#22C55E] inline-block border border-[#22C55E]/40" />
-          <span className="text-white/70 text-[11px]">Ranked Keywords (Top 10)</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-3 h-0.5 rounded-full bg-[#FFAE00] inline-block" />
-          <span className="text-[#FFAE00] text-[11px] font-semibold">Organic Traffic / Mo</span>
-        </div>
+    <div className={`w-full select-none ${className}`}>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-2 px-1 text-[11px]">
+        <span className="flex items-center gap-1.5 text-white/70">
+          <span className="w-2.5 h-2.5 rounded-[3px] bg-[#2E5A37] border border-[#B6F8DD]/50" /> Keywords in the top 10
+        </span>
+        <span className="flex items-center gap-1.5 text-[#FFAE00] font-semibold">
+          <span className="w-3 h-0.5 rounded-full bg-[#FFAE00]" /> Organic visitors a month
+        </span>
+        <span className="ml-auto text-white/45">Example 12-month curve</span>
       </div>
 
-      {/* 1-3 Words Heading: "Guaranteed Result" placed inside the interior of the graph with low z-index */}
-      <div className="absolute top-[22%] sm:top-[26%] left-[16%] sm:left-[20%] z-0 pointer-events-none select-none">
-        <h2 className="font-montserrat font-black text-xl sm:text-3xl lg:text-4xl text-white/90 tracking-tight uppercase">
-          <TypewriterHeadline
-            segments={[
-              { text: 'Guaranteed ' },
-              { text: 'Result', className: 'text-[#FFAE00]' },
-            ]}
-          />
-        </h2>
-      </div>
+      <div className="relative">
+        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full h-auto" role="img" aria-label="Example SEO growth: organic visitors rise from 200 to 25,000 a month over twelve months">
+          <defs>
+            <linearGradient id="sg-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#B6F8DD" />
+              <stop offset="100%" stopColor="#FFAE00" />
+            </linearGradient>
+          </defs>
 
-      {/* Responsive Composed Chart Container */}
-      <div className="w-full h-57.5 sm:h-67.5 md:h-97.5 lg:h-115">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
-            data={chartData}
-            margin={
-              isMobile
-                ? { top: 22, right: 10, left: -20, bottom: 0 }
-                : { top: 35, right: 20, left: -10, bottom: 10 }
-            }
+          {/* Grid and left scale */}
+          {[0, 7000, 14000, 21000].map((v) => (
+            <g key={v}>
+              <line x1={L} x2={W - R} y1={yV(v)} y2={yV(v)} stroke="#244A2C" strokeDasharray={v ? '3 5' : undefined} />
+              <text x={L - 8} y={yV(v) + 4} textAnchor="end" fontSize="11" fill="#8FA596">
+                {v ? `${v / 1000}k` : '0'}
+              </text>
+            </g>
+          ))}
+
+          {/* Keyword bars */}
+          {SEO_GROWTH_DATA.map((p, i) => {
+            const last = i === SEO_GROWTH_DATA.length - 1;
+            const h = T + PH - yK(p.keywords);
+            return (
+              <rect
+                key={p.month}
+                className="sg-bar"
+                style={{ animationDelay: `${i * 45}ms` }}
+                x={x(i) - STEP * 0.3}
+                y={yK(p.keywords)}
+                width={STEP * 0.6}
+                height={h}
+                rx="4"
+                fill={last ? '#FFAE00' : '#2E5A37'}
+                fillOpacity={last ? 0.85 : active === i ? 1 : 0.75}
+                stroke={last ? '#FFAE00' : '#B6F8DD'}
+                strokeOpacity={active === i ? 0.9 : 0.25}
+              />
+            );
+          })}
+
+          {/* Visitors line */}
+          <path className="sg-line" d={LINE} pathLength={1} fill="none" stroke="url(#sg-line)" strokeWidth="3.5" strokeLinecap="round" />
+          {SEO_GROWTH_DATA.map((p, i) => (
+            <circle
+              key={p.month}
+              className="sg-dot"
+              style={{ animationDelay: `${0.4 + i * 0.08}s` }}
+              cx={x(i)}
+              cy={yV(p.visitors)}
+              r={active === i ? 6 : i === SEO_GROWTH_DATA.length - 1 ? 5.5 : 3.5}
+              fill={i === SEO_GROWTH_DATA.length - 1 || active === i ? '#FFAE00' : '#B6F8DD'}
+              stroke="#0E2015"
+              strokeWidth="2"
+            />
+          ))}
+
+          {/* Month labels (every other one on small screens is handled by font scaling) */}
+          {SEO_GROWTH_DATA.map((p, i) => (
+            <text key={p.month} x={x(i)} y={H - 10} textAnchor="middle" display={narrow && i % 2 ? 'none' : undefined} fontSize="11" fontWeight="600" fill={active === i ? '#FFFFFF' : '#8FA596'}>
+              {p.month}
+            </text>
+          ))}
+
+          {/* Hover columns */}
+          {SEO_GROWTH_DATA.map((p, i) => (
+            <rect
+              key={p.month}
+              x={L + STEP * i}
+              y={T}
+              width={STEP}
+              height={PH + B}
+              fill="transparent"
+              onMouseEnter={() => setActive(i)}
+              onMouseLeave={() => setActive(null)}
+              onClick={() => setActive(i)}
+            />
+          ))}
+        </svg>
+
+        {point && active !== null && (
+          <div
+            className="pointer-events-none absolute z-10 w-52 rounded-xl bg-[#0E2015] border border-[#244A2C] p-3 text-left shadow-2xl"
+            style={{
+              left: `${(x(active) / W) * 100}%`,
+              top: `${(yV(point.visitors) / H) * 100}%`,
+              transform: `translate(${active > (narrow ? 5 : 7) ? 'calc(-100% - 12px)' : '12px'}, -50%)`,
+            }}
           >
-            <defs>
-              {/* Luminous Line Gradient */}
-              <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#1D4224" />
-                <stop offset="50%" stopColor="#22C55E" />
-                <stop offset="100%" stopColor="#FFAE00" />
-              </linearGradient>
-
-              {/* Standard Bar Gradient (Emerald / Forest Green) */}
-              <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#22C55E" stopOpacity={0.45} />
-                <stop offset="100%" stopColor="#1D4224" stopOpacity={0.15} />
-              </linearGradient>
-
-              {/* 6-Month Milestone Bar Gradient (Light Mint Accent) */}
-              <linearGradient id="mintBarGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#B6F8DD" stopOpacity={0.65} />
-                <stop offset="100%" stopColor="#1D4224" stopOpacity={0.2} />
-              </linearGradient>
-
-              {/* 12-Month Market Leadership Bar Gradient (Bright Gold Accent) */}
-              <linearGradient id="goldBarGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FFAE00" stopOpacity={0.65} />
-                <stop offset="100%" stopColor="#1D4224" stopOpacity={0.2} />
-              </linearGradient>
-
-              {/* Line Glow Filter */}
-              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2.5" result="glow" />
-                <feComposite in="SourceGraphic" in2="glow" operator="over" />
-              </filter>
-            </defs>
-
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="#1D4224"
-              opacity={0.2}
-              vertical={false}
-            />
-
-            <XAxis
-              dataKey="month"
-              stroke="#5C6860"
-              tick={{ fill: '#9CA3AF', fontSize: isMobile ? 10 : 11, fontWeight: 600 }}
-              tickLine={false}
-              axisLine={{ stroke: '#1D4224', opacity: 0.5 }}
-              dy={isMobile ? 4 : 8}
-            />
-
-            {/* Left Y-Axis for Organic Visitors */}
-            <YAxis
-              yAxisId="left"
-              stroke="#5C6860"
-              tick={{ fill: '#9CA3AF', fontSize: isMobile ? 9 : 10 }}
-              tickFormatter={(v) => (v >= 1000 ? `${v / 1000}k` : v)}
-              tickLine={false}
-              axisLine={false}
-              domain={[0, 27000]}
-              dx={-4}
-            />
-
-            {/* Right Y-Axis for Ranked Keywords */}
-            <YAxis
-              yAxisId="right"
-              orientation="right"
-              stroke="#5C6860"
-              tick={{ fill: '#B6F8DD', fontSize: isMobile ? 8 : 9, opacity: isMobile ? 0 : 0.7 }}
-              tickFormatter={(v) => (v >= 1000 ? `${v / 1000}k` : v)}
-              tickLine={false}
-              axisLine={false}
-              domain={[0, 5200]}
-              dx={4}
-              hide={isMobile}
-            />
-
-            <Tooltip
-              wrapperStyle={{ zIndex: 50, pointerEvents: 'none' }}
-              content={<CustomTooltip />}
-            />
-
-            {/* ── BAR GRAPH: KEYWORD RANKINGS IN TOP 10 ── */}
-            <Bar
-              yAxisId="right"
-              dataKey="keywords"
-              radius={[6, 6, 0, 0]}
-              maxBarSize={isMobile ? 32 : 28}
-              isAnimationActive={true}
-              animationDuration={1000}
-              animationEasing="ease-out"
-            >
-              {chartData.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={
-                    entry.month === 'DEC'
-                      ? 'url(#goldBarGradient)'
-                      : entry.month === 'JUN'
-                      ? 'url(#mintBarGradient)'
-                      : 'url(#barGradient)'
-                  }
-                  stroke={
-                    entry.month === 'DEC'
-                      ? '#FFAE00'
-                      : entry.month === 'JUN'
-                      ? '#B6F8DD'
-                      : '#22C55E'
-                  }
-                  strokeOpacity={0.4}
-                  strokeWidth={1}
-                />
-              ))}
-            </Bar>
-
-            {/* ── LINE GRAPH: ORGANIC TRAFFIC TRAJECTORY ── */}
-            <Line
-              yAxisId="left"
-              type="monotone"
-              dataKey="visitors"
-              stroke="url(#lineGradient)"
-              strokeWidth={isMobile ? 2.5 : 3.5}
-              dot={<CustomDot />}
-              activeDot={{ r: 6, fill: '#FFAE00', stroke: '#FFFFFF', strokeWidth: 2 }}
-              label={<CustomLabel />}
-              filter="url(#glow)"
-              isAnimationActive={true}
-              animationDuration={1200}
-              animationEasing="ease-out"
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
+            <p className="font-montserrat font-bold text-xs text-[#FFAE00]">{point.fullMonth}</p>
+            <p className="mt-1.5 flex justify-between text-xs text-white/70">
+              Visitors <span className="font-bold text-white">{fmt(point.visitors)}</span>
+            </p>
+            <p className="mt-1 flex justify-between text-xs text-white/70">
+              Top 10 keywords <span className="font-bold text-[#B6F8DD]">{fmt(point.keywords)}</span>
+            </p>
+            <p className="mt-2 pt-2 border-t border-[#244A2C] text-[11px] leading-snug text-white/80">{point.milestone}</p>
+          </div>
+        )}
       </div>
     </div>
   );

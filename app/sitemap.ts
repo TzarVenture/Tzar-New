@@ -15,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/services", changeFrequency: "weekly", priority: 0.9 },
     { url: "/website-development-services", changeFrequency: "weekly", priority: 0.9 },
     { url: "/search-engine-optimization-services", changeFrequency: "weekly", priority: 0.9 },
+    { url: "/seo-services-mumbai", changeFrequency: "monthly", priority: 0.8 },
+    { url: "/seo-services-dubai", changeFrequency: "monthly", priority: 0.8 },
     { url: "/graphic-designing", changeFrequency: "weekly", priority: 0.9 },
     { url: "/social-media-marketing-services", changeFrequency: "weekly", priority: 0.9 },
     { url: "/logo-design-services", changeFrequency: "weekly", priority: 0.9 },

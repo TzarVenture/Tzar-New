@@ -26,7 +26,8 @@ export const MOCKUP_SLIDES: MockupSlide[] = [
   { id: 3, img: `${SHOWCASE_DIR}/sc-crownleaf.webp`, title: "Crownleaf", tag: "Corporate gifting" },
   { id: 4, img: `${SHOWCASE_DIR}/sc-cabelo.webp`, title: "Cabelo Chave", tag: "Hair care store" },
   { id: 5, img: `${SHOWCASE_DIR}/sc-veritashr.webp`, title: "Veritas HR", tag: "HR consulting" },
-  { id: 6, img: `${SHOWCASE_DIR}/sc-beleorix.webp`, title: "Leorix", tag: "Footwear launch" },
+  // Seamless 24s loop of Leorix's hero: floating shoe cycling through its three colourways (~350 KB MP4).
+  { id: 6, img: `${SHOWCASE_DIR}/sc-leorix-poster.webp`, video: `${SHOWCASE_DIR}/sc-leorix-motion.mp4`, title: "Leorix", tag: "Footwear launch" },
   { id: 7, img: `${SHOWCASE_DIR}/sc-femella.webp`, title: "Femella", tag: "Fashion store" },
   { id: 8, img: `${SHOWCASE_DIR}/sc-gigrupee.webp`, title: "GigRupee", tag: "Lending and BPO" },
   { id: 9, img: `${SHOWCASE_DIR}/sc-adshalaa.webp`, title: "Adshalaa", tag: "Career academy" },

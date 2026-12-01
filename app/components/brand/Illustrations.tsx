@@ -26,7 +26,9 @@ export type IllustrationName =
   | "discover"
   | "design"
   | "build"
-  | "launch";
+  | "launch"
+  | "serp"
+  | "local";
 
 const d = (s: number): React.CSSProperties => ({ animationDelay: `${s}s` });
 
@@ -320,6 +322,69 @@ function Launch() {
   );
 }
 
+/* Search results: our listing (gold) climbs from third to first. */
+function Serp() {
+  const other = (y: number, w: number) => (
+    <g className="pf-a-sink">
+      <rect x="28" y={y} width="184" height="20" rx="5" fill={C.panel} />
+      <rect x="36" y={y + 5} width={w} height="4" rx="2" fill={C.mint} opacity="0.6" />
+      <rect x="36" y={y + 12} width={w + 40} height="3.5" rx="1.75" fill={C.paper} opacity="0.35" />
+    </g>
+  );
+  return (
+    <Window>
+      <rect x="28" y="34" width="184" height="16" rx="8" fill={C.panel} stroke={C.line} />
+      <circle cx="40" cy="42" r="4" fill="none" stroke={C.mint} strokeWidth="1.6" />
+      <line x1="43" y1="45" x2="46" y2="48" stroke={C.mint} strokeWidth="1.6" strokeLinecap="round" />
+      <rect className="pf-a-type" x="54" y="40" width="70" height="4" rx="2" fill={C.paper} opacity="0.8" />
+      {other(84, 62)}
+      {other(110, 50)}
+      <g className="pf-a-rise">
+        <rect x="28" y="58" width="184" height="20" rx="5" fill={C.green} stroke={C.gold} />
+        <rect x="36" y="63" width="70" height="4" rx="2" fill={C.gold} />
+        <rect x="36" y="70" width="112" height="3.5" rx="1.75" fill={C.paper} opacity="0.7" />
+        <circle cx="200" cy="68" r="5" fill={C.gold} />
+        <path d="M197.6 68 L199.4 69.8 L202.6 66.4" fill="none" stroke={C.ink} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </Window>
+  );
+}
+
+/* Local search: a pin hops on the map beside a short list of nearby results. */
+function Local() {
+  return (
+    <>
+      <defs>
+        <clipPath id="pf-lc-map">
+          <rect x="16" y="14" width="124" height="122" rx="9" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#pf-lc-map)">
+        <rect x="16" y="14" width="124" height="122" fill={C.panel} />
+        <path d="M16 58 C50 50 80 74 140 62 M58 14 C62 60 50 96 66 136 M16 108 C60 100 96 116 140 104" fill="none" stroke={C.line} strokeWidth="6" />
+        <rect x="88" y="22" width="34" height="26" rx="4" fill={C.green} />
+        <rect x="24" y="74" width="26" height="22" rx="4" fill={C.green} />
+      </g>
+      <rect x="16" y="14" width="124" height="122" rx="9" fill="none" stroke={C.line} />
+      <ellipse cx="78" cy="96" rx="9" ry="3" fill={C.ink} opacity="0.6" />
+      <circle className="pf-a-ping" cx="78" cy="96" r="6" fill="none" stroke={C.gold} strokeWidth="1.5" />
+      <g className="pf-a-hop">
+        <path d="M78 96 C70 84 64 78 64 70 a14 14 0 0 1 28 0 c0 8 -6 14 -14 26 Z" fill={C.gold} />
+        <circle cx="78" cy="70" r="5" fill={C.ink} />
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect x="150" y={22 + i * 38} width="74" height="30" rx="6" fill={i === 0 ? C.green : C.panel} stroke={i === 0 ? C.gold : C.line} />
+          <rect x="158" y={29 + i * 38} width={i === 0 ? 40 : 34} height="4" rx="2" fill={i === 0 ? C.paper : C.mint} opacity={i === 0 ? 0.9 : 0.5} />
+          {[0, 1, 2, 3, 4].map((s) => (
+            <circle key={s} cx={160 + s * 8} cy={41 + i * 38} r="2.4" fill={i === 0 || s < 3 ? C.gold : C.line} />
+          ))}
+        </g>
+      ))}
+    </>
+  );
+}
+
 const MAP: Record<IllustrationName, () => React.JSX.Element> = {
   crm: Crm,
   webapp: WebApp,
@@ -330,6 +395,8 @@ const MAP: Record<IllustrationName, () => React.JSX.Element> = {
   design: Design,
   build: Build,
   launch: Launch,
+  serp: Serp,
+  local: Local,
 };
 
 export function CardIllustration({ name, className = "" }: { name: IllustrationName; className?: string }) {
@@ -574,6 +641,140 @@ const INDUSTRY_ART: Record<IndustryName, () => React.ReactElement> = {
     </>
   ),
 };
+
+/* SEO process marks (SEO services page), one per step. Same rules as above. */
+export type StepName = "audit" | "competitors" | "keywords" | "benchmark" | "onpage" | "links" | "content" | "reports";
+
+const person = (x: number, top: number, delay: number, tone: string) => (
+  <g className="ia-bounce" style={d(delay)}>
+    <circle cx={x} cy={top - 7} r="2.6" fill={tone} />
+    <path d={`M${x - 4} ${top} a4 4 0 0 1 8 0 Z`} fill={tone} />
+  </g>
+);
+
+const STEP_ART: Record<StepName, () => React.ReactElement> = {
+  audit: () => (
+    <>
+      <rect x="5" y="8" width="38" height="30" rx="4" fill={C.ink} stroke={C.line} />
+      <rect x="5" y="8" width="38" height="6" rx="3" fill={C.green} />
+      <circle cx="9.5" cy="11" r="1.2" fill={C.paper} />
+      <circle cx="13.5" cy="11" r="1.2" fill={C.paper} />
+      <rect className="pf-a-type" x="9" y="18" width="16" height="2.5" rx="1.25" fill={C.paper} opacity="0.75" />
+      <rect className="pf-a-type" style={d(0.2)} x="9" y="23" width="12" height="2.5" rx="1.25" fill={C.mint} />
+      <rect className="pf-a-type" style={d(0.4)} x="9" y="28" width="14" height="2.5" rx="1.25" fill={C.paper} opacity="0.75" />
+      {[[29, 6], [33, 10], [37, 8]].map(([x, h], i) => (
+        <rect key={x} className="ia-fill" style={d(i * 0.15)} x={x} y={34 - h} width="3" height={h} rx="1" fill={i === 1 ? C.gold : C.green} />
+      ))}
+      <g className="sa-pop">
+        <circle cx="38" cy="38" r="7" fill={C.gold} />
+        <path d="M34.8 38 L37 40.2 L41.2 35.8" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  ),
+  competitors: () => (
+    <>
+      <circle cx="15" cy="15" r="9" fill={C.green} />
+      <path d="M15 15 V6 A9 9 0 0 1 24 15 Z" fill={C.gold} />
+      <rect x="28" y="8" width="14" height="2.5" rx="1.25" fill={C.mint} />
+      <rect x="28" y="13" width="10" height="2.5" rx="1.25" fill={C.paper} opacity="0.75" />
+      <rect x="28" y="18" width="13" height="2.5" rx="1.25" fill={C.paper} opacity="0.5" />
+      {[[6, 8], [12, 13], [18, 10]].map(([x, h], i) => (
+        <rect key={x} className="ia-fill" style={d(i * 0.15)} x={x} y={42 - h} width="4" height={h} rx="1" fill={i === 1 ? C.mint : C.green} />
+      ))}
+      <g className="sa-scan">
+        <circle cx="33" cy="32" r="7" fill={C.ink} stroke={C.gold} strokeWidth="2.5" />
+        <rect x="30" y="31" width="2" height="4" rx="0.5" fill={C.mint} />
+        <rect x="33.5" y="29" width="2" height="6" rx="0.5" fill={C.gold} />
+        <line x1="38.5" y1="37.5" x2="43.5" y2="42.5" stroke={C.gold} strokeWidth="3.5" strokeLinecap="round" />
+      </g>
+    </>
+  ),
+  keywords: () => (
+    <>
+      <rect x="4" y="8" width="40" height="11" rx="5.5" fill={C.ink} stroke={C.line} />
+      <circle cx="10" cy="13.5" r="2.6" fill="none" stroke={C.mint} strokeWidth="1.5" />
+      <line x1="12" y1="15.5" x2="14" y2="17.5" stroke={C.mint} strokeWidth="1.5" strokeLinecap="round" />
+      <rect className="pf-a-type" x="17" y="12.3" width="17" height="2.5" rx="1.25" fill={C.paper} />
+      <rect className="pf-a-blink" x="36.5" y="10.5" width="1.5" height="6" fill={C.gold} />
+      <rect x="4" y="25" width="18" height="7" rx="3.5" fill={C.green} />
+      <rect className="sa-pop" x="25" y="25" width="19" height="7" rx="3.5" fill={C.gold} />
+      <rect x="4" y="35" width="24" height="7" rx="3.5" fill={C.green} />
+      <rect x="31" y="35" width="13" height="7" rx="3.5" fill={C.mint} opacity="0.75" />
+    </>
+  ),
+  benchmark: () => (
+    <>
+      <path className="ia-pulse" d="M24 2 L25.2 5.3 L28.5 6.5 L25.2 7.7 L24 11 L22.8 7.7 L19.5 6.5 L22.8 5.3 Z" fill={C.gold} />
+      {person(11.5, 28, 0.2, C.mint)}
+      {person(24, 20, 0, C.paper)}
+      {person(36.5, 32, 0.4, C.mint)}
+      <rect x="6" y="28" width="11" height="14" rx="1.5" fill={C.green} />
+      <rect x="18.5" y="20" width="11" height="22" rx="1.5" fill={C.gold} />
+      <rect x="31" y="32" width="11" height="10" rx="1.5" fill={C.green} />
+      <rect x="22.5" y="25" width="3" height="6" rx="1" fill={C.ink} opacity="0.5" />
+    </>
+  ),
+  onpage: () => (
+    <>
+      <rect x="4" y="5" width="22" height="11" rx="5.5" fill={C.gold} />
+      <text x="15" y="13.2" textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="7.5" fill={C.ink}>SEO</text>
+      {[6, 9, 13, 17, 22].map((h, i) => (
+        <rect key={i} className="ia-fill" style={d(i * 0.1)} x={8 + i * 7} y={43 - h} width="4" height={h} rx="1" fill={i === 4 ? C.gold : C.green} />
+      ))}
+      <path className="pf-a-draw" pathLength={1} d="M8 34 L16 30 L23 26 L30 21 L40 13" fill="none" stroke={C.mint} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M35 13 H40 V18" fill="none" stroke={C.mint} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  links: () => (
+    <>
+      <g className="sa-link-a">
+        <rect x="9.5" y="23.5" width="20" height="10" rx="5" fill="none" stroke={C.gold} strokeWidth="3.5" transform="rotate(-45 19.5 28.5)" />
+      </g>
+      <g className="sa-link-b">
+        <rect x="18.5" y="14.5" width="20" height="10" rx="5" fill="none" stroke={C.mint} strokeWidth="3.5" transform="rotate(-45 28.5 19.5)" />
+      </g>
+      <path className="ia-pulse" style={d(0.5)} d="M41 37 L42 40 L45 41 L42 42 L41 45 L40 42 L37 41 L40 40 Z" fill={C.paper} />
+    </>
+  ),
+  content: () => (
+    <>
+      <rect x="6" y="6" width="28" height="36" rx="3" fill={C.paper} />
+      <rect x="6" y="6" width="5" height="36" rx="2" fill={C.green} />
+      {[[13, 15], [19, 12], [25, 15], [31, 9]].map(([y, w], i) => (
+        <rect key={y} className="pf-a-type" style={d(i * 0.2)} x="14" y={y} width={w} height="2" rx="1" fill={i === 3 ? C.gold : C.green} />
+      ))}
+      <g className="sa-write">
+        <path d="M38 8 L44 14 L31 33 L25 35 L27 29 Z" fill={C.gold} />
+        <path d="M27 29 L25 35 L31 33 Z" fill={C.ink} />
+        <path d="M38 8 L44 14 L42 16 L36 10 Z" fill={C.mint} />
+      </g>
+    </>
+  ),
+  reports: () => (
+    <>
+      <circle cx="15" cy="15" r="8" fill="none" stroke={C.green} strokeWidth="5" />
+      <circle className="pf-a-draw" pathLength={1} cx="15" cy="15" r="8" fill="none" stroke={C.gold} strokeWidth="5" transform="rotate(-90 15 15)" />
+      <rect x="5" y="32" width="14" height="2.5" rx="1.25" fill={C.paper} opacity="0.75" />
+      <rect x="5" y="37" width="10" height="2.5" rx="1.25" fill={C.mint} opacity="0.75" />
+      {[[28, 10, C.green], [34, 16, C.mint], [40, 24, C.gold]].map(([x, h, c], i) => (
+        <rect key={i} className="ia-fill" style={d(i * 0.15)} x={x as number} y={42 - (h as number)} width="4" height={h as number} rx="1" fill={c as string} />
+      ))}
+      <path d="M27 14 L40 4" fill="none" stroke={C.mint} strokeWidth="2" strokeLinecap="round" />
+      <path d="M35 4 H40 V9" fill="none" stroke={C.mint} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+};
+
+export function StepArt({ name, className = "" }: { name: StepName; className?: string }) {
+  const Art = STEP_ART[name];
+  return (
+    <div aria-hidden="true" className={`pf-illo ${className}`}>
+      <svg viewBox="0 0 48 48" className="block w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+        <Art />
+      </svg>
+    </div>
+  );
+}
 
 export function IndustryArt({ name, className = "" }: { name: IndustryName; className?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);

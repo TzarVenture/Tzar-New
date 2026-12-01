@@ -459,6 +459,54 @@
   45% { transform: translateY(0); opacity: 1; }
 }
 
+/* SEO cards: our result climbs to the top while the others step down,
+   and a map pin hops onto its spot. The resting frame is the end state. */
+.pf-a-rise {
+  animation: pf-rise 3.6s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes pf-rise {
+  0%, 20% { transform: translateY(52px); }
+  50%, 100% { transform: translateY(0); }
+}
+.pf-a-sink {
+  animation: pf-sink 3.6s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes pf-sink {
+  0%, 20% { transform: translateY(-26px); }
+  50%, 100% { transform: translateY(0); }
+}
+.pf-a-hop {
+  animation: pf-hop 2.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes pf-hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-12px); }
+}
+
+/* SEO growth chart: one load-in, no loop */
+.sg-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: sg-bar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes sg-bar { from { transform: scaleY(0); } }
+.sg-line { stroke-dasharray: 1; animation: sg-line 1.6s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes sg-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.sg-dot { animation: sg-dot 300ms ease-out both; }
+@keyframes sg-dot { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sg-bar, .sg-line, .sg-dot { animation: none; }
+}
+
+/* SEO step marks */
+.sa-pop, .sa-scan, .sa-write, .sa-link-a, .sa-link-b { transform-box: fill-box; transform-origin: center; }
+.sa-pop { animation: sa-pop 2.4s cubic-bezier(0.3, 1.6, 0.5, 1) infinite; }
+@keyframes sa-pop { 0%, 50% { transform: scale(1); } 60% { transform: scale(1.25); } 72%, 100% { transform: scale(1); } }
+.sa-scan { animation: sa-scan 3.2s ease-in-out infinite; }
+@keyframes sa-scan { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-9px, -5px); } 66% { transform: translate(-4px, 3px); } }
+.sa-write { animation: sa-write 2.4s ease-in-out infinite; }
+@keyframes sa-write { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-5px, 3px); } 50% { transform: translate(-1px, 6px); } 75% { transform: translate(-6px, 9px); } }
+.sa-link-a { animation: sa-link-a 2.4s ease-in-out infinite; }
+@keyframes sa-link-a { 0%, 15%, 85%, 100% { transform: translate(-3px, 3px); } 45%, 60% { transform: translate(0, 0); } }
+.sa-link-b { animation: sa-link-b 2.4s ease-in-out infinite; }
+@keyframes sa-link-b { 0%, 15%, 85%, 100% { transform: translate(3px, -3px); } 45%, 60% { transform: translate(0, 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   .pf-illo * {
     animation: none !important;

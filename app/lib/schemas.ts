@@ -234,6 +234,19 @@ export function createServiceSchema({
   };
 }
 
+export function createFaqSchema(faqs: { question: string; answer: string }[], url: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
+
 export interface BreadcrumbItem {
   name: string;
   url: string;

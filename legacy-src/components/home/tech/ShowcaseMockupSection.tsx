@@ -1,39 +1,40 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useIsOnScreen } from "./useIsOnScreen";
 
 interface MockupSlide {
   id: number;
   img: string;
+  /** Optional looping clip; `img` doubles as its poster and as the still for far-off cards. */
+  video?: string;
   title: string;
   tag: string;
 }
 
+const SHOWCASE_DIR = "/optimized/assets/images/MobileShowcase/Home";
+
+// 15 screens, each 600×1301 with an iOS status bar baked in so the
+// Dynamic Island sits over the status bar, not the site's navbar.
 const MOCKUP_SLIDES: MockupSlide[] = [
-  { id: 1, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-01.webp", title: "Brand Flagship Store", tag: "E-Commerce" },
-  { id: 2, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-02.webp", title: "Product Catalog View", tag: "Mobile UI" },
-  { id: 3, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-03.webp", title: "Interactive Product Detail", tag: "Shopify Store" },
-  { id: 4, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-04.webp", title: "Seamless Mobile Checkout", tag: "Conversion Flow" },
-  { id: 5, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-05.webp", title: "Modern UI/UX Feed", tag: "Mobile App" },
-  { id: 6, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-06.webp", title: "Dynamic Brand Header", tag: "Web Design" },
-  { id: 7, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-07.webp", title: "Category Navigation", tag: "UX Architecture" },
-  { id: 8, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-08.webp", title: "Mobile Cart Experience", tag: "Checkout Funnel" },
-  { id: 9, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-09.webp", title: "Order Tracking Screen", tag: "Customer Portal" },
-  { id: 10, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-10.webp", title: "Customer Profile Page", tag: "User Account" },
-  { id: 11, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-11.webp", title: "Filter & Search Grid", tag: "Instant Search" },
-  // { id: 12, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-12mob.webp", title: "Mobile Checkout Flow", tag: "Secure Pay" },
-  { id: 13, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-13.webp", title: "Brand Story Showcase", tag: "Brand Narrative" },
-  { id: 14, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-14.webp", title: "Promotion Grid Screen", tag: "Campaign Hub" },
-  { id: 15, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-15.webp", title: "Interactive Review Carousel", tag: "Social Proof" },
-  { id: 16, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-16.webp", title: "Newsletter & Retention", tag: "Lead Capture" },
-  { id: 17, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-17.webp", title: "Mobile Footer & FAQs", tag: "Support UI" },
-  { id: 18, img: "/optimized/assets/images/MobileShowcase/Home/Showcase-18.webp", title: "E-Commerce Speed Metric", tag: "Core Web Vitals" },
-  { id: 19, img: "/optimized/assets/images/MobileShowcase/Home/CabeoChavess.webp", title: "Cabelo Chave Luxury Hair", tag: "Live Client Store" },
-  { id: 20, img: "/optimized/assets/images/MobileShowcase/Home/MahaaRajass.webp", title: "Mahaarajaa Royal Apparel", tag: "Live Client Store" },
-  { id: 21, img: "/optimized/assets/images/MobileShowcase/Home/epitomess.webp", title: "Epitome Global Brand", tag: "Live Client Store" },
-  { id: 22, img: "/optimized/assets/images/MobileShowcase/Home/blue7vets.webp", title: "Blue7 Vets Healthcare", tag: "Live Client Store" },
+  // Muted 9.6s loop of Titepo's hero video under its real header and nav (~1 MB MP4).
+  { id: 1, img: `${SHOWCASE_DIR}/sc-titepo-poster.webp`, video: `${SHOWCASE_DIR}/sc-titepo-motion.mp4`, title: "Titepo", tag: "Kids store" },
+  { id: 2, img: `${SHOWCASE_DIR}/sc-kaammilega-light.webp`, title: "Kaammilega", tag: "Jobs platform" },
+  { id: 3, img: `${SHOWCASE_DIR}/sc-crownleaf.webp`, title: "Crownleaf", tag: "Corporate gifting" },
+  { id: 4, img: `${SHOWCASE_DIR}/sc-cabelo.webp`, title: "Cabelo Chave", tag: "Hair care store" },
+  { id: 5, img: `${SHOWCASE_DIR}/sc-veritashr.webp`, title: "Veritas HR", tag: "HR consulting" },
+  { id: 6, img: `${SHOWCASE_DIR}/sc-beleorix.webp`, title: "Leorix", tag: "Footwear launch" },
+  { id: 7, img: `${SHOWCASE_DIR}/sc-femella.webp`, title: "Femella", tag: "Fashion store" },
+  { id: 8, img: `${SHOWCASE_DIR}/sc-gigrupee.webp`, title: "GigRupee", tag: "Lending and BPO" },
+  { id: 9, img: `${SHOWCASE_DIR}/sc-adshalaa.webp`, title: "Adshalaa", tag: "Career academy" },
+  { id: 10, img: `${SHOWCASE_DIR}/sc-mahaarajaa.webp`, title: "Mahaarajaa", tag: "Dry fruit store" },
+  { id: 11, img: `${SHOWCASE_DIR}/sc-bizmart.webp`, title: "BizMart", tag: "B2B marketplace" },
+  { id: 12, img: `${SHOWCASE_DIR}/sc-kaammilega-dark.webp`, title: "Kaammilega", tag: "Dark mode" },
+  { id: 13, img: `${SHOWCASE_DIR}/sc-happybrews.webp`, title: "Happy Brews", tag: "Tea store" },
+  { id: 14, img: `${SHOWCASE_DIR}/sc-blue7vets.webp`, title: "Blue7 Vets", tag: "Medical equipment" },
+  { id: 15, img: `${SHOWCASE_DIR}/sc-happee.webp`, title: "Happee", tag: "Wellness store" },
 ];
 
 const BASE_COUNT = MOCKUP_SLIDES.length;
@@ -57,6 +58,10 @@ export const ShowcaseMockupSection: React.FC = () => {
 
   // Responsive card dimensions
   const getDimensions = useCallback(() => {
+    // Small phones (320–379px): narrower card so the arrows don't touch the frame
+    if (windowWidth < 380) {
+      return { cardWidth: 190, cardGap: 16, cardHeight: Math.round(190 * (2708 / 1311)) };
+    }
     if (windowWidth < 640) {
       return { cardWidth: 215, cardGap: 18, cardHeight: Math.round(215 * (2708 / 1311)) };
     }
@@ -273,7 +278,7 @@ export const ShowcaseMockupSection: React.FC = () => {
                 <div
                   className={`relative w-full h-full rounded-[34px] sm:rounded-[40px] lg:rounded-[44px] overflow-hidden transition-all duration-500 ${isCenter
                       ? "scale-100 opacity-100 z-10"
-                      : "scale-[0.88] opacity-55 hover:opacity-90 hover:scale-[0.92] shadow-2xl border border-white/10"
+                      : "scale-[0.88] brightness-[0.5] saturate-[0.8] shadow-2xl border border-white/10"
                     }`}
                 >
                   {/* Underlay Screen image */}
@@ -290,15 +295,31 @@ export const ShowcaseMockupSection: React.FC = () => {
                     {/* Dark gradient skeleton placeholder - ensures no empty card is ever shown */}
                     <div className="absolute inset-0 bg-linear-to-b from-[#122817] via-[#0b1c10] to-[#040e06] pointer-events-none" />
 
-                    <img
-                      src={slide.img}
-                      alt={slide.title}
-                      className="w-full h-full object-cover object-top relative z-10"
-                      loading={Math.abs(idx - currentIndex) <= 3 ? "eager" : "lazy"}
-                      fetchPriority={idx === currentIndex ? "high" : "auto"}
-                      decoding={Math.abs(idx - currentIndex) <= 2 ? "sync" : "async"}
-                      draggable={false}
-                    />
+                    {/* Only cards near the centre play video, so at most a couple of decoders run */}
+                    {slide.video && Math.abs(idx - currentIndex) <= 1 ? (
+                      <video
+                        src={slide.video}
+                        poster={slide.img}
+                        aria-label={slide.title}
+                        className="w-full h-full object-cover object-top relative z-10"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        draggable={false}
+                      />
+                    ) : (
+                      <img
+                        src={slide.img}
+                        alt={slide.title}
+                        className="w-full h-full object-cover object-top relative z-10"
+                        loading={Math.abs(idx - currentIndex) <= 3 ? "eager" : "lazy"}
+                        fetchPriority={idx === currentIndex ? "high" : "auto"}
+                        decoding={Math.abs(idx - currentIndex) <= 2 ? "sync" : "async"}
+                        draggable={false}
+                      />
+                    )}
                     {/* Glass glare highlight */}
                     <div className="absolute inset-0 bg-linear-to-tr from-transparent via-white/5 to-white/10 pointer-events-none z-20" />
                   </div>
@@ -307,6 +328,32 @@ export const ShowcaseMockupSection: React.FC = () => {
             );
           })}
         </div>
+      </div>
+
+      {/* ── CURRENT SITE CAPTION ── */}
+      {(() => {
+        const active = MOCKUP_SLIDES[((currentIndex % BASE_COUNT) + BASE_COUNT) % BASE_COUNT];
+        return (
+          <div className="mt-6 sm:mt-8 text-center px-4 h-14" aria-live="polite">
+            <p key={active.id} className="showcase-caption font-montserrat font-bold text-lg sm:text-xl text-white">
+              {active.title}
+            </p>
+            <p key={`${active.id}-tag`} className="showcase-caption text-sm text-[#B6F8DD]/70 mt-1">
+              {active.tag}
+            </p>
+          </div>
+        );
+      })()}
+
+      {/* ── CTA ── */}
+      <div className="relative z-40 mt-4 sm:mt-6 flex justify-center px-4">
+        <Link
+          href="/portfolio"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FFAE00] text-[#061309] font-montserrat font-bold text-sm cursor-pointer tz-btn tz-btn-primary"
+        >
+          <span>View Our Portfolio</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </div>
     </section>
   );

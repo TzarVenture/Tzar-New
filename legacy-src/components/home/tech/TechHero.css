@@ -419,3 +419,12 @@
   transition: color 0.3s ease;
 }
 
+
+/* Before the visitor's first scroll, mouse move, touch or key press, the looping
+   hero art holds its first frame (see useFirstInteraction). The slide fade-ins
+   (each slide's root child) and the progress pill still play as normal. */
+.tech-hero-section.motion-wait *:not(.hero-carousel-slide > *):not(.hero-dash-fill-anim),
+.tech-hero-section.motion-wait *:not(.hero-carousel-slide > *):not(.hero-dash-fill-anim)::before,
+.tech-hero-section.motion-wait *:not(.hero-carousel-slide > *):not(.hero-dash-fill-anim)::after {
+  animation-play-state: paused !important;
+}

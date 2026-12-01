@@ -176,7 +176,7 @@ export function SeoAudit() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 lg:items-center">
         <div className="lg:col-span-5">
           <h2 className={H2}>Free SEO audit</h2>
-          <p className={`${LEAD} mt-3`}>Run Google&apos;s own test on your site and see where it stands, in under a minute.</p>
+          <p className={`${LEAD} mt-3`}>Run Google&apos;s own test on your site and see where it stands, usually in under a minute.</p>
         </div>
 
         <div className="lg:col-span-7">
@@ -211,7 +211,7 @@ export function SeoAudit() {
         </form>
 
         <div aria-live="polite" className="mt-3 min-h-6 text-sm">
-          {state === "running" && <p className="text-[#B6F8DD]">{STAGES[stage]}. This can take up to a minute.</p>}
+          {state === "running" && <p className="text-[#B6F8DD]">{STAGES[stage]}. Most sites take under a minute; big ones up to two.</p>}
           {state === "error" && !serviceDown && <p className="text-[#FF8A6B]">{error}</p>}
           {state === "idle" && <p className="text-white/50">Free. No sign-up to see your scores.</p>}
         </div>

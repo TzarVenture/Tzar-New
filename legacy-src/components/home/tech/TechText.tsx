@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./TechText.css";
 import { useIsOnScreen } from "./useIsOnScreen";
+import { useFirstInteraction } from "./useFirstInteraction";
 
 interface TechTextProps {
   words?: string[];
@@ -33,6 +34,8 @@ export const TechText: React.FC<TechTextProps> = ({
   // Pause the typing and the gold fill while the heading is well off screen.
   const ref = useRef<HTMLElement>(null);
   const offscreen = !useIsOnScreen(ref, "200px 0px");
+  // The moving gold fill starts on the first interaction; until then it shows a still frame.
+  const motionReady = useFirstInteraction();
 
   useEffect(() => {
     if (offscreen) return; // no typing while nobody can see it
@@ -73,7 +76,7 @@ export const TechText: React.FC<TechTextProps> = ({
   return (
     <section
       ref={ref}
-      className={`tech-text-section relative z-20${offscreen ? " is-offscreen" : ""}`}
+      className={`tech-text-section relative z-20${offscreen ? " is-offscreen" : ""}${motionReady ? "" : " motion-wait"}`}
       aria-label="Kinetic Technology Headline"
     >
       {/* Soft ambient lighting glow behind the font with zero edge-clipping seams */}

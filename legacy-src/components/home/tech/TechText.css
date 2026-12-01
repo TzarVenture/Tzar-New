@@ -119,3 +119,10 @@
 .tech-text-section.is-offscreen .tech-text-masked {
   background-image: none;
 }
+
+/* Until the first interaction, show a still frame of the gold fill (the first
+   frame of the animation, so the switch is seamless). The moving version is
+   only downloaded once it is needed. */
+.tech-text-section.motion-wait .tech-text-masked {
+  background-image: url('/text-bg-still.webp');
+}

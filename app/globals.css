@@ -317,3 +317,12 @@ body {
 }
 .showcase-caption { animation: showcase-caption-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .showcase-caption { animation: none; } }
+
+/* Sections far off screen (see useOffscreen) pause their looping animations.
+   They restart about 200px before scrolling back in, so nothing looks different. */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}

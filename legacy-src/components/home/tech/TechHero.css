@@ -80,6 +80,14 @@
   -webkit-transform: translateZ(0);
 }
 
+/* Off-screen slides: pause their looping art (the slide's own fade-in on the
+   root child is left alone so it still plays as before). */
+.hero-carousel-slide.is-idle > * *,
+.hero-carousel-slide.is-idle > * *::before,
+.hero-carousel-slide.is-idle > * *::after {
+  animation-play-state: paused !important;
+}
+
 .hero-carousel-slide {
   width: 100%;
   flex-shrink: 0;
@@ -230,10 +238,10 @@
 /* GPU HARDWARE ACCELERATED 5-SECOND PROGRESS FILL */
 @keyframes dashProgressFill {
   0% {
-    width: 0%;
+    transform: scaleX(0);
   }
   100% {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
@@ -241,12 +249,14 @@
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
   height: 100%;
   border-radius: 9999px;
   background: linear-gradient(90deg, #FFAE00 0%, #FFC107 100%);
   box-shadow: 0 0 6px rgba(255, 174, 0, 0.6);
+  transform-origin: left center;
   animation: dashProgressFill 5s linear forwards;
-  will-change: width;
+  will-change: transform;
 }
 
 @media (max-width: 640px) {

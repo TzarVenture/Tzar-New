@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { useIsOnScreen } from "./useIsOnScreen";
 import {
   CarFront,
   Landmark,
@@ -48,6 +49,9 @@ export const SectorCircuitExpertise: React.FC = () => {
   const [hoveredDomain, setHoveredDomain] = useState<string | null>(null);
   const [mobileScrollProgress, setMobileScrollProgress] = useState<number>(0);
   const mobileContainerRef = useRef<HTMLDivElement>(null);
+  // Pause the beam animations while the section is well off screen.
+  const sectionRef = useRef<HTMLElement>(null);
+  const near = useIsOnScreen(sectionRef, "200px 0px");
 
   // ── OPTIMIZED MOBILE SCROLL TRACKER ─────────────────────────────────
   // Throttled RAF listener only when visible in viewport
@@ -127,7 +131,7 @@ export const SectorCircuitExpertise: React.FC = () => {
   };
 
   return (
-    <section className="sector-circuit-wrapper pt-12 pb-4 sm:pt-14 sm:pb-6 relative z-20 select-none">
+    <section ref={sectionRef} className={`sector-circuit-wrapper pt-12 pb-4 sm:pt-14 sm:pb-6 relative z-20 select-none${near ? "" : " is-offscreen"}`}>
       {/* Background Soft Glow Accents */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />

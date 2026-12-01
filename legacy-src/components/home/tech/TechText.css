@@ -75,7 +75,7 @@
   -moz-osx-font-smoothing: grayscale;
   
   /* GIF Video Mask inside Letterforms */
-  background-image: url('/text-bg-video.gif');
+  background-image: url('/text-bg-video.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -112,4 +112,10 @@
   50% {
     opacity: 0;
   }
+}
+
+/* While far off screen, drop the animated gold fill so the browser stops
+   decoding and repainting it every frame. */
+.tech-text-section.is-offscreen .tech-text-masked {
+  background-image: none;
 }

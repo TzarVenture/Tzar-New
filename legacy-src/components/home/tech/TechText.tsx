@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./TechText.css";
+import { useIsOnScreen } from "./useIsOnScreen";
 
 interface TechTextProps {
   words?: string[];
@@ -29,8 +30,12 @@ export const TechText: React.FC<TechTextProps> = ({
   const [wordIndex, setWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState(words[0]);
   const [isDeleting, setIsDeleting] = useState(false);
+  // Pause the typing and the gold fill while the heading is well off screen.
+  const ref = useRef<HTMLElement>(null);
+  const offscreen = !useIsOnScreen(ref, "200px 0px");
 
   useEffect(() => {
+    if (offscreen) return; // no typing while nobody can see it
     const currentWord = words[wordIndex] || "";
 
     if (!isDeleting) {
@@ -63,10 +68,14 @@ export const TechText: React.FC<TechTextProps> = ({
         return () => clearTimeout(timeout);
       }
     }
-  }, [displayedText, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, holdTime, pauseBeforeNext]);
+  }, [offscreen, displayedText, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, holdTime, pauseBeforeNext]);
 
   return (
-    <section className="tech-text-section relative z-20" aria-label="Kinetic Technology Headline">
+    <section
+      ref={ref}
+      className={`tech-text-section relative z-20${offscreen ? " is-offscreen" : ""}`}
+      aria-label="Kinetic Technology Headline"
+    >
       {/* Soft ambient lighting glow behind the font with zero edge-clipping seams */}
       <div 
         className="tech-text-ambient-glow" 

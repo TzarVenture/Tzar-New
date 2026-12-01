@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
+import { useIsOnScreen } from "./useIsOnScreen";
 import Image from "next/image";
 import Link from "next/link";
 import "./DeckCardsScrollSection.css";
@@ -74,6 +75,8 @@ const CARDS_DATA: ServiceItem[] = [
 
 export const DeckCardsScrollSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  // Pause the floating cards while the section is well off screen.
+  const near = useIsOnScreen(containerRef, "200px 0px");
   const mobileCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -175,7 +178,7 @@ export const DeckCardsScrollSection: React.FC = () => {
   return (
     <section 
       ref={containerRef} 
-      className="deck-scroll-container relative z-20"
+      className={`deck-scroll-container relative z-20${near ? "" : " is-offscreen"}`}
       aria-label="What We Build - Interactive 3D Card Deck"
     >
       {/* Sticky Stage on Desktop, Natural Flow on Mobile */}

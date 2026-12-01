@@ -21,9 +21,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }}
       />
 
-      {/* ── 02. GOOGLE ANALYTICS (GA4) ── */}
+      {/* ── 02. GOOGLE ANALYTICS (GA4) ──
+          The library loads once the page is idle; the gtag() stub below is set up
+          straight away, so anything sent before then is queued and not lost. */}
       <Script
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
       />
       <Script
@@ -59,10 +61,10 @@ gtag('config', '${GA_MEASUREMENT_ID}');`,
         }}
       />
 
-      {/* ── 04. META / FACEBOOK PIXEL ── */}
+      {/* ── 04. META / FACEBOOK PIXEL ── (loads once the page is idle) */}
       <Script
         id="facebook-pixel"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

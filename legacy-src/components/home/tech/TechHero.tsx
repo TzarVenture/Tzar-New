@@ -64,6 +64,15 @@ export const TechHero: React.FC = () => {
     currentIndexRef.current = currentIndex;
   }, [currentIndex]);
 
+  // The slide that is fully settled on screen. It trails currentIndex by one
+  // transition, so the outgoing slide keeps animating while it slides away.
+  // Slides that are neither are off screen and get their loops paused.
+  const [settledIndex, setSettledIndex] = useState<number>(1);
+  useEffect(() => {
+    const t = setTimeout(() => setSettledIndex(currentIndex), TRANSITION_DURATION_MS + 50);
+    return () => clearTimeout(t);
+  }, [currentIndex]);
+
   // ── THUMB DRAG & SWIPE ENGINE FOR MOBILE ──────────────────────────────
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
@@ -213,6 +222,8 @@ export const TechHero: React.FC = () => {
   // Paused while the hero is scrolled out of view or the tab is hidden.
   const heroRef = React.useRef<HTMLElement>(null);
   const heroOnScreen = useIsOnScreen(heroRef);
+  // Wider margin: pause the hero art loops once it is well out of view.
+  const heroNear = useIsOnScreen(heroRef, "200px 0px");
 
   useEffect(() => {
     if (isDragging || !heroOnScreen) return;
@@ -273,7 +284,7 @@ export const TechHero: React.FC = () => {
   };
 
   return (
-    <section ref={heroRef} className="tech-hero-section relative w-full">
+    <section ref={heroRef} className={`tech-hero-section relative w-full${heroNear ? "" : " is-offscreen"}`}>
       {/* Edge navigation arrows (PC) */}
       <button
         onClick={handlePrev}
@@ -358,7 +369,9 @@ export const TechHero: React.FC = () => {
               return (
                 <div
                   key={slide.uniqueKey}
-                  className="hero-carousel-slide"
+                  className={`hero-carousel-slide${
+                    !isDragging && idx !== currentIndex && idx !== settledIndex ? " is-idle" : ""
+                  }`}
                   aria-hidden={isClone ? "true" : undefined}
                 >
                   <SlideComponent

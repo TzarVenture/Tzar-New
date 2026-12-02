@@ -7,6 +7,7 @@ import SeoTrafficGrowthChart from '@/legacy-src/components/seo/SeoTrafficGrowthC
 import { SeoAudit } from '@/legacy-src/components/seo/SeoAudit';
 import { SEO_FAQS, SEO_CITIES, type SeoCity } from '@/legacy-src/data/seoPage';
 import { ConsistentCTA } from '@/app/components/ui/ConsistentCTA';
+import { FaqSection } from '@/legacy-src/components/ui/FaqSection';
 import { LeadCaptureForm } from '@/legacy-src/components/ui/LeadCaptureForm';
 import { OnSiteScope } from '@/legacy-src/components/seo/OnSiteScope';
 import { ClientMarquee } from '@/legacy-src/components/home/tech/ClientMarquee';
@@ -299,9 +300,7 @@ export const SeoServicePage: React.FC<{ city?: SeoCity }> = ({ city }) => {
     const ro = new ResizeObserver(sync);
     ro.observe(panel);
     return () => ro.disconnect();
-  }, [tab]);
-
-  const [openFaqId, setOpenFaqId] = useState<number | null>(1);
+  }, [tab]);
 
   const scrollToForm = () => {
     document.getElementById('Contactform')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -616,38 +615,7 @@ export const SeoServicePage: React.FC<{ city?: SeoCity }> = ({ city }) => {
         </div>
       </div>
 
-      {/* ── FAQs ── */}
-      <section className="py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 className={H2}>Common questions</h2>
-            <p className={`mt-4 ${LEAD}`}>Timing, reports, access and pricing.</p>
-          </div>
-          <div className="lg:col-span-8 border-t border-[#244A2C]">
-            {faqs.map((faq) => {
-              const isOpen = openFaqId === faq.id;
-              return (
-                <div key={faq.id} className="border-b border-[#244A2C]">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqId((prev) => (prev === faq.id ? null : faq.id))}
-                    aria-expanded={isOpen}
-                    className="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 cursor-pointer group"
-                  >
-                    <span className="font-montserrat font-bold text-base sm:text-lg text-white">{faq.question}</span>
-                    <span
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${isOpen ? 'bg-[#FFAE00] text-[#0E2015]' : 'bg-[#12301A] text-white group-hover:bg-[#1D4224]'}`}
-                    >
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-                    </span>
-                  </button>
-                  {isOpen && <p className="pb-6 pr-12 text-sm sm:text-base text-white/75 leading-relaxed">{faq.answer}</p>}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <FaqSection faqs={faqs} summary="Timing, reports, access and pricing." topic="seo" />
 
       <ConsistentCTA
         title="Ready to grow your search traffic?"

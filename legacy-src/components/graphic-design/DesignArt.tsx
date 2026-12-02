@@ -6,7 +6,7 @@
 
 import React from "react";
 
-const C = {
+export const C = {
   ink: "#0E2015",
   panel: "#12301A",
   line: "#2A4A31",
@@ -16,12 +16,12 @@ const C = {
   paper: "#EFE8E0",
 };
 
-const d = (s: number): React.CSSProperties => ({ animationDelay: `${s}s` });
+export const d = (s: number): React.CSSProperties => ({ animationDelay: `${s}s` });
 
 /* ── Shared pieces ─────────────────────────────────────────────────────── */
 
 /** Text line placeholder */
-const L = ({ x, y, w, c = C.paper, o = 0.75, h = 3, cls, delay }: { x: number; y: number; w: number; c?: string; o?: number; h?: number; cls?: string; delay?: number }) => (
+export const L = ({ x, y, w, c = C.paper, o = 0.75, h = 3, cls, delay }: { x: number; y: number; w: number; c?: string; o?: number; h?: number; cls?: string; delay?: number }) => (
   <rect className={cls} style={delay ? d(delay) : undefined} x={x} y={y} width={w} height={h} rx={h / 2} fill={c} opacity={o} />
 );
 
@@ -42,13 +42,13 @@ const Browser = ({ x = 14, y = 12, w = 92, h = 66, children }: { x?: number; y?:
 const TZAR_PATH = "M56.7 -70.2L56.7 -56.5L38.1 -56.5L38.1 0L21 0L21 -56.5L2.4 -56.5L2.4 -70.2ZM83.5 -14L113.7 -14L113.7 0L64.1 0L64.1 -13L94.1 -56.2L64.1 -56.2L64.1 -70.2L113.7 -70.2L113.7 -57.2ZM168.6 -12.4L142.4 -12.4L138.2 0L120.3 0L145.7 -70.2L165.5 -70.2L190.9 0L172.8 0ZM164.2 -25.6L155.5 -51.3L146.9 -25.6ZM234.4 0L219.8 -26.5L215.7 -26.5L215.7 0L198.6 0L198.6 -70.2L227.3 -70.2Q235.6 -70.2 241.45 -67.3Q247.3 -64.4 250.2 -59.35Q253.1 -54.3 253.1 -48.1Q253.1 -41.1 249.15 -35.6Q245.2 -30.1 237.5 -27.8L253.7 0ZM215.7 -38.6L226.3 -38.6Q231 -38.6 233.35 -40.9Q235.7 -43.2 235.7 -47.4Q235.7 -51.4 233.35 -53.7Q231 -56 226.3 -56L215.7 -56Z";
 const TZAR_W = 251.3;
 const TZAR_H = 70.2;
-const Mark = ({ x, y, w, c = C.gold }: { x: number; y: number; w: number; c?: string }) => {
+export const Mark = ({ x, y, w, c = C.gold }: { x: number; y: number; w: number; c?: string }) => {
   const k = w / TZAR_W;
   return <path d={TZAR_PATH} fill={c} transform={`translate(${x - w / 2 - 2.4 * k} ${y + (TZAR_H / 2) * k}) scale(${k})`} />;
 };
 
 /** Four-point sparkle */
-const Spark = ({ x, y, s = 1, c = C.gold, cls = "ia-pulse", delay }: { x: number; y: number; s?: number; c?: string; cls?: string; delay?: number }) => (
+export const Spark = ({ x, y, s = 1, c = C.gold, cls = "ia-pulse", delay }: { x: number; y: number; s?: number; c?: string; cls?: string; delay?: number }) => (
   <path
     className={cls}
     style={delay ? d(delay) : undefined}
@@ -58,7 +58,7 @@ const Spark = ({ x, y, s = 1, c = C.gold, cls = "ia-pulse", delay }: { x: number
 );
 
 /** Mountain and sun picture */
-const Pic = ({ x, y, w, h, bg = C.green }: { x: number; y: number; w: number; h: number; bg?: string }) => (
+export const Pic = ({ x, y, w, h, bg = C.green }: { x: number; y: number; w: number; h: number; bg?: string }) => (
   <>
     <rect x={x} y={y} width={w} height={h} rx="2" fill={bg} />
     <circle cx={x + w * 0.72} cy={y + h * 0.32} r={Math.min(w, h) * 0.13} fill={C.gold} />
@@ -66,7 +66,7 @@ const Pic = ({ x, y, w, h, bg = C.green }: { x: number; y: number; w: number; h:
   </>
 );
 
-const Phone = ({ x, y, w = 30, h = 56, children }: { x: number; y: number; w?: number; h?: number; children?: React.ReactNode }) => (
+export const Phone = ({ x, y, w = 30, h = 56, children }: { x: number; y: number; w?: number; h?: number; children?: React.ReactNode }) => (
   <>
     <rect x={x} y={y} width={w} height={h} rx="5" fill={C.ink} stroke={C.line} strokeWidth="1.2" />
     <rect x={x + w / 2 - 5} y={y + 2.5} width="10" height="2" rx="1" fill={C.line} />

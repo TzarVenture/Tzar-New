@@ -513,3 +513,21 @@
   }
 }
 
+
+/* Graphic design page arts: each holds its first frame until its card is
+   hovered or focused (mouse), or while the card is on screen (touch), so a
+   grid of drawings never loops all at once. */
+.gd-art.pf-illo * {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gd-card:hover .gd-art.pf-illo *,
+  .gd-card:focus-within .gd-art.pf-illo * {
+    animation-play-state: running;
+  }
+}
+@media (hover: none) {
+  .gd-card[data-inview="true"] .gd-art.pf-illo * {
+    animation-play-state: running;
+  }
+}

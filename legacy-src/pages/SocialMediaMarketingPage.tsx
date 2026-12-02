@@ -214,23 +214,16 @@ export const SocialMediaMarketingPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              onClick={scrollToForm}
-              className="mt-12 h-11 px-5 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost"
-            >
-              Plan my social media <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </section>
 
-        {/* ── Benefits ── */}
-        <section className="py-8 sm:py-10">
+        {/* ── Benefits: a full-width band breaks the run of art sections ── */}
+        <section className="mt-16 sm:mt-20 py-16 sm:py-20 bg-[#0C1F12] border-y border-[#244A2C]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHead
-              title="What it does for your business"
-              lead="Social media works for you long after a post goes out."
-            />
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 sm:mb-12">
+              <h2 className={`${H2} max-w-xl`}>What it does for your business</h2>
+              <p className={LEAD}>Social media works for you long after a post goes out.</p>
+            </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
               {SMM_BENEFITS.map((b) => (
                 <li key={b.title} tabIndex={0} className={CARD}>
@@ -244,7 +237,7 @@ export const SocialMediaMarketingPage: React.FC = () => {
         </section>
 
         {/* ── How we manage it ── */}
-        <section className="py-8 sm:py-10">
+        <section className="pt-4 sm:pt-6 pb-8 sm:pb-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHead
               title="How we manage your social media"

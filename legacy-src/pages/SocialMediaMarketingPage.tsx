@@ -3,8 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowDown, Phone, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowDown, Phone, Check } from 'lucide-react';
 import { ConsistentCTA } from '@/app/components/ui/ConsistentCTA';
+import { FaqSection } from '@/legacy-src/components/ui/FaqSection';
 import { LeadCaptureForm } from '@/legacy-src/components/ui/LeadCaptureForm';
 import { COMPANY } from '@/data/company';
 import { WaveHero, DarkBackdrop } from '@/app/components/brand/BrandUI';
@@ -48,7 +49,6 @@ function SectionHead({ title, lead }: { title: string; lead: string }) {
 }
 
 export const SocialMediaMarketingPage: React.FC = () => {
-  const [openFaqId, setOpenFaqId] = useState<number | null>(1);
   const cardsRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const boardOffscreen = !useIsOnScreen(boardRef, '200px 0px');
@@ -275,38 +275,7 @@ export const SocialMediaMarketingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── FAQs ── */}
-      <section className="py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 className={H2}>Common questions</h2>
-            <p className={`mt-4 ${LEAD}`}>Platforms, cost, content and results.</p>
-          </div>
-          <div className="lg:col-span-8 border-t border-[#244A2C]">
-            {SMM_FAQS.map((faq) => {
-              const isOpen = openFaqId === faq.id;
-              return (
-                <div key={faq.id} className="border-b border-[#244A2C]">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqId((prev) => (prev === faq.id ? null : faq.id))}
-                    aria-expanded={isOpen}
-                    className="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 cursor-pointer group"
-                  >
-                    <span className="font-montserrat font-bold text-base sm:text-lg text-white">{faq.question}</span>
-                    <span
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${isOpen ? 'bg-[#FFAE00] text-[#0E2015]' : 'bg-[#12301A] text-white group-hover:bg-[#1D4224]'}`}
-                    >
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-                    </span>
-                  </button>
-                  {isOpen && <p className="pb-6 pr-12 text-sm sm:text-base text-white/75 leading-relaxed">{faq.answer}</p>}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <FaqSection faqs={SMM_FAQS} summary="Platforms, cost, content and results." topic="social" />
 
       <ConsistentCTA
         title="Ready to grow on social media?"

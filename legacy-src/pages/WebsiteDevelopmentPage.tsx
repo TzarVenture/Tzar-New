@@ -13,6 +13,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { ConsistentCTA } from '@/app/components/ui/ConsistentCTA';
+import { FaqSection } from '@/legacy-src/components/ui/FaqSection';
 import { LeadCaptureForm } from '@/legacy-src/components/ui/LeadCaptureForm';
 import { LazyLoopVideo } from '@/legacy-src/components/ui/LazyLoopVideo';
 import { COMPANY } from '@/data/company';
@@ -365,12 +366,7 @@ function PhoneSlide({ slide }: { slide: MockupSlide }) {
 }
 
 export const WebsiteDevelopmentPage: React.FC = () => {
-  const [openFaqId, setOpenFaqId] = useState<number | null>(1);
   const [expandedPackages, setExpandedPackages] = useState<Record<string, boolean>>({});
-
-  const toggleFaq = (id: number) => {
-    setOpenFaqId((prev) => (prev === id ? null : id));
-  };
 
   const togglePackageExpand = (id: string) => {
     setExpandedPackages((prev) => ({
@@ -801,38 +797,7 @@ export const WebsiteDevelopmentPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── FAQs ── */}
-      <section className="py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 className={H2}>Common questions</h2>
-            <p className={`mt-4 ${LEAD}`}>Platforms, timing, ownership and support.</p>
-          </div>
-          <div className="lg:col-span-8 border-t border-[#244A2C]">
-            {FAQS.map((faq) => {
-              const isOpen = openFaqId === faq.id;
-              return (
-                <div key={faq.id} className="border-b border-[#244A2C]">
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(faq.id)}
-                    aria-expanded={isOpen}
-                    className="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 cursor-pointer group"
-                  >
-                    <span className="font-montserrat font-bold text-base sm:text-lg text-white">{faq.question}</span>
-                    <span
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${isOpen ? 'bg-[#FFAE00] text-[#0E2015]' : 'bg-[#12301A] text-white group-hover:bg-[#1D4224]'}`}
-                    >
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-                    </span>
-                  </button>
-                  {isOpen && <p className="pb-6 pr-12 text-sm sm:text-base text-white/75 leading-relaxed">{faq.answer}</p>}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <FaqSection faqs={FAQS} summary="Platforms, timing, ownership and support." topic="web" />
 
       <ConsistentCTA
         title="Ready to build your website?"

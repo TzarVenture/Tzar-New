@@ -114,12 +114,9 @@ export const GraphicDesigningPage: React.FC = () => {
                 </a>
               </div>
 
-              {/* Studio picture on a lit disc, so its dark desk and chair stand off the background */}
+              {/* Studio picture on a whole lit disc, so its dark desk and chair stand off the background */}
               <div className="relative mt-6 sm:mt-8 w-full max-w-[560px]">
-                <div aria-hidden="true" className="absolute inset-x-0 top-0 bottom-[8.5%] overflow-hidden">
-                  <div className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[76%] aspect-square rounded-full bg-[#12301A] border border-[#244A2C]" />
-                </div>
-                <div aria-hidden="true" className="absolute left-[6%] right-[6%] bottom-[8.5%] h-px bg-[#2E5A37]" />
+                <div aria-hidden="true" className="absolute left-1/2 top-[3%] -translate-x-1/2 w-[58%] aspect-square rounded-full bg-[#12301A] border border-[#244A2C]" />
                 <Image
                   src="/assets/images/graphic_designing.webp"
                   alt="A Tzar designer working on a brand layout at a studio desk"
@@ -201,14 +198,12 @@ export const GraphicDesigningPage: React.FC = () => {
                 <p className={LEAD}>{c.lead}</p>
               </div>
 
-              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8">
+              {/* No boxes: each drawing stands on the page with its name under it */}
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-12">
                 {c.items.map((item) => (
-                  <li key={item.title} tabIndex={0} className="gd-card group rounded-2xl focus-visible:outline-none">
-                    <DesignArt
-                      name={item.art}
-                      className="border border-[#244A2C] group-hover:border-[#FFAE00] group-focus-visible:border-[#FFAE00] transition-colors duration-300"
-                    />
-                    <h3 className="mt-3 px-0.5 font-montserrat font-bold text-sm sm:text-base leading-snug text-white">{item.title}</h3>
+                  <li key={item.title} tabIndex={0} className="gd-card group text-center rounded-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#FFAE00]">
+                    <DesignArt name={item.art} className="transition-transform duration-300 group-hover:-translate-y-1" />
+                    <h3 className="mt-5 font-montserrat font-bold text-sm sm:text-base leading-snug text-white group-hover:text-[#FFAE00] transition-colors duration-200">{item.title}</h3>
                   </li>
                 ))}
               </ul>

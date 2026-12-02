@@ -37,13 +37,15 @@ const Browser = ({ x = 14, y = 12, w = 92, h = 66, children }: { x?: number; y?:
   </>
 );
 
-/** Small brand mark: a gold disc with a green notch */
-const Mark = ({ x, y, r = 5 }: { x: number; y: number; r?: number }) => (
-  <>
-    <circle cx={x} cy={y} r={r} fill={C.gold} />
-    <path d={`M${x - r * 0.45} ${y + r * 0.45} L${x} ${y - r * 0.5} L${x + r * 0.45} ${y + r * 0.45} Z`} fill={C.ink} />
-  </>
-);
+/** The TZAR wordmark, set in Poppins Bold and converted to a path so it
+    never depends on the font loading. Centred on x, y; w is its width. */
+const TZAR_PATH = "M56.7 -70.2L56.7 -56.5L38.1 -56.5L38.1 0L21 0L21 -56.5L2.4 -56.5L2.4 -70.2ZM83.5 -14L113.7 -14L113.7 0L64.1 0L64.1 -13L94.1 -56.2L64.1 -56.2L64.1 -70.2L113.7 -70.2L113.7 -57.2ZM168.6 -12.4L142.4 -12.4L138.2 0L120.3 0L145.7 -70.2L165.5 -70.2L190.9 0L172.8 0ZM164.2 -25.6L155.5 -51.3L146.9 -25.6ZM234.4 0L219.8 -26.5L215.7 -26.5L215.7 0L198.6 0L198.6 -70.2L227.3 -70.2Q235.6 -70.2 241.45 -67.3Q247.3 -64.4 250.2 -59.35Q253.1 -54.3 253.1 -48.1Q253.1 -41.1 249.15 -35.6Q245.2 -30.1 237.5 -27.8L253.7 0ZM215.7 -38.6L226.3 -38.6Q231 -38.6 233.35 -40.9Q235.7 -43.2 235.7 -47.4Q235.7 -51.4 233.35 -53.7Q231 -56 226.3 -56L215.7 -56Z";
+const TZAR_W = 251.3;
+const TZAR_H = 70.2;
+const Mark = ({ x, y, w, c = C.gold }: { x: number; y: number; w: number; c?: string }) => {
+  const k = w / TZAR_W;
+  return <path d={TZAR_PATH} fill={c} transform={`translate(${x - w / 2 - 2.4 * k} ${y + (TZAR_H / 2) * k}) scale(${k})`} />;
+};
 
 /** Four-point sparkle */
 const Spark = ({ x, y, s = 1, c = C.gold, cls = "ia-pulse", delay }: { x: number; y: number; s?: number; c?: string; cls?: string; delay?: number }) => (
@@ -90,7 +92,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="76" y="58" width="4" height="26" fill={C.line} />
       <rect x="14" y="12" width="92" height="48" rx="3" fill={C.green} stroke={C.line} />
       <rect x="14" y="56" width="92" height="4" fill={C.panel} />
-      <Mark x={32} y={34} r={9} />
+      <Mark x={31} y={34} w={28} />
       <L cls="pf-a-type" x={48} y={26} w={44} h={5} c={C.paper} o={0.95} />
       <L cls="pf-a-type" delay={0.2} x={48} y={35} w={30} c={C.mint} o={0.8} />
       <rect x="48" y="43" width="20" height="7" rx="3.5" fill={C.gold} />
@@ -100,7 +102,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
     <>
       <rect x="18" y="14" width="44" height="60" rx="2" fill={C.paper} transform="rotate(-6 40 44)" />
       <g transform="rotate(-6 40 44)">
-        <Mark x={26} y={22} r={3.5} />
+        <Mark x={28} y={22} w={13} c={C.green} />
         <L x={22} y={32} w={30} c={C.green} o={0.5} h={2} />
         <L x={22} y={37} w={34} c={C.green} o={0.5} h={2} />
         <L x={22} y={42} w={26} c={C.green} o={0.5} h={2} />
@@ -108,7 +110,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="56" y="44" width="46" height="30" rx="2" fill={C.green} stroke={C.line} />
       <path d="M56 46 L79 62 L102 46" fill="none" stroke={C.mint} strokeWidth="1.5" opacity="0.7" />
       <rect x="62" y="20" width="34" height="20" rx="2" fill={C.ink} stroke={C.line} />
-      <Mark x={70} y={30} r={3.5} />
+      <Mark x={70} y={30} w={11} />
       <L x={77} y={27} w={14} c={C.paper} h={2} />
       <L x={77} y={32} w={10} c={C.mint} h={2} />
       <g className="sa-write">
@@ -126,9 +128,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
         <line x1="74" y1="18" x2="74" y2="28" stroke={C.mint} strokeWidth="1.5" />
         <rect x="30" y="28" width="54" height="34" rx="4" fill={C.gold} />
         <rect x="34" y="32" width="46" height="26" rx="2.5" fill="none" stroke={C.ink} strokeWidth="1.2" />
-        <circle cx="45" cy="45" r="6" fill={C.ink} />
-        <L x={55} y={40} w={22} c={C.ink} o={0.9} h={4} />
-        <L x={55} y={48} w={15} c={C.ink} o={0.5} h={3} />
+        <Mark x={57} y={45} w={34} c={C.ink} />
       </g>
     </>
   ),
@@ -136,9 +136,9 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
     <>
       <rect x="32" y="6" width="56" height="78" rx="2" fill={C.paper} />
       <rect x="32" y="6" width="56" height="3" fill={C.gold} />
-      <Mark x={42} y={18} r={5} />
-      <L x={50} y={15} w={22} c={C.green} o={0.9} h={3} />
-      <L x={50} y={20} w={14} c={C.green} o={0.5} h={2} />
+      <Mark x={44} y={17.5} w={17} c={C.green} />
+      <L x={60} y={15} w={22} c={C.green} o={0.9} h={3} />
+      <L x={60} y={20} w={14} c={C.green} o={0.5} h={2} />
       {[30, 36, 42, 48, 54].map((y, i) => (
         <L key={y} cls="pf-a-type" delay={i * 0.15} x={38} y={y} w={[44, 40, 44, 36, 28][i]} c={C.green} o={0.45} h={2} />
       ))}
@@ -152,8 +152,8 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="52" y="16" width="16" height="6" fill={C.line} />
       <path d="M44 26 C44 20 52 22 52 22 H68 C68 22 76 20 76 26 V80 C76 84 74 86 70 86 H50 C46 86 44 84 44 80 Z" fill={C.green} stroke={C.line} />
       <rect x="40" y="40" width="40" height="32" rx="3" fill={C.paper} />
-      <L x={48} y={52} w={24} c={C.ink} o={0.85} h={4} />
-      <L x={51} y={60} w={18} c={C.green} o={0.6} h={2.5} />
+      <Mark x={60} y={53} w={28} c={C.ink} />
+      <L x={51} y={62} w={18} c={C.green} o={0.6} h={2.5} />
       <g className="sa-pop">
         <circle cx="80" cy="40" r="9" fill={C.gold} />
         <path d="M76 40 L79 43 L84.5 37" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -168,7 +168,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
         <L x={24} y={47} w={18} c={C.green} o={0.6} h={2} />
       </g>
       <rect x="42" y="34" width="60" height="36" rx="3" fill={C.green} stroke={C.line} />
-      <Mark x={58} y={52} r={8} />
+      <Mark x={56} y={52} w={22} />
       <L x={71} y={46} w={24} c={C.paper} o={0.95} h={3.5} />
       <L x={71} y={53} w={16} c={C.mint} o={0.8} h={2.5} />
       <Spark x={98} y={26} s={1.3} />
@@ -180,7 +180,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <path d="M76 33 L86 43 H76 Z" fill={C.ink} opacity="0.7" />
       <path d="M12 52 C40 52 52 40 74 40 V52 C60 52 50 64 30 64 H12 Z" fill={C.gold} />
       <path d="M12 58 C40 58 54 46 74 46" fill="none" stroke={C.green} strokeWidth="3" />
-      <Mark x={38} y={40} r={5} />
+      <Mark x={36} y={38} w={18} c={C.green} />
       <rect x="10" y="62" width="100" height="5" rx="2" fill={C.line} />
       {[30, 90].map((x) => (
         <g key={x}>
@@ -200,9 +200,9 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <circle cx="72" cy="45" r="18" fill="none" stroke={C.line} strokeDasharray="2 3" />
       <line x1="20" y1="45" x2="100" y2="45" stroke={C.line} strokeDasharray="2 3" />
       <path className="pf-a-draw" pathLength={1} d="M60 18 A27 27 0 1 1 59.9 18" fill="none" stroke={C.gold} strokeWidth="2.5" />
-      <path d="M46 58 L60 28 L74 58 Z" fill={C.gold} />
-      <path d="M53 58 L60 43 L67 58 Z" fill={C.ink} />
-      {[[60, 28], [46, 58], [74, 58]].map(([x, y]) => (
+      <Mark x={60} y={45} w={40} c={C.paper} />
+      <rect x="35" y="36" width="50" height="18" fill="none" stroke="#2EA0F0" strokeWidth="0.8" />
+      {[[35, 36], [85, 36], [35, 54], [85, 54]].map(([x, y]) => (
         <rect key={`${x}${y}`} x={x - 2} y={y - 2} width="4" height="4" fill={C.paper} stroke={C.ink} strokeWidth="0.8" />
       ))}
     </>
@@ -212,7 +212,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="14" y="14" width="92" height="50" rx="3" fill={C.green} stroke={C.line} />
       <Spark x={22} y={22} s={1.1} />
       <Spark x={98} y={22} s={0.8} c={C.mint} delay={0.5} />
-      <Mark x={60} y={30} r={9} />
+      <Mark x={60} y={30} w={30} />
       <L x={40} y={44} w={40} c={C.paper} o={0.9} h={4} />
       <rect x="36" y="56" width="48" height="26" rx="2" fill={C.paper} />
       <rect x="36" y="56" width="48" height="5" fill={C.gold} />
@@ -269,7 +269,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
   web: () => (
     <Browser>
       <rect x="18" y="20" width="84" height="4" rx="1" fill={C.panel} />
-      <Mark x={22} y={22} r={1.8} />
+      <Mark x={24} y={22} w={8} />
       <L cls="pf-a-type" x={22} y={31} w={46} c={C.paper} o={0.95} h={5} />
       <L cls="pf-a-type" delay={0.2} x={22} y={40} w={34} c={C.mint} o={0.7} h={2.5} />
       <rect x="22" y="46" width="18" height="6" rx="3" fill={C.gold} />
@@ -323,7 +323,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <path d="M22 33 L37 44 L52 33" fill="none" stroke={C.mint} strokeWidth="1.2" transform="rotate(-10 37 42)" />
       <rect x="46" y="6" width="50" height="78" rx="3" fill={C.paper} />
       <rect x="46" y="6" width="50" height="9" rx="3" fill={C.green} />
-      <Mark x={54} y={10.5} r={2.5} />
+      <Mark x={56} y={10.5} w={10} />
       <Pic x={51} y={19} w={40} h={20} />
       <L cls="pf-a-type" x={51} y={44} w={32} c={C.ink} o={0.85} h={3} />
       <L cls="pf-a-type" delay={0.2} x={51} y={50} w={38} c={C.green} o={0.45} h={2} />
@@ -347,7 +347,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
   bannerAd: () => (
     <>
       <rect x="10" y="10" width="100" height="16" rx="2" fill={C.green} stroke={C.line} />
-      <Mark x={18} y={18} r={4} />
+      <Mark x={18.5} y={18} w={13} />
       <L x={26} y={16} w={40} c={C.paper} o={0.9} h={3.5} />
       <rect x="88" y="14" width="18" height="8" rx="4" fill={C.gold} />
       <rect x="10" y="32" width="22" height="52" rx="2" fill={C.panel} stroke={C.line} />
@@ -410,7 +410,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="50" y="8" width="48" height="34" fill={C.gold} />
       <circle cx="74" cy="25" r="11" fill={C.ink} />
       <circle cx="74" cy="25" r="5" fill={C.mint} />
-      <L cls="pf-a-type" x={55} y={47} w={36} c={C.ink} o={0.9} h={5} />
+      <Mark x={72} y={49.5} w={30} c={C.ink} />
       <L cls="pf-a-type" delay={0.2} x={55} y={56} w={28} c={C.green} o={0.6} h={2.5} />
       <L x={55} y={62} w={32} c={C.green} o={0.45} h={2} />
       <rect x="55" y="68" width="16" height="5" rx="2.5" fill={C.green} />
@@ -425,7 +425,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <L x={50} y={46} w={20} c={C.ink} o={0.8} h={3} />
       <L x={50} y={52} w={16} c={C.green} o={0.5} h={2} />
       <L x={50} y={57} w={18} c={C.green} o={0.5} h={2} />
-      <Mark x={88} y={34} r={6} />
+      <Mark x={88} y={34} w={20} />
       <L x={80} y={46} w={16} c={C.paper} o={0.85} h={3} />
       <L x={22} y={30} w={18} c={C.mint} o={0.6} h={2} />
       <L x={22} y={36} w={14} c={C.mint} o={0.6} h={2} />
@@ -438,7 +438,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
         <rect x="34" y="8" width="52" height="76" rx="1.5" fill={C.ink} stroke={C.line} />
         <circle cx="60" cy="36" r="16" fill={C.gold} />
         <rect x="34" y="40" width="52" height="14" fill={C.green} />
-        <L x={40} y={60} w={40} c={C.paper} o={0.95} h={6} />
+        <Mark x={60} y={63} w={40} c={C.paper} />
         <L x={40} y={70} w={26} c={C.mint} o={0.7} h={3} />
         <L x={40} y={76} w={18} c={C.mint} o={0.5} h={2} />
       </g>
@@ -480,7 +480,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
     <>
       <rect x="12" y="22" width="96" height="50" rx="3" fill={C.paper} />
       <path d="M12 24 L60 52 L108 24" fill="none" stroke={C.green} strokeOpacity="0.35" strokeWidth="1.5" />
-      <Mark x={22} y={32} r={4} />
+      <Mark x={25} y={32} w={15} c={C.green} />
       <rect x="40" y="52" width="44" height="14" rx="2" fill={C.green} opacity="0.15" stroke={C.green} strokeOpacity="0.4" />
       <L x={44} y={56} w={28} c={C.green} o={0.6} h={2} />
       <L x={44} y={61} w={20} c={C.green} o={0.6} h={2} />
@@ -494,7 +494,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
     <>
       <rect x="38" y="10" width="48" height="72" rx="2" fill={C.green} stroke={C.line} transform="rotate(6 62 46)" />
       <rect x="32" y="8" width="50" height="74" rx="2" fill={C.gold} />
-      <L x={36} y={12} w={42} c={C.ink} o={1} h={8} />
+      <Mark x={57} y={16} w={38} c={C.ink} />
       <circle cx="57" cy="52" r="15" fill={C.ink} />
       <circle cx="57" cy="46" r="6" fill={C.mint} />
       <path d="M47 62 a10 9 0 0 1 20 0 Z" fill={C.mint} />
@@ -529,7 +529,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       {[0, 1].map((col) => [26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76].map((y) => <L key={`${col}${y}`} x={18 + col * 22} y={y} w={18} c={C.green} o={0.25} h={2} />))}
       <rect className="ia-glow" x="60" y="24" width="44" height="58" rx="1" fill={C.gold} />
       <rect x="62" y="26" width="40" height="54" rx="1" fill={C.green} stroke={C.gold} strokeWidth="1.5" />
-      <Mark x={82} y={42} r={8} />
+      <Mark x={82} y={42} w={28} />
       <L x={68} y={56} w={28} c={C.paper} o={0.9} h={3.5} />
       <L x={72} y={63} w={20} c={C.mint} o={0.6} h={2} />
       <rect x="72" y="69" width="20" height="6" rx="3" fill={C.gold} />
@@ -723,7 +723,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <path d="M44 12 C48 18 72 18 76 12 L100 22 L94 40 L84 36 V82 H36 V36 L26 40 L20 22 Z" fill={C.green} stroke={C.line} strokeLinejoin="round" />
       <path d="M48 12.5 C52 20 68 20 72 12.5" fill="none" stroke={C.ink} strokeWidth="2" />
       <g className="sa-pop">
-        <Mark x={60} y={44} r={10} />
+        <Mark x={60} y={44} w={30} />
       </g>
       <L x={48} y={60} w={24} c={C.mint} o={0.8} h={3} />
     </>
@@ -735,6 +735,9 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <path d="M92 24 L60 36 V80 L92 68 Z" fill={C.gold} />
       <path d="M44 18 L76 30 V40 L72 38.5" fill="none" stroke={C.ink} strokeOpacity="0.35" strokeWidth="5" />
       <path d="M34 42 L54 49.5 V60 L34 52.5 Z" fill={C.paper} opacity="0.9" />
+      <g transform="translate(44 51) skewY(20.6) translate(-44 -51)">
+        <Mark x={44} y={47.5} w={15} c={C.ink} />
+      </g>
       <circle cx="76" cy="52" r="6" fill={C.ink} opacity="0.85" />
       <Spark x={100} y={14} s={1.2} />
       <Spark x={18} y={20} s={0.8} c={C.mint} delay={0.6} />
@@ -745,7 +748,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <g className="ia-swing">
         <path d="M46 34 C46 10 74 10 74 34" fill="none" stroke={C.paper} strokeWidth="3" />
         <path d="M34 30 H86 L90 84 H30 Z" fill={C.paper} />
-        <Mark x={60} y={52} r={10} />
+        <Mark x={60} y={52} w={30} c={C.ink} />
         <L x={48} y={68} w={24} c={C.green} o={0.8} h={3} />
       </g>
     </>
@@ -756,7 +759,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <path className="ia-steam" style={d(0.5)} d="M62 24 C58 18 66 14 62 8" fill="none" stroke={C.mint} strokeWidth="2" strokeLinecap="round" />
       <path d="M78 38 C92 38 92 62 78 62" fill="none" stroke={C.green} strokeWidth="6" />
       <path d="M34 30 H80 V70 C80 78 74 82 68 82 H46 C40 82 34 78 34 70 Z" fill={C.green} stroke={C.line} />
-      <Mark x={57} y={50} r={9} />
+      <Mark x={57} y={50} w={28} />
       <L x={47} y={64} w={20} c={C.mint} o={0.8} h={3} />
       <ellipse cx="57" cy="30" rx="23" ry="3" fill={C.ink} />
     </>
@@ -766,7 +769,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <path d="M22 30 C22 18 34 12 44 12 C54 12 66 18 66 30 L72 36 L66 46 V84 H22 V46 L16 36 Z" fill={C.panel} stroke={C.line} strokeLinejoin="round" />
       <path d="M34 14 C34 26 54 26 54 14" fill={C.ink} />
       <rect x="30" y="58" width="28" height="12" rx="2" fill={C.green} />
-      <L x={34} y={40} w={20} c={C.gold} o={1} h={4} />
+      <Mark x={44} y={42} w={20} />
       <path d="M72 50 C72 38 106 38 106 50 Z" fill={C.gold} />
       <path d="M100 50 C108 50 112 52 112 54 H72 V50 Z" fill={C.gold} />
       <path d="M89 40 V50" stroke={C.ink} strokeOpacity="0.4" />
@@ -779,7 +782,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="14" y="54" width="54" height="8" rx="4" fill={C.gold} transform="rotate(-20 41 58)" />
       <rect x="14" y="54" width="10" height="8" rx="3" fill={C.ink} transform="rotate(-20 41 58)" />
       <rect x="22" y="16" width="34" height="26" rx="3" fill={C.paper} />
-      <Mark x={39} y={29} r={6} />
+      <Mark x={39} y={29} w={24} c={C.ink} />
       <rect x="66" y="56" width="40" height="22" rx="3" fill={C.green} stroke={C.line} />
       <L x={72} y={62} w={20} c={C.paper} o={0.8} h={3} />
       <L x={72} y={68} w={14} c={C.mint} o={0.6} h={2} />
@@ -903,7 +906,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="35" y="12" width="50" height="66" rx="2" fill={C.green} />
       <circle cx="60" cy="36" r="13" fill={C.gold} className="sa-pop" />
       <path d="M53 36 L60 28 L67 36 L60 44 Z" fill={C.ink} />
-      <L x={42} y={56} w={36} c={C.paper} o={0.95} h={4.5} />
+      <Mark x={60} y={58} w={32} c={C.paper} />
       <L x={48} y={64} w={24} c={C.mint} o={0.7} h={2.5} />
       <rect x="55" y="81" width="10" height="2" rx="1" fill={C.line} />
     </>
@@ -927,7 +930,7 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
       <rect x="36" y="8" width="54" height="76" rx="2" fill={C.green} />
       <rect x="30" y="8" width="10" height="76" rx="2" fill={C.panel} />
       <rect x="44" y="14" width="40" height="64" rx="1.5" fill="none" stroke={C.gold} strokeWidth="1" />
-      <L x={50} y={22} w={28} c={C.gold} o={1} h={4.5} />
+      <Mark x={64} y={24} w={28} />
       <L x={54} y={30} w={20} c={C.mint} o={0.7} h={2.5} />
       <circle cx="64" cy="50" r="10" fill="none" stroke={C.gold} strokeWidth="1.5" />
       <Spark x={64} y={50} s={1.4} cls="" />
@@ -941,8 +944,8 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
 export function DesignArt({ name, className = "" }: { name: DesignArtName; className?: string }) {
   const Art = ART[name];
   return (
-    <div aria-hidden="true" className={`gd-art pf-illo relative overflow-hidden rounded-2xl bg-[#0C1F12] ${className}`}>
-      <svg viewBox="0 0 120 90" className="block w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+    <div aria-hidden="true" className={`gd-art pf-illo relative ${className}`}>
+      <svg viewBox="0 0 120 90" className="block w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
         <Art />
       </svg>
     </div>
@@ -966,20 +969,22 @@ export function StudioBoard({ className = "" }: { className?: string }) {
         <line x1="50" y1="134" x2="290" y2="134" stroke={C.green} strokeOpacity="0.25" strokeDasharray="4 5" />
         <line x1="170" y1="36" x2="170" y2="232" stroke={C.green} strokeOpacity="0.25" strokeDasharray="4 5" />
         <path className="pf-a-draw" pathLength={1} d="M170 64 A70 70 0 1 1 169.9 64" fill="none" stroke={C.gold} strokeWidth="10" strokeLinecap="round" />
-        <path d="M128 172 L170 92 L212 172 Z" fill={C.ink} />
-        <path d="M150 172 L170 134 L190 172 Z" fill={C.gold} />
-        {[[170, 92], [128, 172], [212, 172]].map(([x, y]) => (
+        <Mark x={170} y={134} w={124} c={C.ink} />
+        <rect x="98" y="108" width="144" height="52" fill="none" stroke="#2EA0F0" strokeWidth="1.6" />
+        {[[98, 108], [242, 108], [98, 160], [242, 160]].map(([x, y]) => (
           <rect key={`${x}${y}`} x={x - 5} y={y - 5} width="10" height="10" fill={C.paper} stroke="#2EA0F0" strokeWidth="1.6" />
         ))}
         <rect x="44" y="246" width="96" height="10" rx="5" fill={C.ink} opacity="0.85" />
         <rect x="150" y="246" width="52" height="10" rx="5" fill={C.green} opacity="0.45" />
 
         {/* Pen tool */}
+        <g transform="translate(24 36)">
         <g className="sa-write">
           <path d="M226 186 L250 168 L276 206 L258 226 Z" fill={C.ink} />
           <path d="M250 168 L258 226" stroke={C.mint} strokeWidth="2" />
           <circle cx="255" cy="204" r="4" fill={C.mint} />
           <path d="M226 186 L218 176 L242 158 L250 168 Z" fill={C.gold} />
+        </g>
         </g>
 
         {/* Palette panel */}

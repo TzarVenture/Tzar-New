@@ -124,7 +124,7 @@ export const GraphicDesigningPage: React.FC = () => {
                   height={1024}
                   priority
                   sizes="(max-width: 640px) 92vw, 560px"
-                  className="relative w-full h-auto"
+                  className="relative w-full h-auto [mask-image:linear-gradient(to_bottom,#000_72%,transparent_96%)]"
                 />
               </div>
             </div>

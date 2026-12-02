@@ -116,7 +116,7 @@ export const GraphicDesigningPage: React.FC = () => {
 
               {/* Studio picture on a whole lit disc, so its dark desk and chair stand off the background */}
               <div className="relative mt-6 sm:mt-8 w-full max-w-[560px]">
-                <div aria-hidden="true" className="absolute left-1/2 top-[3%] -translate-x-1/2 w-[58%] aspect-square rounded-full bg-[#12301A] border border-[#244A2C]" />
+                <div aria-hidden="true" className="absolute left-1/2 top-[3%] -translate-x-1/2 w-[58%] aspect-square rounded-full bg-[#12301A] border border-[#244A2C] [mask-image:linear-gradient(to_bottom,#000_45%,transparent_80%)]" />
                 <Image
                   src="/assets/images/graphic_designing.webp"
                   alt="A Tzar designer working on a brand layout at a studio desk"

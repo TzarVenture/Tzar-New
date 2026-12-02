@@ -48,7 +48,7 @@ export const DESIGN_CATEGORIES: DesignCategory[] = [
   },
   {
     id: 'print-design',
-    label: 'Print',
+    label: 'Print design',
     lead: 'Print-ready files with the right bleed, colour and resolution, so the first run comes out right.',
     items: [
       { title: 'Flyers', art: 'flyer' },
@@ -69,7 +69,7 @@ export const DESIGN_CATEGORIES: DesignCategory[] = [
   },
   {
     id: 'graphic-design',
-    label: 'Graphics',
+    label: 'Graphic design',
     lead: 'Visuals for presentations, social posts, reports and campaigns.',
     items: [
       { title: 'Social and ad graphics', art: 'graphic' },
@@ -84,7 +84,7 @@ export const DESIGN_CATEGORIES: DesignCategory[] = [
   },
   {
     id: 'product-merchandise',
-    label: 'Packaging and merch',
+    label: 'Packaging and merchandise',
     lead: 'Boxes, labels and branded gear for your shelf, your team and your events.',
     items: [
       { title: 'Packaging', art: 'packaging' },
@@ -97,7 +97,7 @@ export const DESIGN_CATEGORIES: DesignCategory[] = [
   },
   {
     id: 'art-illustration',
-    label: 'Illustration',
+    label: 'Art and illustration',
     lead: 'Drawn by hand for covers, characters, cards and campaigns.',
     items: [
       { title: 'Illustrations', art: 'illustration' },

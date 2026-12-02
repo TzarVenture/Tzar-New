@@ -938,10 +938,10 @@ const ART: Record<DesignArtName, () => React.ReactElement> = {
   ),
 };
 
-export function DesignArt({ name }: { name: DesignArtName }) {
+export function DesignArt({ name, className = "" }: { name: DesignArtName; className?: string }) {
   const Art = ART[name];
   return (
-    <div aria-hidden="true" className="gd-art pf-illo relative overflow-hidden rounded-xl bg-[#0A1C10] border border-[#1E3D25]">
+    <div aria-hidden="true" className={`gd-art pf-illo relative overflow-hidden rounded-2xl bg-[#0C1F12] ${className}`}>
       <svg viewBox="0 0 120 90" className="block w-full h-auto" xmlns="http://www.w3.org/2000/svg">
         <Art />
       </svg>
@@ -949,90 +949,59 @@ export function DesignArt({ name }: { name: DesignArtName }) {
   );
 }
 
-/* ── Process marks (48 x 48), one per step ─────────────────────────────── */
+/* ── Studio board (intro section) ──────────────────────────────────────────
+   A logo being built on an artboard, with the palette and type it uses.
+   The guide circle draws itself and the pen moves while the board is on
+   screen; at rest it is the finished picture. */
 
-export type DesignStepName = "brief" | "moodboard" | "concepts" | "revise" | "deliver";
-
-const STEP: Record<DesignStepName, () => React.ReactElement> = {
-  brief: () => (
-    <>
-      <rect x="8" y="6" width="28" height="36" rx="3" fill={C.paper} />
-      <rect x="16" y="3" width="12" height="6" rx="2" fill={C.green} />
-      {[15, 21, 27, 33].map((y, i) => (
-        <g key={y}>
-          <rect x="12" y={y} width="4" height="4" rx="1" fill={i < 2 ? C.gold : "none"} stroke={C.green} strokeWidth="1" />
-          <rect className="pf-a-type" style={d(i * 0.15)} x="19" y={y + 1} width={[12, 10, 13, 8][i]} height="2" rx="1" fill={C.green} opacity="0.6" />
-        </g>
-      ))}
-      <g className="sa-write">
-        <path d="M40 18 L45 23 L33 37 L28 39 L30 34 Z" fill={C.gold} />
-        <path d="M30 34 L28 39 L33 37 Z" fill={C.ink} />
-      </g>
-    </>
-  ),
-  moodboard: () => (
-    <>
-      <rect x="4" y="6" width="40" height="36" rx="3" fill={C.ink} stroke={C.line} />
-      <rect x="8" y="10" width="15" height="14" rx="1.5" fill={C.gold} />
-      <rect x="25" y="10" width="15" height="8" rx="1.5" fill={C.mint} />
-      <rect x="25" y="20" width="15" height="18" rx="1.5" fill={C.green} />
-      <rect x="8" y="26" width="15" height="12" rx="1.5" fill={C.paper} />
-      {[C.gold, C.mint, C.green].map((c, i) => <circle key={i} className="ia-pulse" style={d(i * 0.2)} cx={12 + i * 6} cy="32" r="2" fill={c} stroke={C.ink} strokeWidth="0.6" />)}
-    </>
-  ),
-  concepts: () => (
-    <>
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <rect x={3 + i * 15} y="12" width="13" height="24" rx="2" fill={i === 1 ? C.gold : C.green} className={i === 1 ? "sa-pop" : undefined} />
-          {i === 0 && <circle cx="9.5" cy="22" r="3.5" fill={C.mint} />}
-          {i === 1 && <path d="M20 26 L24.5 18 L29 26 Z" fill={C.ink} />}
-          {i === 2 && <rect x="36" y="19" width="7" height="7" rx="1" fill={C.mint} />}
-          <rect x={5 + i * 15} y="30" width="9" height="2" rx="1" fill={i === 1 ? C.ink : C.paper} opacity="0.6" />
-        </g>
-      ))}
-    </>
-  ),
-  revise: () => (
-    <>
-      <rect x="6" y="8" width="28" height="34" rx="3" fill={C.paper} />
-      <circle cx="20" cy="20" r="6" fill={C.green} />
-      <rect x="11" y="31" width="18" height="2.5" rx="1.25" fill={C.green} opacity="0.5" />
-      <g className="sa-pop">
-        <path d="M28 4 H44 V18 H34 L30 22 V18 H28 Z" fill={C.gold} />
-        <rect x="31" y="8" width="10" height="2" rx="1" fill={C.ink} />
-        <rect x="31" y="12" width="7" height="2" rx="1" fill={C.ink} />
-      </g>
-      <g className="ia-spin">
-        <path d="M44 32 A8 8 0 1 1 40 25" fill="none" stroke={C.mint} strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M37 23 L40.5 25 L38.5 28.5" fill="none" stroke={C.mint} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    </>
-  ),
-  deliver: () => (
-    <>
-      <path d="M4 14 H18 L22 18 H44 V42 H4 Z" fill={C.green} />
-      <rect x="4" y="20" width="40" height="22" rx="2" fill={C.panel} stroke={C.line} />
-      {["AI", "PDF", "PNG"].map((t, i) => (
-        <g key={t}>
-          <rect x={8 + i * 12} y="26" width="10" height="12" rx="1.5" fill={[C.gold, C.paper, C.mint][i]} />
-          <text x={13 + i * 12} y="34.5" textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="3.6" fill={C.ink}>{t}</text>
-        </g>
-      ))}
-      <g className="sa-pop">
-        <circle cx="40" cy="12" r="7" fill={C.gold} />
-        <path d="M36.8 12 L39 14.2 L43.2 9.8" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    </>
-  ),
-};
-
-export function DesignStepArt({ name, className = "" }: { name: DesignStepName; className?: string }) {
-  const Art = STEP[name];
+export function StudioBoard({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`pf-illo ${className}`}>
-      <svg viewBox="0 0 48 48" className="block w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
-        <Art />
+      <svg viewBox="0 0 480 360" className="block w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+        {/* Artboard */}
+        <rect x="20" y="24" width="300" height="250" rx="12" fill={C.paper} />
+        {[80, 140, 200, 260].map((x) => <line key={x} x1={x} y1="24" x2={x} y2="274" stroke={C.green} strokeOpacity="0.08" />)}
+        {[84, 144, 204].map((y) => <line key={y} x1="20" y1={y} x2="320" y2={y} stroke={C.green} strokeOpacity="0.08" />)}
+        <circle cx="170" cy="134" r="86" fill="none" stroke={C.green} strokeOpacity="0.25" strokeDasharray="4 5" />
+        <line x1="50" y1="134" x2="290" y2="134" stroke={C.green} strokeOpacity="0.25" strokeDasharray="4 5" />
+        <line x1="170" y1="36" x2="170" y2="232" stroke={C.green} strokeOpacity="0.25" strokeDasharray="4 5" />
+        <path className="pf-a-draw" pathLength={1} d="M170 64 A70 70 0 1 1 169.9 64" fill="none" stroke={C.gold} strokeWidth="10" strokeLinecap="round" />
+        <path d="M128 172 L170 92 L212 172 Z" fill={C.ink} />
+        <path d="M150 172 L170 134 L190 172 Z" fill={C.gold} />
+        {[[170, 92], [128, 172], [212, 172]].map(([x, y]) => (
+          <rect key={`${x}${y}`} x={x - 5} y={y - 5} width="10" height="10" fill={C.paper} stroke="#2EA0F0" strokeWidth="1.6" />
+        ))}
+        <rect x="44" y="246" width="96" height="10" rx="5" fill={C.ink} opacity="0.85" />
+        <rect x="150" y="246" width="52" height="10" rx="5" fill={C.green} opacity="0.45" />
+
+        {/* Pen tool */}
+        <g className="sa-write">
+          <path d="M226 186 L250 168 L276 206 L258 226 Z" fill={C.ink} />
+          <path d="M250 168 L258 226" stroke={C.mint} strokeWidth="2" />
+          <circle cx="255" cy="204" r="4" fill={C.mint} />
+          <path d="M226 186 L218 176 L242 158 L250 168 Z" fill={C.gold} />
+        </g>
+
+        {/* Palette panel */}
+        <rect x="290" y="52" width="170" height="122" rx="12" fill={C.ink} stroke={C.line} />
+        {[C.ink, C.green, C.gold, C.mint, C.paper].map((c, i) => (
+          <g key={c}>
+            <circle cx={318 + i * 29} cy="86" r="12" fill={c} stroke={C.line} strokeWidth="1.5" />
+            <rect x={309 + i * 29} y="108" width="18" height="4" rx="2" fill={C.paper} opacity="0.35" />
+          </g>
+        ))}
+        <rect x="306" y="134" width="138" height="24" rx="6" fill={C.panel} />
+        <rect x="306" y="134" width="88" height="24" rx="6" fill={C.gold} />
+
+        {/* Type panel */}
+        <rect x="250" y="196" width="210" height="140" rx="12" fill={C.green} stroke={C.line} />
+        <text x="272" y="282" fontFamily="Montserrat, sans-serif" fontWeight="900" fontSize="74" fill={C.paper}>Aa</text>
+        <rect x="378" y="226" width="62" height="8" rx="4" fill={C.gold} />
+        <rect x="378" y="244" width="48" height="6" rx="3" fill={C.mint} opacity="0.7" />
+        <rect x="378" y="258" width="56" height="6" rx="3" fill={C.mint} opacity="0.7" />
+        <rect x="272" y="304" width="168" height="6" rx="3" fill={C.paper} opacity="0.3" />
+        <Spark x={444} y={30} s={2.4} />
+        <Spark x={36} y={312} s={1.6} c={C.mint} delay={0.6} />
       </svg>
     </div>
   );

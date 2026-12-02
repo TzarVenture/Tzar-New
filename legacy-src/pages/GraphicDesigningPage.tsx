@@ -6,34 +6,19 @@ import Image from 'next/image';
 import { ArrowRight, ArrowDown, Phone, Check, ChevronDown } from 'lucide-react';
 import { ConsistentCTA } from '@/app/components/ui/ConsistentCTA';
 import { LeadCaptureForm } from '@/legacy-src/components/ui/LeadCaptureForm';
-import { ClientMarquee } from '@/legacy-src/components/home/tech/ClientMarquee';
 import { COMPANY } from '@/data/company';
 import { WaveHero, DarkBackdrop } from '@/app/components/brand/BrandUI';
-import { DesignArt, DesignStepArt, type DesignStepName } from '@/legacy-src/components/graphic-design/DesignArt';
+import { DesignArt, StudioBoard } from '@/legacy-src/components/graphic-design/DesignArt';
+import { LogoMarquee } from '@/legacy-src/components/graphic-design/LogoMarquee';
+import { useIsOnScreen } from '@/legacy-src/components/home/tech/useIsOnScreen';
 import { DESIGN_CATEGORIES, DESIGN_FAQS } from '@/legacy-src/data/graphicDesignPage';
 
 /* ──────────────────────────────────────────────────────────────────────────
    01. CONTENT
 ────────────────────────────────────────────────────────────────────────── */
 
-// How we work: a real sequence, so it is numbered
-const STEPS: { title: string; desc: string; art: DesignStepName }[] = [
-  { title: 'Brief', desc: 'You tell us what it is for, who it speaks to and where it will be used.', art: 'brief' },
-  { title: 'Research and moodboard', desc: 'We look at your market and agree a direction for colour, type and style.', art: 'moodboard' },
-  { title: 'First concepts', desc: 'You see a few different routes, each one designed properly, not sketched.', art: 'concepts' },
-  { title: 'Feedback and changes', desc: 'We refine the one you pick, in the rounds agreed in your quote.', art: 'revise' },
-  { title: 'Final files', desc: 'Source files, print-ready PDFs and web formats, named and organised.', art: 'deliver' },
-];
-
-// Every project ends with these
-const INCLUDED = [
-  'Original artwork drawn for you, never a template',
-  'Editable source files in Illustrator, Photoshop or Figma',
-  'Print-ready PDFs with bleed and crop marks',
-  'Web formats: SVG, PNG and WebP',
-  'Colour codes for print and screen (CMYK, RGB, HEX)',
-  'Full rights to use the final artwork',
-];
+// The three things every design comes with (from the original page)
+const PROMISES = ['Custom artwork, drawn for you', 'Ready for print and screen', 'Source files included'];
 
 // Form values are left exactly as before; they route leads in the CRM.
 const DESIGN_FORM_SERVICES = [
@@ -52,24 +37,15 @@ const H2 = 'font-montserrat font-black text-3xl sm:text-4xl lg:text-[2.75rem] tr
 const LEAD = 'text-base sm:text-lg text-[#B6F8DD] max-w-md leading-relaxed';
 
 export const GraphicDesigningPage: React.FC = () => {
-  const [tab, setTab] = useState(DESIGN_CATEGORIES[0].id);
   const [openFaqId, setOpenFaqId] = useState<number | null>(1);
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const galleryRef = useRef<HTMLDivElement>(null);
-
-  // Old links such as /graphic-designing#print-design open that tab.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (DESIGN_CATEGORIES.some((c) => c.id === id)) {
-      setTab(id);
-      document.getElementById('what-we-design')?.scrollIntoView({ block: 'start' });
-    }
-  }, []);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const boardOffscreen = !useIsOnScreen(boardRef, '200px 0px');
 
   // Touch screens: a card's drawing plays while the card is on screen
   // (mouse users get it on hover; see .gd-art in brand.css).
   useEffect(() => {
-    const root = galleryRef.current;
+    const root = servicesRef.current;
     if (!root || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => ((e.target as HTMLElement).dataset.inview = e.isIntersecting ? 'true' : 'false')),
@@ -78,15 +54,6 @@ export const GraphicDesigningPage: React.FC = () => {
     root.querySelectorAll('.gd-card').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
-
-  const onTabKey = (e: React.KeyboardEvent, i: number) => {
-    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const next = DESIGN_CATEGORIES[(i + step + DESIGN_CATEGORIES.length) % DESIGN_CATEGORIES.length];
-    setTab(next.id);
-    tabRefs.current[next.id]?.focus();
-  };
 
   const scrollToForm = () => {
     document.getElementById('Contactform')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -139,7 +106,7 @@ export const GraphicDesigningPage: React.FC = () => {
               </p>
 
               <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a href="#what-we-design" className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary">
+                <a href="#logo-branding" className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary">
                   See what we design <ArrowDown className="w-4 h-4" />
                 </a>
                 <a href={tel} aria-label={`Call ${COMPANY.phone}`} className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
@@ -186,139 +153,93 @@ export const GraphicDesigningPage: React.FC = () => {
         </div>
       </WaveHero>
 
-      {/* ── What we design: one tab per kind of work, every item drawn ── */}
-      <section id="what-we-design" className="py-16 sm:py-20 lg:py-24 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <h2 className={`${H2} max-w-xl`}>What we design</h2>
-            <p className={LEAD}>Fifty-nine kinds of work, from a business card to a trade show booth.</p>
-          </div>
-
-          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div role="tablist" aria-label="Kind of design" className="inline-flex p-1.5 rounded-2xl bg-[#0C1F12] border border-[#244A2C]">
-              {DESIGN_CATEGORIES.map((c, i) => {
-                const on = c.id === tab;
-                return (
-                  <button
-                    key={c.id}
-                    ref={(el) => { tabRefs.current[c.id] = el; }}
-                    type="button"
-                    role="tab"
-                    id={`tab-${c.id}`}
-                    aria-selected={on}
-                    aria-controls={`panel-${c.id}`}
-                    tabIndex={on ? 0 : -1}
-                    onClick={() => setTab(c.id)}
-                    onKeyDown={(e) => onTabKey(e, i)}
-                    className={`pf-chip h-10 px-4 sm:px-5 whitespace-nowrap rounded-xl font-montserrat font-bold text-sm transition-colors duration-200 cursor-pointer ${
-                      on ? 'bg-[#FFAE00] text-[#0E2015]' : 'text-white/75 hover:text-white'
-                    }`}
-                  >
-                    {c.label}
-                    <span className={`ml-2 font-semibold ${on ? 'text-[#0E2015]/60' : 'text-white/40'}`}>{c.items.length}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Every panel stays in the page for search engines; only the open one shows. */}
-          <div ref={galleryRef} className="mt-8 sm:mt-10">
-            {DESIGN_CATEGORIES.map((c) => (
-              <div key={c.id} id={`panel-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} hidden={c.id !== tab}>
-                <h3 className="sr-only">{c.label}</h3>
-                <p className="text-base text-white/80 leading-relaxed max-w-2xl">{c.lead}</p>
-
-                <ul className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-                  {c.items.map((item) => (
-                    <li
-                      key={item.title}
-                      tabIndex={0}
-                      className="gd-card group rounded-2xl border border-[#244A2C] bg-[#0C1F12] p-2 sm:p-2.5 hover:border-[#FFAE00] focus-visible:border-[#FFAE00] focus-visible:outline-none transition-colors duration-300"
-                    >
-                      <DesignArt name={item.art} />
-                      <p className="px-1 pt-3 pb-1.5 font-montserrat font-bold text-sm sm:text-[15px] leading-snug text-white">{item.title}</p>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <button
-                    type="button"
-                    onClick={scrollToForm}
-                    className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost"
-                  >
-                    Get a quote <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <p className="text-sm text-white/60">Need something not listed? Ask us; if it is designed, we design it.</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── How we work ── */}
+      {/* ── Intro: what we do, with a logo being built on the board ── */}
       <section className="py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 sm:mb-16">
-            <h2 className={`${H2} max-w-xl`}>How we work</h2>
-            <p className={LEAD}>Five steps from your brief to files you can print and publish.</p>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6">
+            <h2 className={`${H2} max-w-xl`}>Ideas, turned into designs that work.</h2>
+            <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+              Good design does more than look nice. It tells people who you are, earns their trust and makes the next step obvious.
+            </p>
+            <p className="mt-4 text-base text-white/70 leading-relaxed max-w-xl">
+              From your logo and brand colours to brochures, packaging, web pages and social posts, we plan every piece around what it has to do, then draw it with care for colour, type and detail.
+            </p>
 
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-10 lg:gap-y-0 gap-x-8">
-            {STEPS.map((step, i) => {
-              const last = i === STEPS.length - 1;
-              return (
-                <li key={step.title} className="relative flex gap-5 sm:flex-col sm:items-center sm:gap-0 sm:text-center">
-                  {!last && (
-                    <span aria-hidden="true" className="sm:hidden absolute left-[43px] top-[96px] -bottom-9 border-l-2 border-dashed border-[#2E5A37]" />
-                  )}
-                  {!last && (
-                    <span aria-hidden="true" className="hidden lg:block absolute top-[52px] left-[calc(50%+64px)] right-[calc(-50%+36px)] border-t-2 border-dashed border-[#2E5A37]" />
-                  )}
-                  <DesignStepArt name={step.art} className="w-[88px] h-[88px] sm:w-[96px] sm:h-[96px] lg:w-[104px] lg:h-[104px] shrink-0" />
-                  <div className="pt-1 sm:pt-0 sm:mt-6 sm:flex sm:flex-col sm:items-center">
-                    <span className="font-montserrat font-black text-sm text-[#FFAE00]">{String(i + 1).padStart(2, '0')}</span>
-                    <h3 className="mt-1.5 font-montserrat font-bold text-lg leading-snug text-white">{step.title}</h3>
-                    <p className="mt-2 text-sm text-white/70 leading-relaxed max-w-xs">{step.desc}</p>
-                  </div>
+            <ul className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-x-7 gap-y-3">
+              {PROMISES.map((p) => (
+                <li key={p} className="flex items-center gap-2.5 text-sm sm:text-base font-semibold text-white">
+                  <span className="w-5 h-5 rounded-full bg-[#FFAE00] text-[#0E2015] flex items-center justify-center shrink-0">
+                    <Check className="w-3 h-3" strokeWidth={3.5} />
+                  </span>
+                  {p}
                 </li>
-              );
-            })}
-          </ol>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              onClick={scrollToForm}
+              className="mt-8 h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary"
+            >
+              Get a free consultation <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div ref={boardRef} className={`lg:col-span-6${boardOffscreen ? ' is-offscreen' : ''}`}>
+            <StudioBoard className="w-full max-w-[560px] mx-auto" />
+          </div>
         </div>
       </section>
 
-      {/* ── What you get ── */}
-      <section className="py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 className={H2}>What you get</h2>
-            <p className={`mt-4 ${LEAD}`}>Every project ends with files your printer, developer and team can use straight away.</p>
-          </div>
-          <ul className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-[#244A2C]">
-            {INCLUDED.map((item) => (
-              <li key={item} className="flex items-start gap-3.5 py-5 border-b border-[#244A2C]">
-                <span className="mt-0.5 w-6 h-6 rounded-full bg-[#FFAE00] text-[#0E2015] flex items-center justify-center shrink-0">
-                  <Check className="w-3.5 h-3.5" strokeWidth={3.5} />
-                </span>
-                <span className="text-base text-white/90 leading-snug">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* ── One section per kind of work, every item drawn ── */}
+      <div ref={servicesRef}>
+        {DESIGN_CATEGORIES.map((c) => (
+          <section key={c.id} id={c.id} className="py-8 sm:py-10 scroll-mt-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="border-t border-[#244A2C] pt-12 sm:pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <h2 className={`${H2} max-w-xl`}>{c.label}</h2>
+                <p className={LEAD}>{c.lead}</p>
+              </div>
+
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8">
+                {c.items.map((item) => (
+                  <li key={item.title} tabIndex={0} className="gd-card group rounded-2xl focus-visible:outline-none">
+                    <DesignArt
+                      name={item.art}
+                      className="border border-[#244A2C] group-hover:border-[#FFAE00] group-focus-visible:border-[#FFAE00] transition-colors duration-300"
+                    />
+                    <h3 className="mt-3 px-0.5 font-montserrat font-bold text-sm sm:text-base leading-snug text-white">{item.title}</h3>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                onClick={scrollToForm}
+                className="mt-10 h-11 px-5 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost"
+              >
+                Enquire about {c.label.toLowerCase()} <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </section>
+        ))}
+      </div>
 
       {/* ── Clients ── */}
-      <div className="pt-6 pb-10 sm:pb-14">
-        <ClientMarquee />
-        <div className="flex justify-center px-4">
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="border-t border-[#244A2C] pt-12 sm:pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 sm:mb-12">
+            <h2 className={`${H2} max-w-xl`}>Brands that trust us</h2>
+            <p className={LEAD}>National names and local favourites, across retail, education, finance and events.</p>
+          </div>
+        </div>
+        <LogoMarquee />
+        <div className="mt-10 flex justify-center px-4">
           <Link href="/our-client" className="h-11 px-5 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
             See all clients <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-      </div>
+      </section>
 
       {/* ── FAQs ── */}
       <section className="py-16 sm:py-20 lg:py-24">

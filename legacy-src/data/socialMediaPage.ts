@@ -13,32 +13,32 @@ export interface SocialItem {
 export const SMM_GOALS: SocialItem[] = [
   {
     title: 'Audience growth',
-    text: 'More of the right followers on the platforms that matter to your business.',
+    text: 'More of the right followers, on the right platforms.',
     art: 'growth',
   },
   {
     title: 'Engagement',
-    text: 'Content your audience wants to like, comment on and share, posted where they will see it.',
+    text: 'Posts people want to like, comment on and share.',
     art: 'engagement',
   },
   {
     title: 'Website traffic',
-    text: 'More clicks through to your website from people who are ready to buy.',
+    text: 'Clicks to your site from people ready to buy.',
     art: 'traffic',
   },
   {
     title: 'Retargeting',
-    text: 'Ads that bring existing customers and followers back to buy again.',
+    text: 'Ads that bring past customers back to buy again.',
     art: 'retarget',
   },
   {
     title: 'Collaborations',
-    text: 'Partnerships with brands and creators who put you in front of new followers.',
+    text: 'Brand and creator partners who bring new followers.',
     art: 'collab',
   },
   {
     title: 'Video ads and live video',
-    text: 'Reels, video ads and live sessions that build trust in real time.',
+    text: 'Reels, video ads and lives that build trust.',
     art: 'video',
   },
 ];
@@ -46,22 +46,22 @@ export const SMM_GOALS: SocialItem[] = [
 export const SMM_BENEFITS: SocialItem[] = [
   {
     title: 'More people know your brand',
-    text: 'Posts, reels and stories put your name and image in front of new people every day.',
+    text: 'Your name in front of new people every day.',
     art: 'awareness',
   },
   {
     title: 'Customers stay loyal',
-    text: 'Regular, friendly conversation builds trust in your brand, products and team.',
+    text: 'Regular conversation that builds trust.',
     art: 'loyalty',
   },
   {
     title: 'Honest feedback',
-    text: 'Comments, reviews and messages tell you what customers think, so you can improve.',
+    text: 'Comments and reviews show what to improve.',
     art: 'feedback',
   },
   {
     title: 'A list of future customers',
-    text: 'Followers and enquiries become a base of people you can turn into paying customers.',
+    text: 'Followers who become paying customers.',
     art: 'leads',
   },
 ];
@@ -69,32 +69,32 @@ export const SMM_BENEFITS: SocialItem[] = [
 export const SMM_PRACTICES: SocialItem[] = [
   {
     title: 'One brand, every platform',
-    text: 'Each platform has its own style, but your brand should feel the same everywhere, whether it is friendly, fun or trustworthy. We keep your look and voice consistent across all of them.',
+    text: 'The same look and voice on every platform.',
     art: 'brandImage',
   },
   {
     title: 'Promoting your content',
-    text: 'Social media is the fastest way to get your new blog posts and pages read. Once you have a loyal following, every new piece reaches them straight away, and good content brings in more followers.',
+    text: 'Every new blog post and page shared with your followers.',
     art: 'contentPromo',
   },
   {
     title: 'Sharing useful links',
-    text: 'Not everything you post has to be yours. Sharing helpful articles from other sources gives your audience more reasons to follow you.',
+    text: 'Helpful articles from others that give people a reason to follow.',
     art: 'curated',
   },
   {
     title: 'Watching competitors',
-    text: 'We track what your competitors post and which of it works, then use those lessons to do better for you.',
+    text: 'We track what works for them and do it better.',
     art: 'competitors',
   },
   {
     title: 'Facebook',
-    text: 'We set up and run your Facebook business page with a clear layout, strong visuals and a light, friendly tone, and pair it with cost-effective ads to reach more people.',
+    text: 'A well-run business page, backed by low-cost ads.',
     art: 'facebook',
   },
   {
     title: 'YouTube',
-    text: 'YouTube is the biggest place to share video. Rather than chasing viral hits, we make useful how-to videos that rank well in Google and YouTube search.',
+    text: 'Useful how-to videos that rank in Google and YouTube search.',
     art: 'youtube',
   },
 ];

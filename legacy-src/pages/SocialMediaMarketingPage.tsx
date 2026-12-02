@@ -163,12 +163,9 @@ export const SocialMediaMarketingPage: React.FC = () => {
       <section className="py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
-            <h2 className={`${H2} max-w-xl`}>Connect with your audience and turn followers into customers.</h2>
-            <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-              We build a social media plan around your business goals and the people you want to reach.
-            </p>
-            <p className="mt-4 text-base text-white/70 leading-relaxed max-w-xl">
-              From reel scripts to LinkedIn carousels, our team plans, creates and runs campaigns across Instagram, LinkedIn, Facebook and YouTube, so your brand voice is heard by the right people.
+            <h2 className={`${H2} max-w-xl`}>Turn followers into customers.</h2>
+            <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-lg">
+              A plan built around your goals, and a team that creates and runs it on Instagram, LinkedIn, Facebook and YouTube.
             </p>
 
             <ul className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-x-7 gap-y-3">
@@ -203,14 +200,14 @@ export const SocialMediaMarketingPage: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHead
               title="What we work towards"
-              lead="A content and collaboration plan built to grow your following and bring in customers."
+              lead="Six goals behind every campaign."
             />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 sm:gap-y-14">
               {SMM_GOALS.map((g) => (
                 <li key={g.title} tabIndex={0} className={CARD}>
                   <SocialArt name={g.art} className="max-w-[300px] transition-transform duration-300 group-hover:-translate-y-1" />
                   <h3 className={`mt-6 ${CARD_TITLE}`}>{g.title}</h3>
-                  <p className={`${CARD_TEXT} max-w-sm`}>{g.text}</p>
+                  <p className={`${CARD_TEXT} max-w-xs`}>{g.text}</p>
                 </li>
               ))}
             </ul>

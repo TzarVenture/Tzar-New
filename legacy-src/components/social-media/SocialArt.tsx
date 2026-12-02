@@ -127,12 +127,16 @@ const ART: Record<SocialArtName, () => React.ReactElement> = {
       <circle cx="62" cy="48" r="21" fill={C.ink} />
       <circle cx="62" cy="48" r="12" fill={C.green} />
       <circle cx="62" cy="48" r="5" fill={C.gold} />
+      {/* Arrow stuck in the bullseye: tip hidden in the centre, flights outside */}
       <g className="sa-link-a">
-        <line x1="62" y1="48" x2="94" y2="16" stroke={C.paper} strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M90 12 L100 10 L98 20 Z" fill={C.gold} />
+        <g transform="translate(62 48) rotate(-45)">
+          <line x1="2" y1="0" x2="42" y2="0" stroke={C.paper} strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M33 0 L41 -6.5 L47 -6.5 L40 0 L47 6.5 L41 6.5 Z" fill={C.gold} />
+        </g>
       </g>
-      <path d="M26 72 A40 40 0 0 1 24 26" fill="none" stroke={C.mint} strokeWidth="1.6" strokeDasharray="3 3" />
-      <path d="M20 30 L24 24 L28.5 29.5" fill="none" stroke={C.mint} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      {/* A past customer (the bag) is brought back to the target */}
+      <path d="M22 68 Q8 48 26 32" fill="none" stroke={C.mint} strokeWidth="1.6" strokeDasharray="3 3" strokeLinecap="round" />
+      <path d="M20 31 L27 31 L26 38" fill="none" stroke={C.mint} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="14" y="70" width="18" height="15" rx="2.5" fill={C.paper} />
       <path d="M18.5 71 V68 A4.5 4.5 0 0 1 27.5 68 V71" fill="none" stroke={C.paper} strokeWidth="1.6" />
       <Mark x={23} y={78} w={12} c={C.green} />

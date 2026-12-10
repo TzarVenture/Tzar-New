@@ -48,6 +48,9 @@
   /* Locked height to permanently eliminate layout shift (CLS) during backspacing & typing */
   height: clamp(5.25rem, 14vw, 11rem);
   min-height: clamp(5.25rem, 14vw, 11rem);
+  /* Each typed letter changes only this box: the rest of the page is not
+     laid out again. */
+  contain: layout style;
   border: none !important;
   outline: none !important;
 }
@@ -83,7 +86,6 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  will-change: contents;
   border: none !important;
   outline: none !important;
 }
@@ -103,6 +105,9 @@
   -webkit-text-fill-color: #FFAE00;
   text-shadow: 0 0 12px rgba(255, 174, 0, 0.8), 0 0 24px rgba(255, 174, 0, 0.4);
   animation: techTextCursorBlink 0.9s infinite ease-in-out;
+  /* Own layer: the blink is an opacity change the GPU does, so the glow is
+     not repainted every frame. */
+  will-change: opacity;
 }
 
 @keyframes techTextCursorBlink {

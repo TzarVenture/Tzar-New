@@ -14,6 +14,7 @@ import { SectorCircuitExpertise } from "@/legacy-src/components/home/tech/Sector
 import SeoArticle from "@/legacy-src/components/home/tech/SeoArticle";
 import TechInsights from "@/legacy-src/components/home/tech/TechInsights";
 import { TrafficGrowthSection } from "@/legacy-src/components/home/tech/TrafficGrowthSection";
+import { HomeSeoAudit } from "@/legacy-src/components/home/tech/HomeSeoAudit";
 import PersistentBackdrop from "@/legacy-src/components/home/tech/PersistentBackdrop";
 import { TechText } from "@/legacy-src/components/home/tech/TechText";
 import { DeckCardsScrollSection } from "@/legacy-src/components/home/tech/DeckCardsScrollSection";
@@ -67,6 +68,9 @@ export default function Home() {
       {/* 01.5 • KINETIC VIDEO-MASKED TYPOGRAPHY SHOWCASE */}
       <TechText />
 
+      {/* Free SEO audit: type a site, run the audit on the SEO page */}
+      <HomeSeoAudit />
+
       {/* 01.6 • DYNAMIC SCROLLING CASE STUDY STACK (SHIPROCKET INSPIRED) */}
       <section className="bg-transparent pt-0 pb-4 relative z-20 border-none outline-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12 text-center">
@@ -109,6 +113,7 @@ export default function Home() {
 
         {/* 01.7 • CLIENT BRANDS INFINITE MARQUEE (Building Success Stories with...) */}
         <DeferredClientMarquee />
+
 
         {/* 01.75 • 3D INTERACTIVE SCROLLING PLAYING CARD DECK (AREA OF EXPERTISE) */}
         <DeckCardsScrollSection />

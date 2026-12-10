@@ -13,15 +13,13 @@ interface Message {
   href?: string;
 }
 
-// The strip on every page. Mumbai and Dubai are picked out in brand gold;
-// the audit item links to the free SEO audit on the SEO page.
+// The strip on every page. Mumbai and Dubai are picked out in brand gold.
 const MESSAGES: Message[] = [
   { text: "Trusted by 1500+ Businesses Across India" },
   { text: "Serving now in Mumbai and Dubai", highlight: true },
-  { text: "Free SEO audit: check your website now", href: "/search-engine-optimization-services#free-audit" },
 ];
 // Repeated so the strip stays full on wide screens
-const ANNOUNCEMENTS = [...MESSAGES, ...MESSAGES];
+const ANNOUNCEMENTS = [...MESSAGES, ...MESSAGES, ...MESSAGES];
 
 function Track({ copy }: { copy: number }) {
   // The second copy only fills the loop: hidden from screen readers and tabbing

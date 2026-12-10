@@ -75,13 +75,34 @@ export default function SmoothScrollProvider({
     };
   }, []);
 
-  // Reset scroll position to top on route change
+  // On route change go to the top, or to the section named in the link's
+  // #hash (e.g. /search-engine-optimization-services#free-audit). The section
+  // may render a moment after the route, so look for it over a few frames.
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else if (typeof window !== "undefined") {
-      window.scrollTo(0, 0);
+    const top = () => {
+      if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+    };
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) {
+      top();
+      return;
     }
+    let tries = 0;
+    let frame = 0;
+    const seek = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        if (lenisRef.current) lenisRef.current.scrollTo(el, { immediate: true, offset: -80 });
+        else el.scrollIntoView();
+      } else if (tries++ < 60) {
+        frame = requestAnimationFrame(seek);
+      } else {
+        top();
+      }
+    };
+    seek();
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return <>{children}</>;

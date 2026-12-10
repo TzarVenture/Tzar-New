@@ -1,6 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
-import { Phone, Mail, ArrowUpRight, Linkedin, Instagram } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-react';
+
+// Free SEO audit tool on the SEO services page
+const SEO_AUDIT_HREF = '/search-engine-optimization-services#free-audit';
+
+// Mumbai office
+const ADDRESS_LINE_1 = 'B, Ground Floor, Saki Vihar Rd, behind Finch Restaurant, Ganesh Nagar, Marol,';
+const ADDRESS_LINE_2 = 'Andheri East, Mumbai, Maharashtra 400072';
+const MAPS_URL =
+  'https://www.google.com/maps/place/ADSHALAA+Advance+Digital+Marketing+Certification+Course+in+Andheri,+Mumbai/@19.1601052,72.863454,12z/data=!3m1!4b1!4m6!3m5!1s0x4b21caa1f3b88d6b:0x21c1ab798094afaa!8m2!3d19.1601052!4d72.863454!16s%2Fg%2F11zg002tph';
 
 export const TechFooter: React.FC = () => {
   return (
@@ -79,6 +88,24 @@ export const TechFooter: React.FC = () => {
                   <Mail className="w-3.5 h-3.5 text-[#FFAE00] shrink-0" />
                   <span>corporate@tzar.co</span>
                 </a>
+
+                {/* Office address, opens the Google Maps listing */}
+                <address className="not-italic">
+                  <a
+                    href={MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Office address: ${ADDRESS_LINE_1} ${ADDRESS_LINE_2} (opens Google Maps)`}
+                    className="group flex items-start gap-2.5 font-inter text-[12px] sm:text-[13px] leading-relaxed text-white/80 hover:text-[#FFAE00] transition-colors max-w-sm"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#FFAE00] shrink-0 mt-[3px]" />
+                    <span>
+                      {ADDRESS_LINE_1}
+                      <br />
+                      {ADDRESS_LINE_2}
+                    </span>
+                  </a>
+                </address>
               </div>
 
               {/* Social Channels & Online Payment Link */}
@@ -143,6 +170,11 @@ export const TechFooter: React.FC = () => {
                   <ul className="space-y-2.5 sm:space-y-3 text-xs text-white/70 font-medium">
                     <li><Link href="/website-development-services" className="hover:text-[#FFAE00] transition-colors">Web &amp; App Engineering</Link></li>
                     <li><Link href="/search-engine-optimization-services" className="hover:text-[#FFAE00] transition-colors">SEO Domination</Link></li>
+                    <li>
+                      <Link href={SEO_AUDIT_HREF} className="inline-flex items-center gap-1.5 font-bold text-[#FFAE00] hover:text-white transition-colors">
+                        Free SEO Audit <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </li>
                     <li><Link href="/graphic-designing" className="hover:text-[#FFAE00] transition-colors">Graphic &amp; Brand Design</Link></li>
                     <li><Link href="/social-media-marketing-services" className="hover:text-[#FFAE00] transition-colors">Social Media Marketing</Link></li>
                     <li><Link href="/product-design-packaging-services" className="hover:text-[#FFAE00] transition-colors">3D Packaging Studio</Link></li>

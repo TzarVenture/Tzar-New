@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import "./TechText.css";
 import { useIsOnScreen } from "./useIsOnScreen";
 import { useFirstInteraction } from "./useFirstInteraction";
@@ -23,55 +23,80 @@ const DEFAULT_WORDS = [
 
 export const TechText: React.FC<TechTextProps> = ({
   words = DEFAULT_WORDS,
-  typingSpeed = 90,
-  deletingSpeed = 45,
+  typingSpeed = 130,
+  deletingSpeed = 70,
   holdTime = 2200,
   pauseBeforeNext = 360,
 }) => {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState(words[0]);
-  const [isDeleting, setIsDeleting] = useState(false);
   // Pause the typing and the gold fill while the heading is well off screen.
   const ref = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
   const offscreen = !useIsOnScreen(ref, "200px 0px");
   // The moving gold fill starts on the first interaction; until then it shows a still frame.
   const motionReady = useFirstInteraction();
 
-  useEffect(() => {
-    if (offscreen) return; // no typing while nobody can see it
-    const currentWord = words[wordIndex] || "";
+  // Where the typing has got to; kept across pauses so it resumes in place.
+  const progress = useRef({ word: 0, chars: words[0]?.length ?? 0, deleting: false });
 
-    if (!isDeleting) {
-      // 1. Typing forward
-      if (displayedText.length < currentWord.length) {
-        const timeout = setTimeout(() => {
-          setDisplayedText(currentWord.slice(0, displayedText.length + 1));
-        }, typingSpeed);
-        return () => clearTimeout(timeout);
+  /* The typing writes straight into one text node instead of re-rendering
+     React for every letter, and stops while the heading is off screen or the
+     tab is hidden. */
+  useEffect(() => {
+    if (offscreen) return;
+    const node = textRef.current;
+    if (!node) return;
+
+    let timer = 0;
+    let frame = 0;
+    let stopped = false;
+    const show = () => {
+      const p = progress.current;
+      node.textContent = (words[p.word] || "").slice(0, p.chars) || " ";
+    };
+    const step = () => {
+      if (stopped) return;
+      const p = progress.current;
+      const word = words[p.word] || "";
+      let wait: number;
+      if (!p.deleting) {
+        if (p.chars < word.length) {
+          p.chars += 1;
+          wait = typingSpeed;
+        } else {
+          p.deleting = true;
+          wait = holdTime;
+        }
+      } else if (p.chars > 0) {
+        p.chars -= 1;
+        wait = deletingSpeed;
       } else {
-        // 2. Full word typed: hold for reading
-        const timeout = setTimeout(() => {
-          setIsDeleting(true);
-        }, holdTime);
-        return () => clearTimeout(timeout);
+        p.deleting = false;
+        p.word = (p.word + 1) % words.length;
+        wait = pauseBeforeNext;
       }
-    } else {
-      // 3. Backspacing
-      if (displayedText.length > 0) {
-        const timeout = setTimeout(() => {
-          setDisplayedText(displayedText.slice(0, -1));
-        }, deletingSpeed);
-        return () => clearTimeout(timeout);
-      } else {
-        // 4. Fully erased: pause before starting next word
-        const timeout = setTimeout(() => {
-          setIsDeleting(false);
-          setWordIndex((prev) => (prev + 1) % words.length);
-        }, pauseBeforeNext);
-        return () => clearTimeout(timeout);
+      show();
+      timer = window.setTimeout(tick, wait);
+    };
+    // Each change is drawn with the next frame, so letters land evenly.
+    const tick = () => {
+      if (stopped) return;
+      if (document.hidden) {
+        timer = window.setTimeout(tick, 500);
+        return;
       }
-    }
-  }, [offscreen, displayedText, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, holdTime, pauseBeforeNext]);
+      frame = requestAnimationFrame(step);
+    };
+
+    show();
+    timer = window.setTimeout(tick, typingSpeed);
+    // Stop this loop completely, including a frame already queued, so a
+    // restart never leaves two loops typing at once.
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [offscreen, words, typingSpeed, deletingSpeed, holdTime, pauseBeforeNext]);
 
   return (
     <section
@@ -80,14 +105,14 @@ export const TechText: React.FC<TechTextProps> = ({
       aria-label="Kinetic Technology Headline"
     >
       {/* Soft ambient lighting glow behind the font with zero edge-clipping seams */}
-      <div 
-        className="tech-text-ambient-glow" 
+      <div
+        className="tech-text-ambient-glow"
         aria-hidden="true"
       />
 
       <div className="tech-text-viewport">
         <h2 className="tech-text-masked">
-          {displayedText || "\u00A0"}
+          <span ref={textRef}>{words[0] || " "}</span>
           <span className="tech-text-cursor" aria-hidden="true">|</span>
         </h2>
       </div>

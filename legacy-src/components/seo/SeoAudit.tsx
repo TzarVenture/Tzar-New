@@ -72,8 +72,22 @@ export function SeoAudit() {
     return () => window.clearInterval(id);
   }, [state]);
 
-  const run = async (e: React.FormEvent) => {
+  // A link such as /search-engine-optimization-services?site=example.com#free-audit
+  // (the home page audit box) fills in the address and starts the audit.
+  useEffect(() => {
+    const site = new URLSearchParams(window.location.search).get("site")?.trim();
+    if (!site) return;
+    setUrl(site);
+    void start(site);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const run = (e: React.FormEvent) => {
     e.preventDefault();
+    void start(url);
+  };
+
+  const start = async (url: string) => {
     setServiceDown(false);
     if (!url.trim()) {
       setError("Enter your website address.");

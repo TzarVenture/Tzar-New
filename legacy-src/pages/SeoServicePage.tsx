@@ -300,7 +300,7 @@ export const SeoServicePage: React.FC<{ city?: SeoCity }> = ({ city }) => {
     const ro = new ResizeObserver(sync);
     ro.observe(panel);
     return () => ro.disconnect();
-  }, [tab]);
+  }, [tab]);
 
   const scrollToForm = () => {
     document.getElementById('Contactform')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -363,8 +363,11 @@ export const SeoServicePage: React.FC<{ city?: SeoCity }> = ({ city }) => {
               </p>
 
               <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a href="#packages-pricing" className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary">
-                  See plans <ArrowDown className="w-4 h-4" />
+                <a href="#free-audit" className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary">
+                  Get a free SEO audit <ArrowDown className="w-4 h-4" />
+                </a>
+                <a href="#packages-pricing" className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
+                  See plans
                 </a>
                 <a href={tel} aria-label={`Call ${COMPANY.phone}`} className="h-11 sm:h-12 px-5 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
                   <Phone className="w-4 h-4" /> <span className="sm:hidden">Call us</span><span className="hidden sm:inline">Call {COMPANY.phone}</span>

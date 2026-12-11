@@ -548,7 +548,7 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 2px;
+  padding: 1px;
   background: conic-gradient(from var(--tz-angle), transparent 0deg 140deg, #8a5e00 180deg, #e89e00 230deg, #ffd36b 270deg, #ffae00 320deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;

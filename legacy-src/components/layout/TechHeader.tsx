@@ -166,14 +166,14 @@ export const TechHeader: React.FC = () => {
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-2.5 xl:gap-4 2xl:gap-8">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+          <Link href="/" className="tz-logo-frame shrink-0 group">
             <img
-              src="/Tzar-new-logo.png"
+              src="/tzar-new-logo2026.png"
               alt="Tzar Digital Agency Logo"
-              width={2086}
-              height={603}
+              width={978}
+              height={207}
               decoding="async"
-              className="h-14 sm:h-16 xl:h-[72px] w-auto object-contain"
+              className="h-10 sm:h-11 xl:h-12 w-auto object-contain"
             />
           </Link>
 
@@ -309,7 +309,7 @@ export const TechHeader: React.FC = () => {
               accentColor="#FFAE00"
               menuButtonColor="#FFFFFF"
               openMenuButtonColor="#FFFFFF"
-              logoUrl="/Tzar-new-logo.png"
+              logoUrl="/tzar-new-logo2026.png"
             />
           </div>
         </div>

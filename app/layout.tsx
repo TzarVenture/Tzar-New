@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     url: "https://www.tzar.co",
     images: [
       {
-        url: "/Tzar-new-logo.png",
+        url: "/tzar-new-logo2026.png",
         width: 1200,
         height: 630,
         alt: "Tzar Digital Agency",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tzar Digital Agency | Digital Systems & Growth Agency",
     description: "Tzar Digital Agency builds high-performing websites, business systems, performance SEO, and growth engines for ambitious companies.",
-    images: ["/Tzar-new-logo.png"],
+    images: ["/tzar-new-logo2026.png"],
   },
   alternates: {
     canonical: "https://www.tzar.co",

@@ -57,7 +57,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   displaySocials = true,
   displayItemNumbering = false,
   className = '',
-  logoUrl = '/Tzar-new-logo.png',
+  logoUrl = '/tzar-new-logo2026.png',
   menuButtonColor = '#0E2015',
   openMenuButtonColor = '#FFFFFF',
   accentColor = '#FFAE00',
@@ -487,11 +487,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" data-lenis-prevent="true">
           {/* Panel Top Brand & Close Bar */}
           <div className="flex items-center justify-between pb-4 mb-3 border-b border-white/10">
-            <Link href="/" onClick={closeMenu} className="flex items-center gap-2">
+            <Link href="/" onClick={closeMenu} className="tz-logo-frame">
               <img
                 src={logoUrl}
                 alt="TZAR DIGITAL AGENCY"
-                className="h-10 sm:h-12 w-auto object-contain"
+                className="h-8 sm:h-9 w-auto object-contain"
                 draggable={false}
                 loading="lazy"
                 decoding="async"

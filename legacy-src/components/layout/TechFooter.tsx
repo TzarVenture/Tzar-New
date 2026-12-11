@@ -49,12 +49,12 @@ export const TechFooter: React.FC = () => {
             
             {/* Left Column: Brand Info, Contacts, Socials & Make Online Payment */}
             <div className="lg:col-span-2 space-y-5 sm:space-y-6">
-              <Link href="/" className="inline-block group">
+              <Link href="/" className="tz-logo-frame group">
                 <img
-                  src="/Tzar-new-logo.png"
+                  src="/tzar-new-logo2026.png"
                   alt="TZAR DIGITAL"
                   decoding="async"
-                  className="h-16 sm:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               </Link>
 

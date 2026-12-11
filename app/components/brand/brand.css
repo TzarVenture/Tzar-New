@@ -531,3 +531,31 @@
     animation-play-state: running;
   }
 }
+
+/* Navbar logo: rounded box with a thin gold rim and a gold line
+   travelling its edge, same motion as the hero CTA trace. */
+.tz-logo-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 174, 0, 0.35);
+  background: rgba(14, 32, 21, 0.6);
+  padding: 6px 12px;
+}
+.tz-logo-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--tz-angle), transparent 0deg 140deg, #8a5e00 180deg, #e89e00 230deg, #ffd36b 270deg, #ffae00 320deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: tz-trace 3.2s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-logo-frame::before { animation: none; background: #ffae00; }
+}

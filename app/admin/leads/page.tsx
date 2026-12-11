@@ -33,7 +33,7 @@ import {
   Code2,
 } from "lucide-react";
 
-const logoImg = "/optimized/assets/images/tzar-logo-main.webp";
+const logoImg = "/Tzar-new-logo.png";
 
 interface LeadItem {
   id: string;

@@ -57,7 +57,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   displaySocials = true,
   displayItemNumbering = false,
   className = '',
-  logoUrl = '/optimized/assets/images/tzar-logo-main.webp',
+  logoUrl = '/Tzar-new-logo.png',
   menuButtonColor = '#0E2015',
   openMenuButtonColor = '#FFFFFF',
   accentColor = '#FFAE00',
@@ -491,7 +491,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               <img
                 src={logoUrl}
                 alt="TZAR DIGITAL AGENCY"
-                className="h-8 sm:h-9 w-auto max-w-51.25 object-contain"
+                className="h-10 sm:h-12 w-auto object-contain"
                 draggable={false}
                 loading="lazy"
                 decoding="async"

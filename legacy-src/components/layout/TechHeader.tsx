@@ -159,7 +159,7 @@ export const TechHeader: React.FC = () => {
       <TopAnnouncementMarquee isSolid={isSolid} />
 
       {/* Main Framer Navbar */}
-      <nav className={`transition-all duration-300 py-2.5 sm:py-3 ${isSolid
+      <nav className={`transition-all duration-300 py-1 sm:py-1.5 ${isSolid
           ? 'bg-[#0E2015]/95 backdrop-blur-md border-b border-white/10 shadow-lg'
           : 'bg-transparent border-b border-transparent'
         }`}>
@@ -168,12 +168,12 @@ export const TechHeader: React.FC = () => {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <img
-              src="/optimized/assets/images/tzar-logo-main.webp"
+              src="/Tzar-new-logo.png"
               alt="Tzar Digital Agency Logo"
-              width={1506}
-              height={248}
+              width={2086}
+              height={603}
               decoding="async"
-              className="h-9 sm:h-10 xl:h-10 w-auto max-w-51.25 sm:max-w-57.5 xl:max-w-57.5 object-contain"
+              className="h-14 sm:h-16 xl:h-[72px] w-auto object-contain"
             />
           </Link>
 
@@ -309,7 +309,7 @@ export const TechHeader: React.FC = () => {
               accentColor="#FFAE00"
               menuButtonColor="#FFFFFF"
               openMenuButtonColor="#FFFFFF"
-              logoUrl="/optimized/assets/images/tzar-logo-main.webp"
+              logoUrl="/Tzar-new-logo.png"
             />
           </div>
         </div>

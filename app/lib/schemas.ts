@@ -4,7 +4,7 @@
  */
 
 export const SITE_URL = "https://www.tzar.co";
-export const LOGO_URL = `${SITE_URL}/optimized/assets/images/tzar-logo-main.webp`;
+export const LOGO_URL = `${SITE_URL}/Tzar-new-logo.png`;
 
 export const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",

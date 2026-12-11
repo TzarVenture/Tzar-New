@@ -6,10 +6,10 @@ import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-r
 const SEO_AUDIT_HREF = '/search-engine-optimization-services#free-audit';
 
 // Mumbai office
-const ADDRESS_LINE_1 = 'B, Ground Floor, Saki Vihar Rd, behind Finch Restaurant, Ganesh Nagar, Marol,';
-const ADDRESS_LINE_2 = 'Andheri East, Mumbai, Maharashtra 400072';
+const ADDRESS_LINE_1 = 'Tzar Digital Agency';
+const ADDRESS_LINE_2 = 'MyBranch Co-working Space, B Ground Floor, Saki Vihar, Andheri East, Mumbai 400072';
 const MAPS_URL =
-  'https://www.google.com/maps/place/ADSHALAA+Advance+Digital+Marketing+Certification+Course+in+Andheri,+Mumbai/@19.1601052,72.863454,12z/data=!3m1!4b1!4m6!3m5!1s0x4b21caa1f3b88d6b:0x21c1ab798094afaa!8m2!3d19.1601052!4d72.863454!16s%2Fg%2F11zg002tph';
+  'https://www.google.com/maps/search/?api=1&query=Tzar+Digital+Agency+MyBranch+Saki+Vihar+Andheri+East+Mumbai';
 
 export const TechFooter: React.FC = () => {
   return (
@@ -51,10 +51,10 @@ export const TechFooter: React.FC = () => {
             <div className="lg:col-span-2 space-y-5 sm:space-y-6">
               <Link href="/" className="inline-block group">
                 <img
-                  src="/optimized/assets/images/tzar-logo-main.webp"
+                  src="/Tzar-new-logo.png"
                   alt="TZAR DIGITAL"
                   decoding="async"
-                  className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-16 sm:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               </Link>
 
@@ -96,13 +96,12 @@ export const TechFooter: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Office address: ${ADDRESS_LINE_1} ${ADDRESS_LINE_2} (opens Google Maps)`}
-                    className="group flex items-start gap-2.5 font-inter text-[12px] sm:text-[13px] leading-relaxed text-white/80 hover:text-[#FFAE00] transition-colors max-w-sm"
+                    className="group flex items-start gap-2.5 font-inter text-[12px] sm:text-[13px] leading-relaxed text-white/80 hover:text-[#FFAE00] transition-colors max-w-full sm:max-w-sm"
                   >
                     <MapPin className="w-3.5 h-3.5 text-[#FFAE00] shrink-0 mt-[3px]" />
                     <span>
-                      {ADDRESS_LINE_1}
-                      <br />
-                      {ADDRESS_LINE_2}
+                      <span className="block font-semibold text-white">{ADDRESS_LINE_1}</span>
+                      <span className="block">{ADDRESS_LINE_2}</span>
                     </span>
                   </a>
                 </address>

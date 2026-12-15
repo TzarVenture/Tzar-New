@@ -34,7 +34,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
   return (
     <div className="appdev-slide-container">
       {/* ── 1. COMPACT 3-WORD HEADLINE ───────────────────────────────── */}
-      <h1 className="font-montserrat font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-2 sm:mb-3 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
+      <h1 className="font-montserrat font-black text-[26px] sm:text-4xl md:text-5xl text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-2 sm:mb-3 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
         NATIVE MOBILE <span className="text-[#FFAE00] drop-shadow-[0_0_24px_rgba(255,174,0,0.45)]">APPS</span>
       </h1>
 
@@ -73,7 +73,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 1: 60FPS Native UI */}
             <div className="appdev-feature-card appdev-card-1">
               <HeroChipArt name="fps" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 60FPS Native UI &amp; Fluid Gestures
               </h3>
             </div>
@@ -81,7 +81,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 2: Cross-Platform Single Codebase */}
             <div className="appdev-feature-card appdev-card-2">
               <HeroChipArt name="crossplatform" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Single Codebase iOS &amp; Android
               </h3>
             </div>
@@ -106,7 +106,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Dual Phone Showcase */}
             <div className="appdev-dual-phones-wrapper">
               {/* Phone 1: Left (iPhone Mockup) */}
-              <div className="appdev-phone-left w-32.5 sm:w-38.75 md:w-41.25 lg:w-43.75 xl:w-47.5">
+              <div className="appdev-phone-left w-32.5 sm:w-38.75 md:w-52 lg:w-43.75 xl:w-47.5">
                 <img
                   src="/optimized/assets/images/app-dev-mobile-1.webp"
                   alt="High-Performance Native Mobile Application"
@@ -119,7 +119,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
               </div>
 
               {/* Phone 2: Right (Android Mockup) */}
-              <div className="appdev-phone-right w-32.5 sm:w-38.75 md:w-41.25 lg:w-43.75 xl:w-47.5">
+              <div className="appdev-phone-right w-32.5 sm:w-38.75 md:w-52 lg:w-43.75 xl:w-47.5">
                 <img
                   src="/optimized/assets/images/app-dev-mobile-2.webp"
                   alt="Cross-Platform Android and iOS Engineering"
@@ -139,7 +139,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 3: Instant Push & Notifications */}
             <div className="appdev-feature-card appdev-card-3">
               <HeroChipArt name="push" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Instant Push &amp; WhatsApp Triggers
               </h3>
             </div>
@@ -147,7 +147,7 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 4: Offline-First SQLite Architecture */}
             <div className="appdev-feature-card appdev-card-4">
               <HeroChipArt name="offline" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Offline-First SQLite Architecture
               </h3>
             </div>
@@ -156,31 +156,31 @@ export const AppDevHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
         </div>
 
         {/* ── 2x2 GRID FOR MOBILE (< 1024px) ─────────────────────────── */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:hidden mt-3 sm:mt-4 z-20 px-1">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 md:gap-4 lg:hidden mt-3 sm:mt-4 md:mt-7 md:max-w-170 md:mx-auto z-20 px-1">
           <div className="appdev-feature-card appdev-mobile-card">
             <HeroChipArt name="fps" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               60FPS Native UI &amp; Gestures
             </h3>
           </div>
 
           <div className="appdev-feature-card appdev-mobile-card">
             <HeroChipArt name="crossplatform" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Single Codebase iOS &amp; Android
             </h3>
           </div>
 
           <div className="appdev-feature-card appdev-mobile-card">
             <HeroChipArt name="push" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Instant Push Notifications
             </h3>
           </div>
 
           <div className="appdev-feature-card appdev-mobile-card">
             <HeroChipArt name="offline" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Offline-First SQLite Cache
             </h3>
           </div>

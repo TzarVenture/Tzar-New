@@ -34,7 +34,7 @@ export const WebAppHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
   return (
     <div className="webapp-slide-container">
       {/* ── 1. COMPACT 3-WORD HEADLINE ───────────────────────────────── */}
-      <h1 className="font-montserrat font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-2 sm:mb-3 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
+      <h1 className="font-montserrat font-black text-[26px] sm:text-4xl md:text-5xl text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-2 sm:mb-3 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
         HIGH-PERFORMANCE <span className="text-[#FFAE00] drop-shadow-[0_0_24px_rgba(255,174,0,0.45)]">WEB APPS</span>
       </h1>
 
@@ -73,7 +73,7 @@ export const WebAppHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 1: Sub-Second Edge Performance */}
             <div className="webapp-feature-card webapp-card-1">
               <HeroChipArt name="speed" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Sub-Second Edge Performance
               </h3>
             </div>
@@ -81,7 +81,7 @@ export const WebAppHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 2: Mobile-First Responsive PWA */}
             <div className="webapp-feature-card webapp-card-2">
               <HeroChipArt name="pwa" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Mobile-First Responsive PWA
               </h3>
             </div>
@@ -142,7 +142,7 @@ export const WebAppHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 3: SEO & Search Indexing Mastery */}
             <div className="webapp-feature-card webapp-card-3">
               <HeroChipArt name="seo" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 SEO &amp; Search Indexing Mastery
               </h3>
             </div>
@@ -150,7 +150,7 @@ export const WebAppHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
             {/* Feature 4: Zero-Downtime Cloud Scaling */}
             <div className="webapp-feature-card webapp-card-4">
               <HeroChipArt name="cloud" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Zero-Downtime Cloud Scaling
               </h3>
             </div>
@@ -159,31 +159,31 @@ export const WebAppHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({
         </div>
 
         {/* ── 2x2 GRID FOR MOBILE (< 1024px) ─────────────────────────── */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:hidden mt-3 sm:mt-4 z-20 px-1">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 md:gap-4 lg:hidden mt-3 sm:mt-4 md:mt-7 md:max-w-170 md:mx-auto z-20 px-1">
           <div className="webapp-feature-card webapp-mobile-card">
             <HeroChipArt name="speed" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Sub-Second Edge Performance
             </h3>
           </div>
 
           <div className="webapp-feature-card webapp-mobile-card">
             <HeroChipArt name="pwa" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Mobile-First Responsive PWA
             </h3>
           </div>
 
           <div className="webapp-feature-card webapp-mobile-card">
             <HeroChipArt name="seo" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               SEO &amp; Search Indexing
             </h3>
           </div>
 
           <div className="webapp-feature-card webapp-mobile-card">
             <HeroChipArt name="cloud" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Zero-Downtime Cloud Scaling
             </h3>
           </div>

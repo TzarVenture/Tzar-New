@@ -559,3 +559,19 @@
 @media (prefers-reduced-motion: reduce) {
   .tz-logo-frame::before { animation: none; background: #ffae00; }
 }
+
+/* Christmas: Santa hat worn on the logo's "T".
+   Sized and placed as a share of the logo image, so it stays put at every breakpoint.
+   The T spans ~0.5-11% of the image width; its top edge is at ~27% of the height. */
+.tz-santa-hat {
+  position: absolute;
+  left: -3.2%;
+  bottom: 67.5%;
+  width: 17%;
+  height: auto;
+  transform: rotate(-8deg);
+  transform-origin: 30% 92%;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  z-index: 2;
+}

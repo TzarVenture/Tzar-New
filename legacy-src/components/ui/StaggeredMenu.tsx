@@ -1,5 +1,6 @@
 "use client";
 
+import { SantaHat } from "@/app/components/seasonal/Christmas";
 import React, { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Phone } from 'lucide-react';
@@ -488,6 +489,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           {/* Panel Top Brand & Close Bar */}
           <div className="flex items-center justify-between pb-4 mb-3 border-b border-white/10">
             <Link href="/" onClick={closeMenu} className="tz-logo-frame">
+              <SantaHat>
               <img
                 src={logoUrl}
                 alt="TZAR DIGITAL AGENCY"
@@ -496,6 +498,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 loading="lazy"
                 decoding="async"
               />
+              </SantaHat>
             </Link>
             <button
               onClick={closeMenu}

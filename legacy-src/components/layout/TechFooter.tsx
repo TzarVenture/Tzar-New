@@ -1,3 +1,4 @@
+import { SantaHat } from "@/app/components/seasonal/Christmas";
 import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-react';
@@ -50,12 +51,14 @@ export const TechFooter: React.FC = () => {
             {/* Left Column: Brand Info, Contacts, Socials & Make Online Payment */}
             <div className="lg:col-span-2 space-y-5 sm:space-y-6">
               <Link href="/" className="tz-logo-frame group">
+                <SantaHat className="transition-transform duration-300 group-hover:scale-105">
                 <img
                   src="/tzar-new-logo2026.png"
                   alt="TZAR DIGITAL"
                   decoding="async"
-                  className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-11 sm:h-12 w-auto object-contain"
                 />
+                </SantaHat>
               </Link>
 
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-sm">

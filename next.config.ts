@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     "/api/**/*": ["./node_modules/pdfkit/**/*"],
   },
   images: {
+    // Serve images straight from /public: the Vercel image optimization quota on the
+    // free plan is used up, so optimized /_next/image requests fail on the live site.
+    unoptimized: true,
     formats: ["image/webp"],
     // Cache optimized next/image responses for 7 days (default is 60 seconds).
     minimumCacheTTL: 604800,

@@ -172,7 +172,7 @@ export const EnterpriseSpotlightCard: React.FC = () => {
   const shouldRenderMockup = useStagedMockups(activeIdx, ENTERPRISE_SOLUTIONS.length, isInView, containerRef);
 
   return (
-    <div ref={containerRef} className="flex flex-col md:grid md:grid-cols-2 h-full w-full">
+    <div ref={containerRef} className="flex flex-col md:grid md:grid-cols-[1.3fr_1fr] lg:grid-cols-2 h-full w-full">
       {/* ══════════════════════════════════════════════════════════════════════
           LEFT HALF: 50% WIDTH PURE WHITE EDITORIAL CANVAS (#FFFFFF)
           ══════════════════════════════════════════════════════════════════════ */}
@@ -203,16 +203,16 @@ export const EnterpriseSpotlightCard: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(idx)}
-                  className={`flex items-center justify-between gap-2.5 p-1.5 md:h-full md:py-4 md:px-4 lg:md:px-5 rounded-xl md:rounded-2xl border-0 md:border md:border-[#B8860B]/10 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer relative ${gridOrderClass} ${
+                  className={`flex items-center justify-between gap-2.5 p-1.5 md:h-full md:py-3 md:px-3 lg:py-4 lg:px-4 lg:md:px-5 rounded-xl md:rounded-2xl border-0 md:border md:border-[#B8860B]/10 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer relative ${gridOrderClass} ${
                     isActive
                       ? 'bg-transparent md:bg-white shadow-none md:shadow-xs'
                       : 'bg-transparent md:bg-[#F9F7F5] md:hover:bg-[#F3EFE9]'
                   }`}
                 >
-                  <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3.5 lg:gap-4 min-w-0">
+                  <div className="flex items-center gap-2 sm:gap-2.5 md:gap-2.5 lg:gap-4 min-w-0">
                     {/* Icon badge - raw icon on mobile, framed on desktop */}
                     <div
-                      className="w-7 h-7 sm:w-8 sm:h-8 md:w-14 md:h-14 rounded-lg md:rounded-2xl bg-transparent md:bg-white border-0 md:border flex items-center justify-center shrink-0 shadow-none md:shadow-xs transition-transform duration-500 ease-out"
+                      className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-14 lg:h-14 rounded-lg md:rounded-2xl bg-transparent md:bg-white border-0 md:border flex items-center justify-center shrink-0 shadow-none md:shadow-xs transition-transform duration-500 ease-out"
                       style={{ borderColor: `${item.brandColor}30` }}
                     >
                       <IconComponent />
@@ -233,7 +233,7 @@ export const EnterpriseSpotlightCard: React.FC = () => {
 
                       {/* Desktop 2-line title */}
                       <div
-                        className={`hidden md:flex flex-col leading-[1.18] font-montserrat font-extrabold text-[16px] lg:text-[18px] tracking-tight transition-colors duration-500 ${
+                        className={`hidden md:flex flex-col leading-[1.18] font-montserrat font-extrabold text-[15px] lg:text-[18px] tracking-tight transition-colors duration-500 ${
                           isActive
                             ? 'text-[#0E2015]'
                             : 'text-[#2D3C30]'
@@ -247,7 +247,7 @@ export const EnterpriseSpotlightCard: React.FC = () => {
 
                   {/* Directional Arrow Reveal (→) - hidden on mobile, shown on desktop */}
                   <div
-                    className={`hidden md:flex shrink-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`hidden lg:flex shrink-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       isActive
                         ? 'opacity-100 translate-x-0'
                         : 'opacity-0 -translate-x-2 pointer-events-none'

@@ -260,7 +260,7 @@
   display: none; /* Hidden on desktop */
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .deck-scroll-container {
     height: auto !important;
     min-height: auto !important;
@@ -399,5 +399,21 @@
   .deck-front-suit,
   .deck-front-suit-inverted {
     font-size: 1.5rem;
+  }
+}
+
+/* Tablets in portrait (768-1023px): the phone's large readable cards, two per row */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .deck-mobile-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: center;
+    column-gap: clamp(1.5rem, 4vw, 2.5rem);
+    row-gap: clamp(2rem, 4vh, 3rem);
+    max-width: 760px;
+  }
+
+  .deck-mobile-card-item {
+    width: 100%;
   }
 }

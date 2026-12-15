@@ -4,6 +4,16 @@ import React, { useLayoutEffect, useEffect, useRef, useCallback } from 'react';
 import Lenis from 'lenis';
 import './ScrollStack.css';
 
+/*
+ * Phones, tablets and any touch screen use native CSS position: sticky for the stack.
+ * The JS transform stack (driven by smooth scroll) is kept for mouse/trackpad desktops only:
+ * on touch iPads it could fall out of step with the finger and leave the cards off screen.
+ */
+function isNativeSticky() {
+  if (typeof window === 'undefined') return false;
+  return window.innerWidth < 1024 || window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+}
+
 interface ScrollStackItemProps {
   children: React.ReactNode;
   itemClassName?: string;
@@ -114,7 +124,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       ? (typeof window !== 'undefined' ? window.innerHeight : 800)
       : (scroller ? scroller.clientHeight : 800);
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const isMobile = isNativeSticky();
     // On mobile, pin cleanly at 84px below the fixed navbar for comfortable top breathing room
     const finalStackPos = isMobile ? '84px' : (typeof stackPosition === 'number' ? `${stackPosition}px` : stackPosition);
     const finalScalePos = isMobile ? '20px' : (typeof scaleEndPosition === 'number' ? `${scaleEndPosition}px` : scaleEndPosition);
@@ -155,7 +165,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   const updateCardTransforms = useCallback((currentScrollTop?: number) => {
     // On mobile (< 768px), cards use 100% native hardware compositor CSS position: sticky.
     // Completely skipping JS translate3d transforms on mobile eliminates the scroll vibration/jitter!
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    if (isNativeSticky()) {
       return;
     }
 
@@ -183,7 +193,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       finalItemStackDist
     } = metrics;
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const isMobile = isNativeSticky();
     const windowH = typeof window !== 'undefined' ? window.innerHeight : 800;
     const finalDistance = isMobile
       ? Math.max(440, Math.min(560, Math.round(windowH * 0.65)))
@@ -278,7 +288,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     if (typeof window === 'undefined') return;
 
     // Mobile screens (< 768px) use native browser compositor sticky
-    if (window.innerWidth < 768) return null;
+    if (isNativeSticky()) return null;
 
     // Window scroll is owned by the global SmoothScrollProvider Lenis. This layout effect runs
     // before the provider's effect, so creating a Lenis here made two instances fight over the
@@ -358,16 +368,17 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     cardsRef.current = cards;
     const transformsCache = lastTransformsRef.current;
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const isMobile = isNativeSticky();
 
     if (isMobile) {
-      // Mobile (< 768px): Zero JS transforms, pure native CSS position: sticky
+      // Phones, tablets, touch screens: zero JS transforms, native CSS position: sticky
       cards.forEach((card, i) => {
         card.style.zIndex = `${20 + i}`;
         card.style.willChange = 'auto';
         card.style.transform = 'none';
         card.style.setProperty('-webkit-transform', 'none');
         card.style.marginBottom = '48px';
+        card.classList.add('is-native-sticky');
       });
 
       const endElement = useWindowScroll
@@ -378,7 +389,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         endElement.style.display = 'block';
       }
     } else {
-      // Desktop (≥ 768px): Full Lenis & 3D transform metrics (100% UNTOUCHED)
+      // Mouse/trackpad desktops (≥ 1024px): Lenis-driven 3D transform stack
       cards.forEach((card, i) => {
         card.style.zIndex = `${20 + i}`;
         if (i < cards.length - 1) {
@@ -387,6 +398,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
           card.style.marginBottom = '0px';
         }
         card.style.willChange = 'transform';
+        card.classList.remove('is-native-sticky');
         card.style.transformOrigin = 'top center';
         card.style.backfaceVisibility = 'hidden';
         card.style.transform = 'translateZ(0)';
@@ -417,7 +429,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         }
         lastWindowWidthRef.current = currentWidth;
 
-        const isMobileNow = currentWidth < 768;
+        const isMobileNow = isNativeSticky();
         if (isMobileNow) {
           cards.forEach((card, i) => {
             card.style.zIndex = `${20 + i}`;
@@ -425,6 +437,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             card.style.transform = 'none';
             card.style.setProperty('-webkit-transform', 'none');
             card.style.marginBottom = '48px';
+            card.classList.add('is-native-sticky');
           });
           const endEl = useWindowScroll
             ? (document.querySelector('.scroll-stack-end') as HTMLElement)
@@ -437,6 +450,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
           cards.forEach((card, i) => {
             card.style.zIndex = `${20 + i}`;
             card.style.willChange = 'transform';
+            card.classList.remove('is-native-sticky');
             card.style.transformOrigin = 'top center';
             card.style.backfaceVisibility = 'hidden';
             if (i < cards.length - 1) {

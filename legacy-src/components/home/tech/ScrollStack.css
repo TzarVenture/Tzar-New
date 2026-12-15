@@ -105,6 +105,20 @@
   }
 }
 
+/* ── Tablets and touch screens (≥ 768px): native sticky stack, set from JS ── */
+@media (min-width: 768px) {
+  .scroll-stack-card.is-native-sticky {
+    position: sticky;
+    top: 104px;
+    will-change: auto;
+    -webkit-transform: none !important;
+    transform: none !important;
+  }
+  .scroll-stack-scroller:has(.is-native-sticky) .scroll-stack-inner {
+    min-height: auto;
+  }
+}
+
 .stack-card-header {
   height: 40px;
   display: flex;

@@ -17,6 +17,7 @@ const NAV_ITEMS = [
       { name: 'About Tzar', href: '/about-us' },
       { name: 'Our Team', href: '/our-team' },
       { name: 'Clients & Proof', href: '/our-client' },
+      { name: 'Our Brands', href: '/our-brands' },
       { name: 'FAQs', href: '/faqs' },
     ],
   },

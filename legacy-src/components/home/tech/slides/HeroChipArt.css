@@ -1,25 +1,20 @@
 /* ── Hero feature chips (all three slides) ──────────────────────────────
-   Liquid glass chip: frosted, slightly tinted, a bright top edge like light
-   catching curved glass, white text. The dark art tile keeps its animation.
+   Glassmorphic chip: an even, finely blurred translucent fill with no border
+   or edge highlight, white text. The dark art tile keeps its animation.
    Rotation/float animations stay in each slide's own CSS. */
 .webapp-feature-card,
 .appdev-feature-card,
 .hero-orbit-card {
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 42%, rgba(182, 248, 221, 0.06) 100%) !important;
-  backdrop-filter: blur(18px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: none !important;
   border-radius: 1rem !important;
   padding: 0.5rem 1rem 0.5rem 0.5rem !important;
   gap: 0.7rem !important;
   width: auto !important;
   max-width: 15.5rem !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 0 18px rgba(255, 255, 255, 0.05),
-    0 14px 32px -14px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.55) !important;
 }
 .webapp-feature-card h3,
 .appdev-feature-card h3,

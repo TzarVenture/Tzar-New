@@ -31,6 +31,15 @@
   }
 }
 
+/* Tablets in portrait (iPad 768-1023px wide, ~1000-1200px tall): a full-height stage
+   leaves large empty bands above and below the carousel, so cap the stage height. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .tech-hero-section {
+    min-height: 0;
+    height: clamp(760px, 74dvh, 900px);
+  }
+}
+
 /* Guard against content clipping on ultra-short viewports */
 @media (max-height: 700px) {
   .tech-hero-section {

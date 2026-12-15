@@ -110,7 +110,7 @@ export const DeckCardsScrollSection: React.FC = () => {
       const windowH = window.innerHeight;
 
       // 1. Desktop progress (Sticky stage)
-      if (containerRef.current && window.innerWidth >= 768) {
+      if (containerRef.current && window.innerWidth >= 1024) {
         const rect = containerRef.current.getBoundingClientRect();
         const totalDist = rect.height - windowH;
         if (totalDist > 0) {
@@ -123,7 +123,7 @@ export const DeckCardsScrollSection: React.FC = () => {
       }
 
       // 2. Mobile vertical scroll flip (One by one in scrolling order)
-      if (typeof window !== "undefined" && window.innerWidth < 768) {
+      if (typeof window !== "undefined" && window.innerWidth < 1024) {
         mobileCardRefs.current.forEach((el) => {
           if (!el) return;
           const rect = el.getBoundingClientRect();

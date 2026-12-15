@@ -100,10 +100,10 @@
 
 @media (min-width: 768px) {
   .webapp-macbook-wrapper {
-    width: 360px;
+    width: 470px;
   }
   .webapp-android-wrapper {
-    width: 108px;
+    width: 140px;
     right: -14px;
     bottom: -10px;
   }

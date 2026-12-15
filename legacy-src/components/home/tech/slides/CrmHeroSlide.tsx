@@ -25,7 +25,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
   return (
     <div className="crm-slide-container">
       {/* ── 1. COMPACT 3-WORD HEADLINE ───────────────────────────────── */}
-      <h1 className="font-montserrat font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-2 sm:mb-3 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
+      <h1 className="font-montserrat font-black text-[26px] sm:text-4xl md:text-5xl text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-2 sm:mb-3 drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
         CUSTOM ENTERPRISE <span className="text-[#FFAE00] drop-shadow-[0_0_24px_rgba(255,174,0,0.45)]">CRM</span>
       </h1>
 
@@ -98,7 +98,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
             {/* Pod 1: Instant Lead & WhatsApp Routing */}
             <div className="hero-orbit-card pod-custom-1">
               <HeroChipArt name="routing" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Instant Lead &amp; WhatsApp Routing
               </h3>
             </div>
@@ -106,7 +106,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
             {/* Pod 2: Real-Time Revenue Analytics */}
             <div className="hero-orbit-card pod-custom-2">
               <HeroChipArt name="analytics" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Real-Time Revenue Analytics
               </h3>
             </div>
@@ -114,7 +114,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
 
           {/* ── CENTER PROMINENT PC SHOWCASE ── */}
           <div className="lg:col-span-6 flex items-center justify-center relative z-10 px-2 sm:px-3">
-            <div className="hero-device-container w-full max-w-100 lg:max-w-110 xl:max-w-120">
+            <div className="hero-device-container w-full max-w-100 md:max-w-130 lg:max-w-110 xl:max-w-120">
               <img
                 src="/optimized/assets/images/hero-crm-showcase.webp"
                 alt="Custom Enterprise CRM Dashboard & Operations System"
@@ -133,7 +133,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
             {/* Pod 3: Visual Pipeline & Auto Follow-ups */}
             <div className="hero-orbit-card pod-custom-3">
               <HeroChipArt name="pipeline" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Visual Pipeline &amp; Auto Follow-ups
               </h3>
             </div>
@@ -141,7 +141,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
             {/* Pod 4: Automated Invoicing & Payments */}
             <div className="hero-orbit-card pod-custom-4">
               <HeroChipArt name="invoice" />
-              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-[#0E2015] leading-snug">
+              <h3 className="font-montserrat font-bold text-xs xl:text-[13px] text-white leading-snug">
                 Automated Invoicing &amp; Payments
               </h3>
             </div>
@@ -150,11 +150,11 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
         </div>
 
         {/* ── 2x2 GRID LAYOUT FOR MOBILE (< 1024px) ─────────────────── */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:hidden mt-3 sm:mt-4 z-20 px-1">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 md:gap-4 lg:hidden mt-3 sm:mt-4 md:mt-7 md:max-w-170 md:mx-auto z-20 px-1">
           {/* 1. Instant Lead */}
           <div className="hero-orbit-card mobile-orbit-card">
             <HeroChipArt name="routing" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Instant Lead &amp; WhatsApp Routing
             </h3>
           </div>
@@ -162,7 +162,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
           {/* 2. Real-Time Revenue */}
           <div className="hero-orbit-card mobile-orbit-card">
             <HeroChipArt name="analytics" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Real-Time Revenue Analytics
             </h3>
           </div>
@@ -170,7 +170,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
           {/* 3. Visual Pipeline */}
           <div className="hero-orbit-card mobile-orbit-card">
             <HeroChipArt name="pipeline" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Visual Pipeline &amp; Auto Follow-ups
             </h3>
           </div>
@@ -178,7 +178,7 @@ export const CrmHeroSlide: React.FC<{ imageLoading?: 'eager' | 'lazy' }> = ({ im
           {/* 4. Automated Invoicing */}
           <div className="hero-orbit-card mobile-orbit-card">
             <HeroChipArt name="invoice" />
-            <h3 className="font-montserrat font-extrabold text-[11px] sm:text-xs text-[#0E2015] leading-tight">
+            <h3 className="font-montserrat font-extrabold text-[11.5px] sm:text-[13px] md:text-[15px] text-white leading-tight">
               Automated Invoicing &amp; Payments
             </h3>
           </div>

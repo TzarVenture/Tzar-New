@@ -156,7 +156,7 @@ function BrandSection({ brand, index }: { brand: Brand; index: number }) {
           {/* Visual */}
           <div className={`lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
             {brand.site ? (
-              <BrowserFrame src={brand.image.src} alt={brand.image.alt} domain={brand.site} sizes="(min-width:1024px) 600px, 100vw" />
+              <BrowserFrame src={brand.image.src} alt={brand.image.alt} domain={brand.site} ratio={`${brand.image.w} / ${brand.image.h}`} sizes="(min-width:1024px) 600px, 100vw" />
             ) : usesGallery ? (
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {brand.gallery!.map((g, i) => (

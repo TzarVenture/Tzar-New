@@ -139,6 +139,7 @@ export function BrowserFrame({
   className = "",
   sizes = "(min-width: 1024px) 720px, 100vw",
   tone = "light",
+  ratio,
 }: {
   src: string;
   alt: string;
@@ -147,6 +148,8 @@ export function BrowserFrame({
   className?: string;
   sizes?: string;
   tone?: "light" | "dark";
+  /** Image box aspect ratio, e.g. "1600 / 766". Defaults to 16 / 10; match the screenshot so nothing is cropped. */
+  ratio?: string;
 }) {
   const dark = tone === "dark";
   return (
@@ -178,7 +181,7 @@ export function BrowserFrame({
         )}
         <span className="w-8 sm:w-10 shrink-0" aria-hidden="true" />
       </div>
-      <div className="relative aspect-16/10 bg-[#EEE]">
+      <div className={`relative bg-[#EEE] ${ratio ? "" : "aspect-16/10"}`} style={ratio ? { aspectRatio: ratio } : undefined}>
         <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover object-top" />
       </div>
     </div>

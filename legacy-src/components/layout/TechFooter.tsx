@@ -1,4 +1,5 @@
 import { SantaHat } from "@/app/components/seasonal/Christmas";
+import { SantaSleighRide } from "@/app/components/seasonal/SantaSleighRide";
 import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-react';
@@ -39,6 +40,8 @@ export const TechFooter: React.FC = () => {
           />
         </svg>
       </div>
+      {/* Santa rides the footer's gold line (Christmas season only) */}
+      <SantaSleighRide curve="M0,24 C320,52 540,8 800,30 C1060,52 1260,12 1440,22" viewHeight={60} className="top-0 h-7 sm:h-10 lg:h-14" delayMs={4000} />
 
       <footer className="bg-[#0E2015] text-[#EFE8E0] font-inter relative overflow-hidden pt-4 sm:pt-8 pb-4 sm:pb-6">
         {/* Subtle ambient luxury glow */}

@@ -4,7 +4,6 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { WaveHero, DarkBackdrop, BrowserFrame } from "@/app/components/brand/BrandUI";
 import { LiteYouTube } from "@/app/components/brand/LiteYouTube";
 import { ConsistentCTA } from "@/app/components/ui/ConsistentCTA";
-import { SantaSleighRide } from "@/app/components/seasonal/SantaSleighRide";
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
@@ -289,7 +288,6 @@ export function OurBrandsPage() {
             ))}
           </ol>
         </div>
-        <SantaSleighRide />
       </WaveHero>
 
       <div className="relative">

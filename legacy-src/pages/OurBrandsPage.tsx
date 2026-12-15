@@ -270,10 +270,10 @@ export function OurBrandsPage() {
             <span className="text-white font-bold">Our Brands</span>
           </nav>
           <h1 className="font-montserrat font-black text-[2.25rem] sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.05] max-w-3xl">
-            Six brands. <span className="text-[#FFAE00]">One home in Andheri.</span>
+            We don&apos;t just build brands. <span className="text-[#FFAE00]">We own a few.</span>
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#B6F8DD] leading-relaxed max-w-2xl">
-            A digital agency, a skills academy, a corporate gifting company, a kids&apos; store and two hospitality names, all working out of Andheri, Mumbai.
+            The businesses we started, grew and still run, built with the same team that works on yours.
           </p>
 
           <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-white/15">

@@ -1,4 +1,5 @@
 import { SantaHat } from "@/app/components/seasonal/Christmas";
+import { SantaSleighRide } from "@/app/components/seasonal/SantaSleighRide";
 import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-react';
@@ -39,6 +40,8 @@ export const TechFooter: React.FC = () => {
           />
         </svg>
       </div>
+      {/* Santa rides the footer's gold line (Christmas season only) */}
+      <SantaSleighRide curve="M0,24 C320,52 540,8 800,30 C1060,52 1260,12 1440,22" viewHeight={60} className="top-0 h-7 sm:h-10 lg:h-14" delayMs={4000} />
 
       <footer className="bg-[#0E2015] text-[#EFE8E0] font-inter relative overflow-hidden pt-4 sm:pt-8 pb-4 sm:pb-6">
         {/* Subtle ambient luxury glow */}
@@ -158,6 +161,7 @@ export const TechFooter: React.FC = () => {
                     <li><Link href="/services" className="hover:text-[#FFAE00] transition-colors">All Capabilities</Link></li>
                     <li><Link href="/our-team" className="hover:text-[#FFAE00] transition-colors">Leadership Team</Link></li>
                     <li><Link href="/our-client" className="hover:text-[#FFAE00] transition-colors">Clients &amp; Proof</Link></li>
+                    <li><Link href="/our-brands" className="hover:text-[#FFAE00] transition-colors">Our Brands</Link></li>
                     <li><Link href="/faqs" className="hover:text-[#FFAE00] transition-colors">Client FAQs</Link></li>
                     <li><Link href="/career" className="hover:text-[#FFAE00] transition-colors">Careers at Tzar</Link></li>
                     <li><Link href="/admin/leads" rel="nofollow" className="hover:text-[#FFAE00] transition-colors">Tzar Login</Link></li>

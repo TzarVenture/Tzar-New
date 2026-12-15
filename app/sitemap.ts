@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 03. Agency & Authority
     { url: "/about-us", changeFrequency: "monthly", priority: 0.8 },
     { url: "/our-client", changeFrequency: "monthly", priority: 0.8 },
+    { url: "/our-brands", changeFrequency: "monthly", priority: 0.7 },
     { url: "/our-team", changeFrequency: "monthly", priority: 0.8 },
     { url: "/portfolio", changeFrequency: "weekly", priority: 0.8 },
     { url: "/faqs", changeFrequency: "monthly", priority: 0.8 },

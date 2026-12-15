@@ -35,6 +35,7 @@ const NAV_ITEMS = [
   },
   { name: 'Tzar Studio', href: '/tzar-studio' },
   { name: 'Portfolio', href: '/portfolio' },
+  { name: 'Our Brands', href: '/our-brands' },
   { name: 'Outdoor Ads', href: '/outdoor-ads' },
   { name: 'Corporate Gifting', href: '/corporate-gifting' },
   { name: 'Blog', href: '/blog' },
@@ -164,7 +165,7 @@ export const TechHeader: React.FC = () => {
           ? 'bg-[#0E2015]/95 backdrop-blur-md border-b border-white/10 shadow-lg'
           : 'bg-transparent border-b border-transparent'
         }`}>
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-2.5 xl:gap-4 2xl:gap-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-6 2xl:px-10 flex items-center justify-between gap-2.5 xl:gap-3 2xl:gap-6">
 
           {/* Logo */}
           <Link href="/" className="tz-logo-frame shrink-0 group">
@@ -181,7 +182,7 @@ export const TechHeader: React.FC = () => {
           </Link>
 
           {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5">
+          <div className="hidden xl:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href || (Boolean(item.children) && item.children!.some(sub => pathname === sub.href));
               return (
@@ -243,7 +244,7 @@ export const TechHeader: React.FC = () => {
           </div>
 
           {/* Right Action Group (Desktop) */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 2xl:gap-3.5 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 xl:gap-2.5 2xl:gap-3.5 shrink-0">
             {/* Hire Us Pill */}
             <Link
               href="/hire-us"
@@ -263,7 +264,7 @@ export const TechHeader: React.FC = () => {
             </Link>
 
             {/* Contact Phone Block */}
-            <div className="flex items-center gap-2 pl-2 xl:pl-3 border-l border-white/15 shrink-0">
+            <div className="hidden min-[1600px]:flex items-center gap-2 pl-3 border-l border-white/15 shrink-0">
               <a
                 href={`tel:${COMPANY.phone.replace(/[^0-9+]/g, '')}`}
                 className="w-8 h-8 rounded-full bg-[#FFAE00]/10 border border-[#FFAE00]/30 flex items-center justify-center shrink-0 text-[#FFAE00] hover:bg-[#FFAE00] hover:text-[#0E2015] transition-all"
@@ -291,8 +292,8 @@ export const TechHeader: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile Right Action Area (< 1024px) */}
-          <div className="lg:hidden flex items-center gap-2 shrink-0">
+          {/* Mobile Right Action Area (< 1280px) */}
+          <div className="xl:hidden flex items-center gap-2 shrink-0">
             {/* Quick Payment Button on sm-md */}
             <Link
               href="/payment-gateway"

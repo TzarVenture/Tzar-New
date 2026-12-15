@@ -182,7 +182,7 @@ export const TechHeader: React.FC = () => {
           </Link>
 
           {/* Desktop Nav Items */}
-          <div className="hidden xl:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5">
+          <div className="hidden xl:flex items-center gap-0.5 xl:gap-1 min-[1440px]:gap-1.5 2xl:gap-2.5">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href || (Boolean(item.children) && item.children!.some(sub => pathname === sub.href));
               return (
@@ -194,7 +194,7 @@ export const TechHeader: React.FC = () => {
                 >
                   <Link
                     href={item.href}
-                    className={`px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-[13.5px] 2xl:text-[14.5px] font-semibold tracking-[-0.01em] flex items-center gap-1 rounded-full transition-all duration-200 whitespace-nowrap drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)] ${isActive
+                    className={`px-2.5 min-[1440px]:px-3 py-1.5 text-[13px] xl:text-[13.5px] 2xl:text-[14.5px] font-semibold tracking-[-0.01em] flex items-center gap-1 rounded-full transition-all duration-200 whitespace-nowrap drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)] ${isActive
                         ? 'text-[#FFAE00] bg-white/8'
                         : 'text-white/90 hover:text-[#FFAE00] hover:bg-white/8'
                       }`}
@@ -264,7 +264,7 @@ export const TechHeader: React.FC = () => {
             </Link>
 
             {/* Contact Phone Block */}
-            <div className="hidden min-[1600px]:flex items-center gap-2 pl-3 border-l border-white/15 shrink-0">
+            <div className="hidden min-[1360px]:flex items-center gap-2 pl-3 border-l border-white/15 shrink-0">
               <a
                 href={`tel:${COMPANY.phone.replace(/[^0-9+]/g, '')}`}
                 className="w-8 h-8 rounded-full bg-[#FFAE00]/10 border border-[#FFAE00]/30 flex items-center justify-center shrink-0 text-[#FFAE00] hover:bg-[#FFAE00] hover:text-[#0E2015] transition-all"
@@ -273,7 +273,7 @@ export const TechHeader: React.FC = () => {
               >
                 <Phone className="w-3.5 h-3.5" />
               </a>
-              <div className="flex flex-col leading-tight font-sans shrink-0">
+              <div className="hidden min-[1600px]:flex flex-col leading-tight font-sans shrink-0">
                 <a
                   href={`tel:${COMPANY.phone.replace(/[^0-9+]/g, '')}`}
                   className="text-[12px] font-bold text-white hover:text-[#FFAE00] tracking-tight transition-colors whitespace-nowrap"

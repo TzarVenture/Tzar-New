@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { WaveHero, DarkBackdrop } from "@/app/components/brand/BrandUI";
+import { WaveHero, DarkBackdrop, BrowserFrame } from "@/app/components/brand/BrandUI";
 import { LiteYouTube } from "@/app/components/brand/LiteYouTube";
-import { COMPANY } from "@/data/company";
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
@@ -20,17 +19,15 @@ interface Brand {
   logoW: number;
   logoH: number;
   image: { src: string; w: number; h: number; alt: string };
+  /** Website screenshot domain; shows the image in a browser frame */
+  site?: string;
   link?: { href: string; label: string };
   videos?: { id: string; title: string }[];
   gallery?: { src: string; alt: string }[];
 }
 
-const TZAR_ADDRESS =
-  "B, Ground Floor, Saki Vihar Rd, behind Finch Restaurant, Ganesh Nagar, Marol, Andheri East, Mumbai, Maharashtra 400072";
 const BY_TZAR = "A business by Tzar Digital Agency";
 const BY_ADROIT = "Parent company: The Adroit Group";
-const PHARAOH_ADDRESS =
-  "183–184, Shahid Bhagat Singh Marg, J.B. Nagar, Chakala, Andheri East, Mumbai, Maharashtra 400059";
 
 const BRANDS: Brand[] = [
   {
@@ -40,11 +37,12 @@ const BRANDS: Brand[] = [
     about:
       "Tzar is a digital agency in Mumbai that builds websites, mobile apps and custom software, then grows them with SEO, paid ads and conversion funnels. A brand and creative team handles identity, packaging, campaigns and product shoots for clients across India and Dubai.",
     highlights: ["Trusted by 1,500+ businesses", "Google Partner and Facebook Marketing Partner", "Web, apps, CRM and ERP under one roof"],
-    address: COMPANY.address.full ?? TZAR_ADDRESS,
+    address: "Andheri, Mumbai",
     logo: "/assets/images/brands/tzar-logo.webp",
     logoW: 600,
     logoH: 127,
-    image: { src: "/TZAR-CARD.webp", w: 1052, h: 1495, alt: "Tzar Digital Agency brand card" },
+    image: { src: "/optimized/assets/images/portfolio/case-studies/tzar-crm-desktop.webp", w: 1600, h: 1000, alt: "Tzar CRM dashboard built by Tzar Digital Agency" },
+    site: "tzar.co",
     link: { href: "/about-us", label: "About Tzar" },
   },
   {
@@ -55,11 +53,12 @@ const BRANDS: Brand[] = [
     about:
       "Adshalaa is a skill-development institute in Mumbai. Its certification programmes in digital marketing, graphic design and web development pair about three months of hands-on training on live projects with a one-month paid internship. No prior experience is needed.",
     highlights: ["36K+ students enrolled", "3 months of training plus a paid internship", "SEO, ads, social media, design and AI tools"],
-    address: TZAR_ADDRESS,
+    address: "Andheri, Mumbai",
     logo: "/assets/images/brands/adshalaa-logo.webp",
     logoW: 600,
     logoH: 169,
-    image: { src: "/assets/images/brands/adshalaa-hero.webp", w: 419, h: 460, alt: "Adshalaa student, from the Adshalaa homepage" },
+    image: { src: "/optimized/assets/images/portfolio/case-studies/adshalaa-desktop.webp", w: 1600, h: 1000, alt: "Adshalaa website homepage" },
+    site: "adshalaa.com",
     link: { href: "https://adshalaa.com", label: "Visit adshalaa.com" },
   },
   {
@@ -70,11 +69,12 @@ const BRANDS: Brand[] = [
     about:
       "Crownleaf makes custom-branded gifts for employees, clients and leadership teams, from new-hire welcome kits to executive sets and branded drinkware. It handles logo printing, engraving, packing and delivery across India.",
     highlights: ["2 lakh+ gifts delivered", "500+ corporate clients", "2,000+ gifting options, shipped pan-India"],
-    address: TZAR_ADDRESS,
+    address: "Andheri, Mumbai",
     logo: "/assets/images/brands/crownleaf-logo.webp",
     logoW: 600,
     logoH: 300,
-    image: { src: "/assets/images/brands/crownleaf-hero.webp", w: 1400, h: 467, alt: "Colleagues opening a Crownleaf corporate gift box" },
+    image: { src: "/optimized/assets/images/portfolio/case-studies/crownleaf-home-desktop.webp", w: 1600, h: 1000, alt: "Crownleaf website homepage" },
+    site: "crownleaf.co",
     link: { href: "https://crownleaf.co", label: "Visit crownleaf.co" },
   },
   {
@@ -85,11 +85,12 @@ const BRANDS: Brand[] = [
     about:
       "Titepo is an online store for kids' toys and gifts: metal cars, bags, drinkware, lunch boxes and stationery, plus return-gift sets for birthday parties. Orders ship across India from Mumbai.",
     highlights: ["Dispatch on the next business day", "Free shipping over ₹500", "Return-gift solutions for parties"],
-    address: TZAR_ADDRESS,
+    address: "Andheri, Mumbai",
     logo: "/assets/images/brands/titepo-logo.webp",
     logoW: 600,
     logoH: 300,
-    image: { src: "/assets/images/brands/titepo-hero.webp", w: 341, h: 536, alt: "Titepo return gift solution banner" },
+    image: { src: "/optimized/assets/images/portfolio/case-studies/titepo-desktop.webp", w: 1600, h: 1000, alt: "Titepo website homepage" },
+    site: "titepo.com",
     link: { href: "https://titepo.com", label: "Visit titepo.com" },
   },
   {
@@ -100,7 +101,7 @@ const BRANDS: Brand[] = [
     about:
       "Pharaoh is an Egyptian-themed lounge and restaurant in Chakala, Andheri East. A Sphinx greets guests at the door, and the menu mixes Indian and Continental dishes with Mediterranean and Egyptian specials. Good music and classic cocktails make it an easy place to unwind after work, and it hosts private parties and pre-wedding events.",
     highlights: ["Egyptian decor and a wooden deck bar", "Mediterranean and Egyptian specials", "Events for about 200 guests"],
-    address: PHARAOH_ADDRESS,
+    address: "Andheri, Mumbai",
     logo: "",
     logoW: 0,
     logoH: 0,
@@ -120,7 +121,7 @@ const BRANDS: Brand[] = [
     about:
       "Silver Spoon Hospitality caters weddings and large events in Mumbai. Its packages cover the full course, from beverages and appetisers to the main course and dessert.",
     highlights: ["Wedding and event catering", "Full-course menus", "Built for large gatherings"],
-    address: PHARAOH_ADDRESS,
+    address: "Andheri, Mumbai",
     logo: "/assets/images/brands/silver-spoon-logo.webp",
     logoW: 200,
     logoH: 200,
@@ -153,7 +154,9 @@ function BrandSection({ brand, index }: { brand: Brand; index: number }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Visual */}
           <div className={`lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
-            {usesGallery ? (
+            {brand.site ? (
+              <BrowserFrame src={brand.image.src} alt={brand.image.alt} domain={brand.site} sizes="(min-width:1024px) 600px, 100vw" />
+            ) : usesGallery ? (
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {brand.gallery!.map((g, i) => (
                   <div key={g.src} className={`relative aspect-square overflow-hidden rounded-2xl ${i % 2 === 1 ? "translate-y-6" : ""}`}>
@@ -231,9 +234,11 @@ function BrandSection({ brand, index }: { brand: Brand; index: number }) {
         {brand.videos && (
           <div className="mt-12 sm:mt-14">
             <h3 className="font-montserrat font-bold text-lg text-white">Watch {brand.name}</h3>
-            <div className={`mt-5 grid grid-cols-1 sm:grid-cols-2 ${brand.videos.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-4 sm:gap-5`}>
-              {brand.videos.map((v) => (
-                <LiteYouTube key={v.id} id={v.id} title={v.title} />
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {brand.videos.map((v, i, all) => (
+                <div key={v.id} className={all.length % 2 === 1 && i === all.length - 1 ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]" : ""}>
+                  <LiteYouTube id={v.id} title={v.title} />
+                </div>
               ))}
             </div>
           </div>

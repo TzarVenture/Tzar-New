@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Tzar Digital Agency",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/assets/images/brands/crownleaf-hero.webp" }],
+    images: [{ url: "/optimized/assets/images/portfolio/case-studies/crownleaf-home-desktop.webp" }],
   },
 };
 

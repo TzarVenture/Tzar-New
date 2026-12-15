@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { WaveHero, DarkBackdrop, BrowserFrame } from "@/app/components/brand/BrandUI";
 import { LiteYouTube } from "@/app/components/brand/LiteYouTube";
+import { ConsistentCTA } from "@/app/components/ui/ConsistentCTA";
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
@@ -41,7 +42,7 @@ const BRANDS: Brand[] = [
     logo: "/assets/images/brands/tzar-logo.webp",
     logoW: 600,
     logoH: 127,
-    image: { src: "/optimized/assets/images/portfolio/case-studies/tzar-crm-desktop.webp", w: 1600, h: 1000, alt: "Tzar CRM dashboard built by Tzar Digital Agency" },
+    image: { src: "/assets/images/brands/tzar-website.webp", w: 1600, h: 766, alt: "Tzar Digital Agency website homepage" },
     site: "tzar.co",
     link: { href: "/about-us", label: "About Tzar" },
   },
@@ -57,7 +58,7 @@ const BRANDS: Brand[] = [
     logo: "/assets/images/brands/adshalaa-logo.webp",
     logoW: 600,
     logoH: 169,
-    image: { src: "/optimized/assets/images/portfolio/case-studies/adshalaa-desktop.webp", w: 1600, h: 1000, alt: "Adshalaa website homepage" },
+    image: { src: "/assets/images/brands/adshalaa-website.webp", w: 1600, h: 764, alt: "Adshalaa website homepage" },
     site: "adshalaa.com",
     link: { href: "https://adshalaa.com", label: "Visit adshalaa.com" },
   },
@@ -73,7 +74,7 @@ const BRANDS: Brand[] = [
     logo: "/assets/images/brands/crownleaf-logo.webp",
     logoW: 600,
     logoH: 300,
-    image: { src: "/optimized/assets/images/portfolio/case-studies/crownleaf-home-desktop.webp", w: 1600, h: 1000, alt: "Crownleaf website homepage" },
+    image: { src: "/assets/images/brands/crownleaf-website.webp", w: 1600, h: 760, alt: "Crownleaf website homepage" },
     site: "crownleaf.co",
     link: { href: "https://crownleaf.co", label: "Visit crownleaf.co" },
   },
@@ -89,7 +90,7 @@ const BRANDS: Brand[] = [
     logo: "/assets/images/brands/titepo-logo.webp",
     logoW: 600,
     logoH: 300,
-    image: { src: "/optimized/assets/images/portfolio/case-studies/titepo-desktop.webp", w: 1600, h: 1000, alt: "Titepo website homepage" },
+    image: { src: "/assets/images/brands/titepo-website.webp", w: 1600, h: 766, alt: "Titepo website homepage" },
     site: "titepo.com",
     link: { href: "https://titepo.com", label: "Visit titepo.com" },
   },
@@ -252,7 +253,7 @@ function BrandSection({ brand, index }: { brand: Brand; index: number }) {
 
 export function OurBrandsPage() {
   return (
-    <div className="relative min-h-screen bg-[#061309] text-white overflow-x-clip">
+    <div className="relative isolate min-h-screen text-white selection:bg-[#FFAE00] selection:text-[#0E2015] overflow-x-clip">
       <DarkBackdrop />
 
       <WaveHero
@@ -295,16 +296,14 @@ export function OurBrandsPage() {
         ))}
       </div>
 
-      <section className="py-16 sm:py-20 border-t border-white/10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="font-montserrat font-black text-3xl sm:text-4xl text-white tracking-tight">Building the next one?</h2>
-          <p className="mt-3 text-white/70">The team behind these brands can help you launch and grow yours.</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="h-11 sm:h-12 px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary">Talk to Tzar</Link>
-            <Link href="/services" className="h-11 sm:h-12 px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">See our services</Link>
-          </div>
-        </div>
-      </section>
+      <ConsistentCTA
+        title="Building the next one?"
+        description="The team behind these brands can help you launch and grow yours."
+        primaryText="Talk to Tzar"
+        primaryHref="/contact"
+        secondaryText="See our services"
+        secondaryHref="/services"
+      />
     </div>
   );
 }

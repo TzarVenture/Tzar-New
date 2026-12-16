@@ -4,9 +4,9 @@ import { JsonLd } from "@/app/components/seo/JsonLd";
 import { createBreadcrumbSchema } from "@/app/lib/schemas";
 
 const URL = "https://www.tzar.co/our-brands";
-const TITLE = "Our Brands: Tzar Digital Agency, Adshalaa, Crownleaf, Titepo and more";
+const TITLE = "Our Brands: Tzar Digital Agency, Adsshala, Crownleafs, Tittepo and more";
 const DESCRIPTION =
-  "Meet the brands run from Andheri, Mumbai: Tzar Digital Agency, Adshalaa, Crownleaf, Titepo, Pharaoh Pub & Lounge and Silver Spoon Hospitality.";
+  "Meet the brands run from Andheri, Mumbai: Tzar Digital Agency, Adsshala, Crownleafs, Tittepo, Pharaoh Pub & Lounge and Silver Spoon Hospitality.";
 
 export const metadata: Metadata = {
   title: TITLE,

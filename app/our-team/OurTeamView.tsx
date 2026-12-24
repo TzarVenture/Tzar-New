@@ -20,24 +20,6 @@ interface TeamMember {
 const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 1,
-    name: "Shambhu Yadav",
-    role: "Full Stack Developer",
-    category: "engineering",
-    describe:
-      "Builds complete web products, from the pages people use to the servers and databases that run them.",
-    image: "/assets/images/team/shambhu-yadav.webp",
-  },
-  {
-    id: 2,
-    name: "Alamgir Mansuri",
-    role: "Mobile App Developer",
-    category: "engineering",
-    describe:
-      "Builds mobile apps that feel quick and simple to use, from the first screen to the store release.",
-    image: "/assets/images/team/alamgir-mansuri.webp",
-  },
-  {
-    id: 3,
     name: "Anand Sundesha",
     role: "Full Stack Developer",
     category: "engineering",
@@ -46,12 +28,30 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/anand-sundesha.webp",
   },
   {
+    id: 2,
+    name: "Shambhu Yadav",
+    role: "Full Stack Developer",
+    category: "engineering",
+    describe:
+      "Builds complete web products, from the pages people use to the servers and databases that run them.",
+    image: "/assets/images/team/shambhu-yadav.webp",
+  },
+  {
+    id: 3,
+    name: "Alamgir Mansuri",
+    role: "Mobile App Developer",
+    category: "engineering",
+    describe:
+      "Builds mobile apps that feel quick and simple to use, from the first screen to the store release.",
+    image: "/assets/images/team/alamgir-mansuri.webp",
+  },
+  {
     id: 4,
     name: "Anwar Khan",
     role: "Full Stack Developer",
     category: "engineering",
     describe:
-      "Connects clean front ends to dependable back ends, so websites and web apps work well every day.",
+      "Turns ideas into working web apps, handling the interface, APIs and database, and keeps them fast and secure after launch.",
     image: "/assets/images/team/anwar-khan.webp",
   },
   {

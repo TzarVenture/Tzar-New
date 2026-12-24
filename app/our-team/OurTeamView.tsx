@@ -20,6 +20,42 @@ interface TeamMember {
 const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 1,
+    name: "Shambhu Yadav",
+    role: "Full Stack Developer",
+    category: "engineering",
+    describe:
+      "Builds complete web products, from the pages people use to the servers and databases that run them.",
+    image: "/assets/images/team/shambhu-yadav.webp",
+  },
+  {
+    id: 2,
+    name: "Alamgir Mansuri",
+    role: "Mobile App Developer",
+    category: "engineering",
+    describe:
+      "Builds mobile apps that feel quick and simple to use, from the first screen to the store release.",
+    image: "/assets/images/team/alamgir-mansuri.webp",
+  },
+  {
+    id: 3,
+    name: "Anand Sundesha",
+    role: "Full Stack Developer",
+    category: "engineering",
+    describe:
+      "Designs and develops fast, responsive websites and the systems behind them, with an eye for detail.",
+    image: "/assets/images/team/anand-sundesha.webp",
+  },
+  {
+    id: 4,
+    name: "Anwar Khan",
+    role: "Full Stack Developer",
+    category: "engineering",
+    describe:
+      "Connects clean front ends to dependable back ends, so websites and web apps work well every day.",
+    image: "/assets/images/team/anwar-khan.webp",
+  },
+  {
+    id: 5,
     name: "Nistha Bhati",
     role: "Lead Web Developer",
     category: "engineering",
@@ -28,7 +64,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/team-page-img-7.jpg",
   },
   {
-    id: 2,
+    id: 6,
     name: "Devika Kalal",
     role: "Social Media Manager",
     category: "marketing",
@@ -37,7 +73,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/team-page-img-1.webp",
   },
   {
-    id: 3,
+    id: 7,
     name: "Iqra Fatima",
     role: "Social Media Strategist",
     category: "marketing",
@@ -46,7 +82,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/Artboard 2 (1).webp",
   },
   {
-    id: 4,
+    id: 8,
     name: "Sufiya Utnal",
     role: "Digital Marketing Specialist",
     category: "marketing",
@@ -55,7 +91,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/Artboard 1 (1).webp",
   },
   {
-    id: 5,
+    id: 9,
     name: "Ankit",
     role: "Creative Designer",
     category: "design",
@@ -64,7 +100,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/team-page-img-3.jpg",
   },
   {
-    id: 6,
+    id: 10,
     name: "Deepak Yadav",
     role: "Website Developer",
     category: "engineering",
@@ -73,7 +109,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/vivek11.webp",
   },
   {
-    id: 7,
+    id: 11,
     name: "Jahid",
     role: "Graphic Designer",
     category: "design",
@@ -82,7 +118,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/sanskar11.webp",
   },
   {
-    id: 8,
+    id: 12,
     name: "Parnika",
     role: "Sales Development Executive",
     category: "leadership",
@@ -91,7 +127,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/team-page-img-5.jpg",
   },
   {
-    id: 9,
+    id: 13,
     name: "Nidhi",
     role: "Business Head",
     category: "leadership",
@@ -100,7 +136,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/team-page-img-4.jpg",
   },
   {
-    id: 10,
+    id: 14,
     name: "Mansi",
     role: "Social Media Specialist",
     category: "marketing",
@@ -109,7 +145,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: "/assets/images/team/mansi11.jpg",
   },
   {
-    id: 11,
+    id: 15,
     name: "Omkar Shinde",
     role: "Website Developer",
     category: "engineering",

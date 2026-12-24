@@ -25,7 +25,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     category: "engineering",
     describe:
       "Designs and develops fast, responsive websites and the systems behind them, with an eye for detail.",
-    image: "/assets/images/team/anand-sundesha.webp",
+    image: "/assets/images/team/anand-sundesha-portrait.webp",
   },
   {
     id: 2,

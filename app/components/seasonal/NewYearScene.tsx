@@ -263,6 +263,7 @@ const CSS = `
 @media (max-width: 767px) {
   .ny-city--wide { display: none; }
   .ny-city--tall { display: block; }
+  .ny--countdown .ny-title { font-size: 7.2vw; white-space: nowrap; }
 }
 /* phones on their side: little height, so the city steps back behind the words */
 @media (max-height: 520px) {

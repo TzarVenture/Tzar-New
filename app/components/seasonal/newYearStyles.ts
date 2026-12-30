@@ -63,6 +63,7 @@ html[data-ny="countdown"] .ny-cover__view.ny--countdown, html[data-ny="happy"] .
 
 .ny-text .ny-wish { margin-top: 6px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; line-height: 1.45; }
 .ny-wish span { display: block; }
+.ny-wish strong { font-weight: 800; }
 
 .ny-skip {
   position: absolute; top: 16px; right: 16px; min-height: 44px; padding: 0 20px;

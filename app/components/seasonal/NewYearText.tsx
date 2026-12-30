@@ -6,7 +6,7 @@ export function HappyText() {
         Happy New Year <span className="ny-year">2027</span>
       </p>
       <p className="ny-wish">
-        Wishing you a year of growth. <span>From all of us at Tzar Digital Agency</span>
+        Wishing you a year of growth. <span>From all of us at <strong>Tzar Digital Agency</strong></span>
       </p>
     </>
   );

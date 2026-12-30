@@ -12,7 +12,6 @@ import { CalendarCheck } from "@phosphor-icons/react";
 import "./TechHero.css";
 import { useIsOnScreen } from "./useIsOnScreen";
 import { useFirstInteraction } from "./useFirstInteraction";
-import { SantaSkyFlight } from "@/app/components/seasonal/SantaSleighRide";
 
 // ── SLIDE REGISTRY ────────────────────────────────────────────────────────
 const HERO_SLIDES = [
@@ -289,8 +288,6 @@ export const TechHero: React.FC = () => {
 
   return (
     <section ref={heroRef} className={`tech-hero-section relative w-full${heroNear ? "" : " is-offscreen"}${motionReady ? "" : " motion-wait"}`}>
-      {/* Santa flies across the sky below the navbar (Christmas season only) */}
-      {heroNear && <SantaSkyFlight className="top-[86px] sm:top-[112px]" />}
       {/* Edge navigation arrows (PC) */}
       <button
         onClick={handlePrev}

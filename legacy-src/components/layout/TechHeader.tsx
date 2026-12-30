@@ -7,7 +7,6 @@ import { Phone, ChevronDown } from 'lucide-react';
 import { COMPANY } from '../../data/company';
 import { StaggeredMenu } from '../ui/StaggeredMenu';
 import { TopAnnouncementMarquee } from './TopAnnouncementMarquee';
-import { SantaHat } from '@/app/components/seasonal/Christmas';
 
 const NAV_ITEMS = [
   {
@@ -169,7 +168,6 @@ export const TechHeader: React.FC = () => {
 
           {/* Logo */}
           <Link href="/" className="tz-logo-frame shrink-0 group">
-            <SantaHat>
             <img
               src="/tzar-new-logo2026.png"
               alt="Tzar Digital Agency Logo"
@@ -178,7 +176,6 @@ export const TechHeader: React.FC = () => {
               decoding="async"
               className="h-10 sm:h-11 xl:h-12 w-auto object-contain"
             />
-            </SantaHat>
           </Link>
 
           {/* Desktop Nav Items */}

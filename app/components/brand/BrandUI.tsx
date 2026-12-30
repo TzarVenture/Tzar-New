@@ -31,7 +31,6 @@ import {
 } from "lucide-react";
 import type { ModuleIcon } from "@/app/portfolio/caseStudies";
 import { BRAND_PATHS } from "./brandPaths";
-import { SantaSleighRide } from "@/app/components/seasonal/SantaSleighRide";
 
 export function GridTexture({ opacity = 0.06 }: { opacity?: number }) {
   return (
@@ -116,7 +115,6 @@ export function WaveHero({
         {children}
         <div aria-hidden="true" style={{ height: "var(--wave-h)" }} />
       </section>
-      <SantaSleighRide curve={WAVE_CURVE} />
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 100"
@@ -370,7 +368,6 @@ export function WaveDivider({ fill }: { fill: string }) {
         <path d={`${WAVE_CURVE} L1440,100 L0,100 Z`} fill={fill} />
         <path d={WAVE_CURVE} fill="none" stroke="#FFAE00" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
       </svg>
-      <SantaSleighRide curve={WAVE_CURVE} />
     </div>
   );
 }

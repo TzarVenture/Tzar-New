@@ -1,5 +1,3 @@
-import { SantaHat } from "@/app/components/seasonal/Christmas";
-import { SantaSleighRide } from "@/app/components/seasonal/SantaSleighRide";
 import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-react';
@@ -40,8 +38,6 @@ export const TechFooter: React.FC = () => {
           />
         </svg>
       </div>
-      {/* Santa rides the footer's gold line (Christmas season only) */}
-      <SantaSleighRide curve="M0,24 C320,52 540,8 800,30 C1060,52 1260,12 1440,22" viewHeight={60} className="top-0 h-7 sm:h-10 lg:h-14" delayMs={4000} />
 
       <footer className="bg-[#0E2015] text-[#EFE8E0] font-inter relative overflow-hidden pt-4 sm:pt-8 pb-4 sm:pb-6">
         {/* Subtle ambient luxury glow */}
@@ -54,14 +50,12 @@ export const TechFooter: React.FC = () => {
             {/* Left Column: Brand Info, Contacts, Socials & Make Online Payment */}
             <div className="lg:col-span-2 space-y-5 sm:space-y-6">
               <Link href="/" className="tz-logo-frame group">
-                <SantaHat className="transition-transform duration-300 group-hover:scale-105">
                 <img
                   src="/tzar-new-logo2026.png"
                   alt="TZAR DIGITAL"
                   decoding="async"
-                  className="h-11 sm:h-12 w-auto object-contain"
+                  className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                </SantaHat>
               </Link>
 
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-sm">

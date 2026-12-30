@@ -11,7 +11,7 @@ import type { NewYearSceneProps, Phase } from "./NewYearScene";
  * Decides when the New Year overlay shows; the art lives in NewYearScene, which is
  * only downloaded when it is needed. See newYearClock.ts for the times and previews.
  */
-const COUNTDOWN_MS = 4000;
+const COUNTDOWN_MS = 10000;
 
 const getBoot = () => (window as unknown as { __tzarNewYear?: NewYearBoot }).__tzarNewYear;
 const uncover = () => document.documentElement.removeAttribute("data-ny");

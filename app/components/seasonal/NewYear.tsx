@@ -11,11 +11,15 @@ import type { NewYearSceneProps, Phase } from "./NewYearScene";
  * Decides when the New Year overlay shows; the art lives in NewYearScene, which is
  * only downloaded when it is needed. See newYearClock.ts for the times and previews.
  */
-const COUNTDOWN_MS = 10000;
+const COUNTDOWN_MS = 10000; // from page load, so a slow phone does not wait longer
+const COUNTDOWN_MIN_MS = 5000;
 
 const getBoot = () => (window as unknown as { __tzarNewYear?: NewYearBoot }).__tzarNewYear;
 const uncover = () => document.documentElement.removeAttribute("data-ny");
 const loadScene = () => import("./NewYearScene").then((m) => m.default);
+
+// Overlay due on this load: fetch the scene now instead of after the whole page has hydrated
+if (typeof document !== "undefined" && document.documentElement.hasAttribute("data-ny")) loadScene().catch(() => {});
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 const isField = (el: Element | null): el is Field =>
@@ -176,7 +180,7 @@ export function NewYear() {
   // The countdown fades into the site by itself. The 1 January overlay stays up until END.
   useEffect(() => {
     if (phase !== "countdown" || !Scene) return;
-    const timer = window.setTimeout(() => close(), COUNTDOWN_MS);
+    const timer = window.setTimeout(() => close(), Math.max(COUNTDOWN_MIN_MS, COUNTDOWN_MS - performance.now()));
     return () => window.clearTimeout(timer);
   }, [phase, Scene, close]);
 

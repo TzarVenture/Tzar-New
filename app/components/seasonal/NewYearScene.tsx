@@ -1,9 +1,13 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Gloock } from "next/font/google";
 import { startFireworks } from "@/legacy-src/components/home/tech/DiwaliFireworks";
 import { FADE_MS, MIDNIGHT, timeToGo } from "./newYearClock";
 import { Skyline, StillFireworks } from "./NewYearSkyline";
+
+// Display face for the greeting and the year; everything else stays in Manrope
+const display = Gloock({ weight: "400", subsets: ["latin"], display: "block", variable: "--font-ny" });
 
 /** countdown: before midnight, on load. strike: 3, 2, 1. happy: 1 January. */
 export type Phase = "countdown" | "strike" | "happy";
@@ -29,7 +33,7 @@ const LAND_AT = 1650; // the 7 lands
 const showRate = (s: number) => (s < 10 ? 4 : s < 20 ? 1.5 : 0.4);
 
 const LABELS: Record<Phase, string> = {
-  countdown: "2027 is almost here",
+  countdown: "Welcoming the New Year",
   strike: "Counting down to 2027",
   happy: "Happy New Year 2027",
 };
@@ -137,7 +141,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
       aria-label={LABELS[phase]}
       tabIndex={-1}
       data-lenis-prevent=""
-      className={`ny ny--${phase}${fadeIn ? " ny--fade-in" : ""}${leaving ? " ny--leaving" : ""}${reduced ? " ny--reduced" : ""}`}
+      className={`ny ${display.variable} ny--${phase}${fadeIn ? " ny--fade-in" : ""}${leaving ? " ny--leaving" : ""}${reduced ? " ny--reduced" : ""}`}
     >
       <style>{CSS}</style>
       {reduced ? <StillFireworks /> : <canvas ref={skyRef} className="ny-sky" aria-hidden="true" />}
@@ -151,6 +155,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
       <div className="ny-text">
         {phase === "countdown" && (
           <>
+            <h2 className="ny-title">Welcoming the New Year</h2>
             <p className="ny-year" aria-hidden="true">
               202
               <span ref={digitRef} className="ny-roll">
@@ -160,7 +165,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
                 </span>
               </span>
             </p>
-            <h2 className="ny-title">2027 is almost here</h2>
+            <p className="ny-soon">2027 is almost here</p>
             <p className="ny-left" role="timer">{timeToGo(left)}</p>
           </>
         )}
@@ -171,7 +176,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
         )}
         {phase === "happy" && (
           <>
-            <h2 className="ny-happy">
+            <h2 className="ny-title">
               Happy New Year <span className="ny-year">2027</span>
             </h2>
             <p className="ny-wish">
@@ -225,18 +230,20 @@ const CSS = `
 }
 .ny-text p, .ny-text h2 { margin: 0; }
 .ny-year {
-  color: #FFAE00; font-weight: 800; line-height: 1; letter-spacing: -.05em;
-  font-size: min(25vh, 34vw, 230px); font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: #FFAE00; line-height: 1; letter-spacing: -.02em;
+  font-size: min(20vh, 36vw, 220px); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .ny-roll { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; padding-right: .05em; margin-right: -.05em; }
 .ny-roll__strip { display: flex; flex-direction: column; animation: ny-roll ${LAND_AT - ROLL_AT}ms cubic-bezier(.6,0,.2,1.25) ${ROLL_AT}ms both; }
 .ny-roll__strip span { height: 1em; }
-.ny-title { font-size: clamp(22px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-.ny-text .ny-left { margin-top: 8px; font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; color: #B6F8DD; font-variant-numeric: tabular-nums; }
+/* !important: globals.css forces Manrope on every element with !important */
+.ny-title, .ny-year, .ny-year * { font-family: var(--font-ny), Georgia, serif !important; font-weight: 400; }
+.ny-title { font-size: clamp(30px, min(4.4vw, 6.5vh), 58px); letter-spacing: -.01em; line-height: 1.15; }
+.ny-title .ny-year { display: block; }
+.ny-text .ny-soon { margin-top: 6px; font-size: clamp(18px, 1.9vw, 24px); font-weight: 600; line-height: 1.3; }
+.ny-text .ny-left { margin-top: 4px; font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; color: #B6F8DD; font-variant-numeric: tabular-nums; }
 .ny-strike { font-size: min(38vh, 60vw, 360px); animation: ny-strike 420ms cubic-bezier(.2,.8,.2,1) both; }
 
-.ny-happy { font-size: clamp(28px, min(4vw, 6vh), 52px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-.ny-happy .ny-year { display: block; font-size: min(18vh, 32vw, 200px); }
 .ny-text .ny-wish { margin-top: 6px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; line-height: 1.45; }
 .ny-wish span { display: block; }
 

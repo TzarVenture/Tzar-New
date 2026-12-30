@@ -38,7 +38,7 @@ export interface NewYearBoot {
 }
 
 /** If the scripts never arrive, uncover the page after this long. */
-const COVER_MS = 5000;
+const COVER_MS = 8000;
 
 export const NEW_YEAR_COVER_CSS = `html[data-ny]{overflow:hidden}html[data-ny] body::before{content:"";position:fixed;inset:0;z-index:20000;background:#061309}`;
 

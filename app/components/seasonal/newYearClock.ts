@@ -33,14 +33,12 @@ export interface NewYearBoot {
   forced: boolean;
   /** Previewing the midnight switch: don't open the countdown on load. */
   skipCountdown: boolean;
-  /** The cover timed out before the overlay was ready. */
+  /** The cover timed out or was skipped before the overlay was ready. */
   expired: boolean;
 }
 
 /** If the scripts never arrive, uncover the page after this long. */
-const COVER_MS = 8000;
-
-export const NEW_YEAR_COVER_CSS = `html[data-ny]{overflow:hidden}html[data-ny] body::before{content:"";position:fixed;inset:0;z-index:20000;background:#061309}`;
+const COVER_MS = 10000;
 
 export const NEW_YEAR_BOOT = `(function(){try{
 var M=${MIDNIGHT},E=${END},n=Date.now(),p=new URLSearchParams(location.search).get("newyear"),t=n,f=false,k=false;
@@ -52,7 +50,10 @@ var b=window.__tzarNewYear={offset:t-n,forced:f,skipCountdown:k,expired:false};
 if(new RegExp(${JSON.stringify(SKIP_ROUTES)}).test(location.pathname))return;
 var s=function(key){try{return!f&&sessionStorage.getItem(key)==="1"}catch(e){return false}};
 if((t<M&&!k&&!s("${SEEN_COUNTDOWN}"))||(t>=M&&t<E)){
-var h=document.documentElement;h.setAttribute("data-ny","");
+var h=document.documentElement;h.setAttribute("data-ny",t<M?"countdown":"happy");
+if(t<M){var u=function(v,w){return v+" "+w+(v===1?"":"s")},l=Math.max(1,Math.ceil((M-t)/1000)),m=Math.floor(l/60);
+document.getElementById("ny-cover-left").textContent=(l>=86400?u(Math.floor(l/86400),"day"):l>=3600?u(Math.floor(l/3600),"hour"):m?u(m,"minute"):u(l,"second"))+" to go";
+document.getElementById("ny-cover-skip").onclick=function(){b.expired=true;h.removeAttribute("data-ny");if(!f)try{sessionStorage.setItem("${SEEN_COUNTDOWN}","1")}catch(e){}};}
 setTimeout(function(){if(h.hasAttribute("data-ny")){b.expired=true;h.removeAttribute("data-ny")}},${COVER_MS});}
 }catch(e){}})();`;
 

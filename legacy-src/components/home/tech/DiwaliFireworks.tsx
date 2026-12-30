@@ -50,15 +50,29 @@ interface Spark {
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(arr: T[]) => arr[(Math.random() * arr.length) | 0];
 
+export interface FireworksOptions {
+  /** Shell colour sets. Defaults to the Diwali palettes. */
+  palettes?: string[][];
+  /** Upper limit for the canvas pixel ratio. Defaults to 2. */
+  maxDpr?: number;
+  /** Launch rate over time, in place of `intensity`. Return 0 to end the show: sparks die out and the loop stops. */
+  intensityAt?: (seconds: number) => number;
+  /** Runs after each drawn frame, e.g. to paint a reflection. */
+  onFrame?: (canvas: HTMLCanvasElement) => void;
+  /** Hands back a function that sets off a shell at a viewport point. */
+  onReady?: (burst: (x: number, y: number) => void) => void;
+}
+
 /** Runs the fireworks simulation on a full-viewport canvas. `intensity` > 1 launches more often. Returns a stop function. */
-export function startFireworks(canvas: HTMLCanvasElement, intensity = 1): () => void {
+export function startFireworks(canvas: HTMLCanvasElement, intensity = 1, options: FireworksOptions = {}): () => void {
+    const palettes = options.palettes ?? PALETTES;
     const ctx = canvas.getContext("2d");
     if (!ctx) return () => {};
 
     let w = 0, h = 0, scale = 1, dpr = 1;
     const isMobile = () => w < 768;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, options.maxDpr ?? 2);
       w = window.innerWidth;
       h = window.innerHeight;
       scale = h / 1000;
@@ -94,7 +108,7 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1): () => 
         x, y, vx, vy,
         fuse: t * rand(0.92, 1.02),
         kind: pick<ShellKind>(["peony", "peony", "chrysanthemum", "willow", "ring", "crackle"]),
-        palette: pick(PALETTES),
+        palette: pick(palettes),
         trail: [],
       });
     };
@@ -142,7 +156,13 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1): () => 
       });
     };
 
+    options.onReady?.((x, y) =>
+      explode({ x, y, vx: 0, vy: 0, fuse: 0, kind: "chrysanthemum", palette: pick(palettes), trail: [] })
+    );
+
     let raf = 0;
+    let elapsed = 0;
+    let finished = false;
     let last = performance.now();
     let nextLaunch = 0.4;
     let running = true;
@@ -158,11 +178,13 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1): () => 
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
 
+      elapsed += dt;
+      const rate = options.intensityAt ? options.intensityAt(elapsed) : intensity;
       nextLaunch -= dt;
-      if (nextLaunch <= 0) {
+      if (rate > 0 && nextLaunch <= 0) {
         launch();
         if (Math.random() < 0.25) launch(); // occasional double
-        nextLaunch = (isMobile() ? rand(1.6, 3.2) : rand(0.9, 2.2)) / intensity;
+        nextLaunch = (isMobile() ? rand(1.6, 3.2) : rand(0.9, 2.2)) / rate;
       }
 
       for (let i = rockets.length - 1; i >= 0; i--) {
@@ -229,6 +251,11 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1): () => 
         }
       }
       ctx.globalAlpha = 1;
+      options.onFrame?.(canvas);
+      if (rate <= 0 && !rockets.length && !sparks.length) {
+        finished = true;
+        running = false;
+      }
 
       if (running) raf = requestAnimationFrame(frame);
     };
@@ -237,7 +264,7 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1): () => 
       if (document.hidden) {
         running = false;
         cancelAnimationFrame(raf);
-      } else if (!running) {
+      } else if (!running && !finished) {
         running = true;
         last = performance.now();
         raf = requestAnimationFrame(frame);

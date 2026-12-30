@@ -5,6 +5,7 @@ import "./components/brand/brand.css";
 import AppLayoutWrapper from "./components/layout/AppLayoutWrapper";
 import SmoothScrollProvider from "./components/providers/SmoothScrollProvider";
 import { AnalyticsTracking, AnalyticsNoscript } from "./components/analytics/AnalyticsTracking";
+import { NEW_YEAR_BOOT, NEW_YEAR_COVER_CSS } from "./components/seasonal/newYearClock";
 import { JsonLd } from "./components/seo/JsonLd";
 import { ORGANIZATION_SCHEMA } from "./lib/schemas";
 
@@ -77,6 +78,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         suppressHydrationWarning
         className="bg-[#EFE8E0] text-[#0E2015] min-h-screen flex flex-col justify-between font-sans"
       >
+        {/* New Year overlay: covers the page before first paint when the overlay is due */}
+        <style dangerouslySetInnerHTML={{ __html: NEW_YEAR_COVER_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: NEW_YEAR_BOOT }} />
+
         {/* Noscript Fallbacks for GTM & Meta Pixel */}
         <AnalyticsNoscript />
 

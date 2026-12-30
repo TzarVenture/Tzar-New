@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  END, FADE_MS, MIDNIGHT, SEEN_COUNTDOWN, SEEN_HAPPY, STRIKE, isSkippedRoute, type NewYearBoot,
+  END, FADE_MS, MIDNIGHT, SEEN_COUNTDOWN, STRIKE, isSkippedRoute, type NewYearBoot,
 } from "./newYearClock";
 import type { NewYearSceneProps, Phase } from "./NewYearScene";
 
@@ -83,7 +83,6 @@ export function NewYear() {
 
   const close = useCallback((instant = false) => {
     if (!phaseRef.current) return;
-    if (phaseRef.current !== "countdown") markSeen(SEEN_HAPPY);
     phaseRef.current = null;
     uncover();
     setLeaving(true);
@@ -120,7 +119,6 @@ export function NewYear() {
       const current = phaseRef.current;
 
       if (isSkippedRoute(pathname) || t >= END) {
-        // Not a choice to enter, so it isn't recorded as one
         if (current) {
           phaseRef.current = null;
           setPhase(null);
@@ -135,7 +133,7 @@ export function NewYear() {
       }
       if (t < STRIKE) return;
       const crossing = t < MIDNIGHT + 5000;
-      if ((arrive || crossing) && !hasSeen(SEEN_HAPPY) && !fillingForm()) {
+      if ((arrive || crossing) && !fillingForm()) {
         open(t >= MIDNIGHT ? "happy" : "strike");
       }
     };
@@ -175,7 +173,7 @@ export function NewYear() {
     };
   }, [pathname, open]);
 
-  // The countdown fades into the site by itself.
+  // The countdown fades into the site by itself. The 1 January overlay stays up until END.
   useEffect(() => {
     if (phase !== "countdown" || !Scene) return;
     const timer = window.setTimeout(() => close(), COUNTDOWN_MS);

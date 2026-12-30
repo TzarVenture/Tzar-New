@@ -25,8 +25,8 @@ const PALETTES = [
 const ROLL_AT = 900; // the 6 starts to roll
 const LAND_AT = 1650; // the 7 lands
 
-// A big opening, a few quieter seconds, then nothing: the page may stay open all day.
-const finale = (s: number) => (s < 9 ? 4.5 : s < 18 ? 2 : s < 26 ? 0.8 : 0);
+// A big opening, then a shell now and then: the overlay stays up all day.
+const showRate = (s: number) => (s < 10 ? 4 : s < 20 ? 1.5 : 0.4);
 
 const LABELS: Record<Phase, string> = {
   countdown: "2027 is almost here",
@@ -68,7 +68,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
   useEffect(() => {
     if (leaving) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && phase === "countdown") {
         e.stopPropagation();
         onClose();
       } else if (e.key === "Tab") {
@@ -78,7 +78,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [leaving, onClose]);
+  }, [leaving, phase, onClose]);
 
   useEffect(() => {
     if (phase === "happy") return;
@@ -99,7 +99,7 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
     return startFireworks(sky, 1.1, {
       palettes: PALETTES,
       maxDpr: window.innerWidth < 768 ? 1.5 : 2,
-      intensityAt: phase === "happy" ? finale : undefined,
+      intensityAt: phase === "happy" ? showRate : undefined,
       onReady: (burst) => {
         burstRef.current = burst;
         if (phase !== "happy") return;
@@ -177,14 +177,11 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
             <p className="ny-wish">
               Wishing you a year of growth. <span>From all of us at Tzar Digital Agency</span>
             </p>
-            <button ref={buttonRef} type="button" className="ny-enter" onClick={onClose}>
-              Enter site
-            </button>
           </>
         )}
       </div>
 
-      {phase !== "happy" && (
+      {phase === "countdown" && (
         <button ref={buttonRef} type="button" className="ny-skip" onClick={onClose}>
           Skip
         </button>
@@ -243,20 +240,14 @@ const CSS = `
 .ny-text .ny-wish { margin-top: 6px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; line-height: 1.45; }
 .ny-wish span { display: block; }
 
-.ny-enter {
-  margin-top: 18px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 12px;
-  background: #FFAE00; color: #0E2015; font-size: 16px; font-weight: 700; cursor: pointer;
-  transition: background-color 160ms ease, transform 120ms ease;
-}
-.ny-enter:hover { background: #FFC23D; }
 .ny-skip {
   position: absolute; top: 16px; right: 16px; min-height: 44px; padding: 0 20px;
   border: 1px solid #244A2C; border-radius: 12px; background: #0E2015; color: #EFE8E0;
   font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color 160ms ease, transform 120ms ease;
 }
 .ny-skip:hover { border-color: #FFAE00; }
-.ny-enter:active, .ny-skip:active { transform: scale(.97); }
-.ny-enter:focus-visible, .ny-skip:focus-visible { outline: 2px solid #B6F8DD; outline-offset: 3px; }
+.ny-skip:active { transform: scale(.97); }
+.ny-skip:focus-visible { outline: 2px solid #B6F8DD; outline-offset: 3px; }
 
 @keyframes ny-in { from { opacity: 0; } }
 @keyframes ny-roll { to { transform: translateY(-1em); } }
@@ -271,7 +262,6 @@ const CSS = `
   .ny { --ny-water: 10%; }
   .ny-text { height: 90%; }
   .ny-city { opacity: .45; }
-  .ny-enter { margin-top: 10px; }
 }
 .ny--reduced, .ny--reduced * { animation: none !important; transition: none !important; }
 .ny--reduced .ny-roll__strip { transform: translateY(-1em); }

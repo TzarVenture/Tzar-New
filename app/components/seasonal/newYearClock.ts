@@ -21,7 +21,6 @@ export const STRIKE = MIDNIGHT - 3000;
 export const FADE_MS = 600;
 
 export const SEEN_COUNTDOWN = "tzar-ny27-countdown-seen";
-export const SEEN_HAPPY = "tzar-ny27-entered";
 
 const SKIP_ROUTES = "^/(admin|payment|payment-gateway)(/|$)";
 export const isSkippedRoute = (pathname: string) => new RegExp(SKIP_ROUTES).test(pathname);
@@ -52,7 +51,7 @@ else if(p){var d=Date.parse(p.replace(" ","+"));if(!isNaN(d))t=d;}
 var b=window.__tzarNewYear={offset:t-n,forced:f,skipCountdown:k,expired:false};
 if(new RegExp(${JSON.stringify(SKIP_ROUTES)}).test(location.pathname))return;
 var s=function(key){try{return!f&&sessionStorage.getItem(key)==="1"}catch(e){return false}};
-if((t<M&&!k&&!s("${SEEN_COUNTDOWN}"))||(t>=M&&t<E&&!s("${SEEN_HAPPY}"))){
+if((t<M&&!k&&!s("${SEEN_COUNTDOWN}"))||(t>=M&&t<E)){
 var h=document.documentElement;h.setAttribute("data-ny","");
 setTimeout(function(){if(h.hasAttribute("data-ny")){b.expired=true;h.removeAttribute("data-ny")}},${COVER_MS});}
 }catch(e){}})();`;

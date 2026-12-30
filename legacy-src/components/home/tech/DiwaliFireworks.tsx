@@ -55,7 +55,7 @@ export interface FireworksOptions {
   palettes?: string[][];
   /** Upper limit for the canvas pixel ratio. Defaults to 2. */
   maxDpr?: number;
-  /** Launch rate over time, in place of `intensity`. Return 0 to end the show: sparks die out and the loop stops. */
+  /** Launch rate over time, in place of `intensity`. */
   intensityAt?: (seconds: number) => number;
   /** Runs after each drawn frame, e.g. to paint a reflection. */
   onFrame?: (canvas: HTMLCanvasElement) => void;
@@ -162,7 +162,6 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1, options
 
     let raf = 0;
     let elapsed = 0;
-    let finished = false;
     let last = performance.now();
     let nextLaunch = 0.4;
     let running = true;
@@ -179,12 +178,11 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1, options
       ctx.globalCompositeOperation = "lighter";
 
       elapsed += dt;
-      const rate = options.intensityAt ? options.intensityAt(elapsed) : intensity;
       nextLaunch -= dt;
-      if (rate > 0 && nextLaunch <= 0) {
+      if (nextLaunch <= 0) {
         launch();
         if (Math.random() < 0.25) launch(); // occasional double
-        nextLaunch = (isMobile() ? rand(1.6, 3.2) : rand(0.9, 2.2)) / rate;
+        nextLaunch = (isMobile() ? rand(1.6, 3.2) : rand(0.9, 2.2)) / (options.intensityAt?.(elapsed) ?? intensity);
       }
 
       for (let i = rockets.length - 1; i >= 0; i--) {
@@ -252,10 +250,6 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1, options
       }
       ctx.globalAlpha = 1;
       options.onFrame?.(canvas);
-      if (rate <= 0 && !rockets.length && !sparks.length) {
-        finished = true;
-        running = false;
-      }
 
       if (running) raf = requestAnimationFrame(frame);
     };
@@ -264,7 +258,7 @@ export function startFireworks(canvas: HTMLCanvasElement, intensity = 1, options
       if (document.hidden) {
         running = false;
         cancelAnimationFrame(raf);
-      } else if (!running && !finished) {
+      } else if (!running) {
         running = true;
         last = performance.now();
         raf = requestAnimationFrame(frame);

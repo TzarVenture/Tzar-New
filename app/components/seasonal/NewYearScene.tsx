@@ -104,9 +104,9 @@ export default function NewYearScene({ phase, leaving, now, onClose }: NewYearSc
         burstRef.current = burst;
         if (phase !== "happy") return;
         const { innerWidth: w, innerHeight: h } = window;
-        burst(w * 0.5, h * 0.2);
-        burst(w * 0.2, h * 0.3);
-        burst(w * 0.8, h * 0.26);
+        // Clear of the words: beside them on wide screens, above and below on narrow ones
+        const spots = w < 768 ? [[0.5, 0.07], [0.2, 0.52], [0.8, 0.48]] : [[0.5, 0.2], [0.2, 0.3], [0.8, 0.26]];
+        spots.forEach(([x, y]) => burst(w * x, h * y));
       },
       onFrame: (canvas) => {
         if (!mirror || !water) return;

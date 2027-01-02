@@ -169,6 +169,7 @@ export const TechFooter: React.FC = () => {
                   </h4>
                   <ul className="space-y-2.5 sm:space-y-3 text-xs text-white/70 font-medium">
                     <li><Link href="/website-development-services" className="hover:text-[#FFAE00] transition-colors">Web &amp; App Engineering</Link></li>
+                    <li><Link href="/development-services" className="hover:text-[#FFAE00] transition-colors">App, CRM &amp; ERP Development</Link></li>
                     <li><Link href="/search-engine-optimization-services" className="hover:text-[#FFAE00] transition-colors">SEO Domination</Link></li>
                     <li>
                       <Link href={SEO_AUDIT_HREF} className="inline-flex items-center gap-1.5 font-bold text-[#FFAE00] hover:text-white transition-colors">

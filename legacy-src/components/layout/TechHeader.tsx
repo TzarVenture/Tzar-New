@@ -24,6 +24,7 @@ const NAV_ITEMS = [
     href: '/services',
     children: [
       { name: 'Website Development', href: '/website-development-services' },
+      { name: 'App, CRM & ERP Development', href: '/development-services' },
       { name: 'SEO Domination', href: '/search-engine-optimization-services' },
       { name: 'Free SEO Audit', href: '/search-engine-optimization-services#free-audit' },
       { name: 'Graphic Designing', href: '/graphic-designing' },

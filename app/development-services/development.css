@@ -1,0 +1,31 @@
+/* Development landing page only: every rule needs an attribute this page sets. */
+
+/* The floating contact button sits where the form's send button is. */
+html[data-dev-form-visible] div:has(> #contact-widget-panel) {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  /* Phones and tablets get the bottom bar instead, which has call and WhatsApp. */
+  html[data-dev-landing] div:has(> #contact-widget-panel) {
+    display: none;
+  }
+  /* Room for the bar under the footer. */
+  html[data-dev-landing] body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    background-color: #061309;
+  }
+}
+
+.dev-bar {
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 240ms;
+}
+.dev-bar[data-hidden="true"] {
+  transform: translateY(110%);
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dev-bar {
+    transition: none;
+  }
+}

@@ -11,6 +11,7 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Headset,
 } from 'lucide-react';
 import { ConsistentCTA } from '@/app/components/ui/ConsistentCTA';
 import { FaqSection } from '@/legacy-src/components/ui/FaqSection';
@@ -29,19 +30,22 @@ import { CardIllustration, IndustryArt, type IllustrationName, type IndustryName
 ────────────────────────────────────────────────────────────────────────── */
 
 // 1. Transparent Pricing Packages (from webpacksdata.js)
-interface PricingPackage {
+export interface PricingPackage {
   id: string;
   name: string;
   fit: string;
   isPopular?: boolean;
-  timeline: string;
-  price: string;
+  timeline?: string;
+  /** null until a price is agreed: the card says "Get a quote" instead. */
+  price: string | null;
+  /** The price is a minimum: shows "Starting at" above it. */
+  startingPrice?: boolean;
   mark: string;
   primaryFeatures: string[];
   additionalFeatures: string[];
 }
 
-const PRICING_PACKAGES: PricingPackage[] = [
+export const PRICING_PACKAGES: PricingPackage[] = [
   {
     id: 'wordpress',
     name: 'WordPress & WooCommerce',
@@ -236,7 +240,7 @@ const STACK_ROWS: string[][] = [
 ];
 
 // 8. Plain-English FAQs (from faqdevdata.js)
-const FAQS = [
+export const FAQS = [
   {
     id: 1,
     question: 'Shopify, WordPress or Next.js: which should I pick?',
@@ -296,7 +300,14 @@ const PLAN_TONES: Record<string, { head: string; back: string; ink: string; sub:
   wordpress: { head: "#244A2C", back: "#1A3820", ink: "#FFFFFF", sub: "#B6F8DD", accent: "#B6F8DD", body: "#0C1F12" },
   nextjs: { head: "#FFAE00", back: "#D99200", ink: "#0E2015", sub: "#3B2A00", accent: "#FFAE00", body: "#0E2015" },
   shopify: { head: "#B6F8DD", back: "#8ED9BA", ink: "#0E2015", sub: "#1D4224", accent: "#B6F8DD", body: "#0C1F12" },
+  // Development landing page only
+  app: { head: "#EFE8E0", back: "#CFC6BA", ink: "#0E2015", sub: "#3D4A40", accent: "#EFE8E0", body: "#0C1F12" },
+  crm: { head: "#B6F8DD", back: "#8ED9BA", ink: "#0E2015", sub: "#1D4224", accent: "#B6F8DD", body: "#0C1F12" },
+  erp: { head: "#244A2C", back: "#1A3820", ink: "#FFFFFF", sub: "#B6F8DD", accent: "#B6F8DD", body: "#0C1F12" },
 };
+
+/** The support line in a package's list, shown as a gold strip when highlighted. */
+const SUPPORT_FEATURE = '1 year of free support';
 
 /** Counts a price like "₹79,999" up from zero the first time it scrolls into view. */
 function CountUpPrice({ value, className = '' }: { value: string; className?: string }) {
@@ -365,7 +376,32 @@ function PhoneSlide({ slide }: { slide: MockupSlide }) {
   );
 }
 
-export const WebsiteDevelopmentPage: React.FC = () => {
+/** Options for pages built on this one. Without any, this is the website development page. */
+export interface WebsiteDevelopmentPageProps {
+  /** Replaces the "What we build" section. */
+  buildSection?: React.ReactNode;
+  /** Replaces the hero form. The form then comes before the hero picture on phones and tablets. */
+  heroForm?: React.ReactNode;
+  packages?: PricingPackage[];
+  pricingLead?: string;
+  /** Shows "1 year free support" as a gold strip on every package. */
+  highlightSupport?: boolean;
+  /** Called instead of only scrolling to the form when a package is picked. */
+  onChoosePackage?: (id: string) => void;
+  faqs?: typeof FAQS;
+  ctaHref?: string;
+}
+
+export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
+  buildSection,
+  heroForm,
+  packages = PRICING_PACKAGES,
+  pricingLead = 'One fixed fee, with payments, shipping and a year of support included.',
+  highlightSupport = false,
+  onChoosePackage,
+  faqs = FAQS,
+  ctaHref = '/contact',
+}) => {
   const [expandedPackages, setExpandedPackages] = useState<Record<string, boolean>>({});
 
   const togglePackageExpand = (id: string) => {
@@ -430,7 +466,16 @@ export const WebsiteDevelopmentPage: React.FC = () => {
               </p>
 
               <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a href="#packages-pricing" className="h-12 px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary">
+                {heroForm && (
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('Contactform')}
+                    className="lg:hidden h-12 px-4 sm:px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-primary"
+                  >
+                    Get a quote <ArrowDown className="w-4 h-4" />
+                  </button>
+                )}
+                <a href="#packages-pricing" className={`h-12 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn ${heroForm ? 'px-4 sm:px-6 tz-btn-ghost' : 'px-6 tz-btn-primary'}`}>
                   See packages <ArrowDown className="w-4 h-4" />
                 </a>
                 <a href={tel} className="h-12 px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
@@ -447,13 +492,13 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                 ))}
               </ul>
 
-              <div className="mt-8 w-full max-w-115 sm:max-w-135 lg:max-w-140">
+              <div className={`mt-8 w-full max-w-115 sm:max-w-135 lg:max-w-140 ${heroForm ? 'hidden lg:block' : ''}`}>
                 <Image
                   src="/assets/images/webdev.webp"
                   alt="Custom Website Development & Engineering"
                   width={1536}
                   height={1024}
-                  priority
+                  priority={!heroForm}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
                   className="w-full h-auto object-contain drop-shadow-2xl"
                 />
@@ -461,9 +506,9 @@ export const WebsiteDevelopmentPage: React.FC = () => {
             </div>
 
             {/* ── Right Column: Lead Consultation Form ── */}
-            <div id="Contactform" className="lg:col-span-5 flex justify-center items-center w-full mt-4 lg:mt-0">
-              <div className="w-full max-w-md">
-                <LeadCaptureForm
+            <div id="Contactform" className={`lg:col-span-5 flex justify-center items-center w-full mt-4 lg:mt-0 ${heroForm ? 'scroll-mt-28' : ''}`}>
+              <div className={`w-full ${heroForm ? 'max-w-xl lg:max-w-md' : 'max-w-md'}`}>
+                {heroForm ?? <LeadCaptureForm
                   title="Web Project Consultation"
                   titleColor="#FFAE00"
                   bgColor="#0E2015"
@@ -473,16 +518,28 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                   defaultService="Shopify E-Commerce Store"
                   serviceOptions={WEB_FORM_SERVICES}
                   noBorder={true}
-                />
+                />}
               </div>
             </div>
+
+            {heroForm && (
+              <div className="lg:hidden w-full max-w-115 sm:max-w-135 mx-auto">
+                <Image
+                  src="/assets/images/webdev.webp"
+                  alt="Custom Website Development & Engineering"
+                  width={1536}
+                  height={1024}
+                  className="w-full h-auto object-contain drop-shadow-2xl"
+                />
+              </div>
+            )}
 
           </div>
         </div>
       </WaveHero>
 
       {/* ── What we build ── */}
-      <section className="py-16 sm:py-20 lg:py-24">
+      {buildSection ?? <section className="py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 sm:mb-14">
             <h2 className={`${H2} max-w-xl`}>What we build</h2>
@@ -505,7 +562,7 @@ export const WebsiteDevelopmentPage: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── Recent websites (from the portfolio) ── */}
       <section className="py-16 sm:py-20 lg:py-24">
@@ -561,7 +618,7 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                 <div className="flex items-end justify-between gap-2 px-1 pt-3 pb-1">
                   <div className="min-w-0">
                     <h3 className="font-montserrat font-black text-sm sm:text-base leading-tight truncate">{store.title}</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-white/65 truncate">{store.category}</p>
+                    <p className={`mt-1 text-xs sm:text-sm text-white/65 ${heroForm ? 'leading-snug' : 'truncate'}`}>{store.category}</p>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-[#FFAE00] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
@@ -662,16 +719,19 @@ export const WebsiteDevelopmentPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 sm:mb-16">
             <h2 className={`${H2} max-w-xl`}>Packages and pricing</h2>
-            <p className={LEAD}>One fixed fee, with payments, shipping and a year of support included.</p>
+            <p className={LEAD}>{pricingLead}</p>
           </div>
 
           {/* items-start: opening one card never stretches the others */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-start max-w-md md:max-w-none mx-auto">
-            {PRICING_PACKAGES.map((pkg) => {
+            {packages.map((pkg, i) => {
               const isExpanded = !!expandedPackages[pkg.id];
               const lead = !!pkg.isPopular;
               const tone = PLAN_TONES[pkg.id] ?? PLAN_TONES.wordpress;
               const total = pkg.primaryFeatures.length + pkg.additionalFeatures.length;
+              const showSupport = highlightSupport && pkg.primaryFeatures.includes(SUPPORT_FEATURE);
+              // Two columns on tablets: the last card fills the row when it would sit alone.
+              const fillRow = !lead && packages.length % 2 === 0 && i === packages.length - 1;
               const Tick = () => (
                 <span className="mt-px w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: tone.accent, color: '#0E2015' }}>
                   <Check className="w-3 h-3" strokeWidth={3.5} />
@@ -683,7 +743,7 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                   className={`relative flex flex-col rounded-[28px] overflow-hidden border transition-colors duration-300 ${
                     lead
                       ? 'border-[#FFAE00] order-first md:col-span-2 lg:col-span-1 lg:order-none lg:-mt-6'
-                      : 'border-[#244A2C] hover:border-[#3A5A40]'
+                      : `border-[#244A2C] hover:border-[#3A5A40] ${fillRow ? 'md:col-span-2 lg:col-span-1' : ''}`
                   }`}
                   style={{ backgroundColor: tone.body }}
                 >
@@ -697,13 +757,20 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                     <h3 className="font-montserrat font-black text-xl sm:text-2xl leading-tight">{pkg.name}</h3>
                     <p className="mt-1.5 text-sm font-medium" style={{ color: tone.sub }}>{pkg.fit}</p>
 
-                    <CountUpPrice
-                      value={pkg.price}
-                      className={`mt-6 block font-montserrat font-black tracking-tight leading-none ${lead ? 'text-5xl sm:text-6xl' : 'text-5xl'}`}
-                    />
+                    {pkg.startingPrice && pkg.price && <p className="mt-5 -mb-4 text-sm font-semibold">Starting at</p>}
+                    {pkg.price ? (
+                      <CountUpPrice
+                        value={pkg.price}
+                        className={`mt-6 block font-montserrat font-black tracking-tight leading-none ${lead ? 'text-5xl sm:text-6xl' : pkg.startingPrice ? 'text-[2.75rem] lg:text-4xl xl:text-5xl' : 'text-5xl'}`}
+                      />
+                    ) : (
+                      <p className="mt-6 font-montserrat font-black tracking-tight leading-none text-4xl min-h-12 flex items-center">Get a quote</p>
+                    )}
                     <p className="mt-3 text-sm font-semibold">
-                      One-time fee, plus GST
-                      <span className="block font-medium" style={{ color: tone.sub }}>Live in {pkg.timeline}</span>
+                      {pkg.price ? 'One-time fee, plus GST' : 'Priced to what you need'}
+                      {(pkg.timeline || pkg.startingPrice || !pkg.price) && (
+                        <span className="block font-medium" style={{ color: tone.sub }}>{pkg.timeline ? `Live in ${pkg.timeline}` : 'Fixed price once we know the scope'}</span>
+                      )}
                     </p>
 
                     {/* Two-layer wave into the body */}
@@ -721,8 +788,14 @@ export const WebsiteDevelopmentPage: React.FC = () => {
 
                   {/* Body */}
                   <div className="flex flex-col px-7 sm:px-8 pt-4 pb-8">
+                    {showSupport && (
+                      <p className="mb-5 flex items-center gap-2.5 rounded-lg bg-[#FFAE00] px-3.5 py-2.5 font-montserrat font-black text-base text-[#0E2015]">
+                        <Headset className="w-5 h-5 shrink-0" strokeWidth={2.4} aria-hidden="true" />
+                        1 year free support
+                      </p>
+                    )}
                     <ul className="space-y-3.5 text-sm">
-                      {pkg.primaryFeatures.map((f) => (
+                      {pkg.primaryFeatures.filter((f) => !(showSupport && f === SUPPORT_FEATURE)).map((f) => (
                         <li key={f} className="flex items-start gap-3 leading-snug">
                           <Tick />
                           <span className="text-white/90">{f}</span>
@@ -730,7 +803,7 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                       ))}
                     </ul>
 
-                    <div
+                    {pkg.additionalFeatures.length > 0 && <><div
                       id={`more-${pkg.id}`}
                       className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                     >
@@ -751,21 +824,21 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                       onClick={() => togglePackageExpand(pkg.id)}
                       aria-expanded={isExpanded}
                       aria-controls={`more-${pkg.id}`}
-                      className="mt-5 self-start inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline cursor-pointer"
+                      className={`${heroForm ? 'mt-2 py-3' : 'mt-5'} self-start inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline cursor-pointer`}
                       style={{ color: tone.accent }}
                     >
                       {isExpanded ? 'Show less' : `See all ${total} inclusions`}
                       <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
-                    </button>
+                    </button></>}
 
                     <button
                       type="button"
-                      onClick={() => scrollToSection('Contactform')}
+                      onClick={() => (onChoosePackage ? onChoosePackage(pkg.id) : scrollToSection('Contactform'))}
                       className={`mt-8 h-12 w-full rounded-full text-sm font-bold font-montserrat inline-flex items-center justify-center gap-2 tz-btn ${lead ? 'tz-btn-primary' : 'tz-btn-ghost'}`}
                     >
-                      Start with this plan <ArrowRight className="w-4 h-4" />
+                      {pkg.price && !pkg.startingPrice ? 'Start with this plan' : 'Get a quote'} <ArrowRight className="w-4 h-4" />
                     </button>
-                    <a href={tel} className="mt-3 text-center text-sm text-white/65 hover:text-white hover:underline underline-offset-4">
+                    <a href={tel} className={`${heroForm ? 'mt-1 py-3' : 'mt-3'} text-center text-sm text-white/65 hover:text-white hover:underline underline-offset-4`}>
                       or call {COMPANY.phone}
                     </a>
                   </div>
@@ -797,13 +870,13 @@ export const WebsiteDevelopmentPage: React.FC = () => {
         </div>
       </section>
 
-      <FaqSection faqs={FAQS} summary="Platforms, timing, ownership and support." topic="web" />
+      <FaqSection faqs={faqs} summary="Platforms, timing, ownership and support." topic="web" />
 
       <ConsistentCTA
         title="Ready to build your website?"
         description="Tell us what you sell. We'll come back with a plan and a fixed price."
         primaryText="Get a proposal"
-        primaryHref="/contact"
+        primaryHref={ctaHref}
         secondaryText="See our work"
         secondaryHref="/portfolio"
       />

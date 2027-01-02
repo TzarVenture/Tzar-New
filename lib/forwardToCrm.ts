@@ -13,9 +13,26 @@ export interface CrmPayload {
   message?: string;
   requirmentmsg?: string;
   tzarData?: Record<string, unknown>;
+  /** Only sent when given. */
+  pincode?: string;
+  /** Campaign details, stored by the CRM next to the lead. Only sent when given. */
+  metadata?: {
+    utmSource?: string;
+    utmMedium?: string;
+    utmCampaign?: string;
+    landingPageUrl?: string;
+  };
 }
 
 export async function forwardToCrm(payload: CrmPayload) {
+  return (await deliverToCrm(payload)).result;
+}
+
+/** Same as forwardToCrm, but also says whether the CRM accepted the lead. */
+export async function deliverToCrm(
+  payload: CrmPayload,
+  timeoutMs?: number
+): Promise<{ ok: boolean; result: any }> {
   try {
     const crmUrl =
       process.env.CENTRAL_CRM_INGEST_URL ||
@@ -57,6 +74,8 @@ export async function forwardToCrm(payload: CrmPayload) {
       interestedServices,
       requirementsMessage,
       tzarData: payload.tzarData || {},
+      ...(payload.pincode ? { pincode: payload.pincode } : {}),
+      ...(payload.metadata ? { metadata: payload.metadata } : {}),
     };
 
     console.log(
@@ -70,6 +89,7 @@ export async function forwardToCrm(payload: CrmPayload) {
         "x-tzar-api-key": apiKey,
       },
       body: JSON.stringify(bodyData),
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
     });
 
     if (!response.ok) {
@@ -81,9 +101,9 @@ export async function forwardToCrm(payload: CrmPayload) {
     }
 
     const result = await response.json().catch(() => ({}));
-    return result;
+    return { ok: response.ok, result };
   } catch (crmErr: any) {
     console.error("Central CRM Ingestion Error:", crmErr?.message || crmErr);
-    return null;
+    return { ok: false, result: null };
   }
 }

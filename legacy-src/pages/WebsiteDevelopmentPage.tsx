@@ -382,8 +382,8 @@ export interface WebsiteDevelopmentPageProps {
   buildSection?: React.ReactNode;
   /** Replaces the hero form. The form then comes before the hero picture on phones and tablets. */
   heroForm?: React.ReactNode;
-  /** A short heading and line; also leaves only the packages button and the picture. */
-  heroText?: { title: string; line: string };
+  /** A short heading and line; also leaves only a small breadcrumb, the packages button and the picture. */
+  heroText?: { crumb: string; title: string; line: string };
   packages?: PricingPackage[];
   pricingLead?: string;
   /** Shows "1 year free support" as a gold strip on every package. */
@@ -453,13 +453,13 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
 
             {/* ── Left Column: heading, actions, platforms, art ── */}
             <div className="lg:col-span-7 w-full flex flex-col items-center lg:items-start text-center lg:text-left">
-              {!heroText && <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm font-mono tracking-wider mb-6 text-[#FFAE00] uppercase">
+              <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[#FFAE00] ${heroText ? 'text-xs mb-3' : 'text-xs sm:text-sm font-mono tracking-wider mb-6 uppercase'}`}>
                 <Link href="/" className="hover:underline opacity-80 hover:opacity-100">Home</Link>
                 <span className="opacity-40">/</span>
                 <Link href="/services" className="hover:underline opacity-80 hover:opacity-100">Services</Link>
                 <span className="opacity-40">/</span>
-                <span className="text-white font-bold">Website development</span>
-              </nav>}
+                <span className={`text-white ${heroText ? '' : 'font-bold'}`}>{heroText?.crumb ?? 'Website development'}</span>
+              </nav>
 
               <h1 className={`font-montserrat font-black text-4xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.05] max-w-3xl ${heroText ? 'text-balance' : ''}`}>
                 {heroText?.title ?? 'Website development that grows your business.'}

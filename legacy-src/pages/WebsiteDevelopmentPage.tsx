@@ -382,6 +382,8 @@ export interface WebsiteDevelopmentPageProps {
   buildSection?: React.ReactNode;
   /** Replaces the hero form. The form then comes before the hero picture on phones and tablets. */
   heroForm?: React.ReactNode;
+  /** A short heading and line; also leaves only the packages button and the picture. */
+  heroText?: { title: string; line: string };
   packages?: PricingPackage[];
   pricingLead?: string;
   /** Shows "1 year free support" as a gold strip on every package. */
@@ -395,6 +397,7 @@ export interface WebsiteDevelopmentPageProps {
 export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
   buildSection,
   heroForm,
+  heroText,
   packages = PRICING_PACKAGES,
   pricingLead = 'One fixed fee, with payments, shipping and a year of support included.',
   highlightSupport = false,
@@ -450,23 +453,23 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
 
             {/* ── Left Column: heading, actions, platforms, art ── */}
             <div className="lg:col-span-7 w-full flex flex-col items-center lg:items-start text-center lg:text-left">
-              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm font-mono tracking-wider mb-6 text-[#FFAE00] uppercase">
+              {!heroText && <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm font-mono tracking-wider mb-6 text-[#FFAE00] uppercase">
                 <Link href="/" className="hover:underline opacity-80 hover:opacity-100">Home</Link>
                 <span className="opacity-40">/</span>
                 <Link href="/services" className="hover:underline opacity-80 hover:opacity-100">Services</Link>
                 <span className="opacity-40">/</span>
                 <span className="text-white font-bold">Website development</span>
-              </nav>
+              </nav>}
 
-              <h1 className="font-montserrat font-black text-4xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.05] max-w-3xl">
-                Website development that grows your business.
+              <h1 className={`font-montserrat font-black text-4xl sm:text-5xl lg:text-[3.25rem] text-white tracking-tight leading-[1.05] max-w-3xl ${heroText ? 'text-balance' : ''}`}>
+                {heroText?.title ?? 'Website development that grows your business.'}
               </h1>
-              <p className="mt-4 text-base sm:text-lg text-[#B6F8DD] leading-relaxed max-w-xl">
-                Shopify, WordPress and custom Next.js sites. Live in weeks, with a year of support.
+              <p className={`mt-4 text-base sm:text-lg text-[#B6F8DD] leading-relaxed max-w-xl ${heroText ? 'text-balance' : ''}`}>
+                {heroText?.line ?? 'Shopify, WordPress and custom Next.js sites. Live in weeks, with a year of support.'}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                {heroForm && (
+                {heroForm && !heroText && (
                   <button
                     type="button"
                     onClick={() => scrollToSection('Contactform')}
@@ -478,19 +481,19 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                 <a href="#packages-pricing" className={`h-12 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn ${heroForm ? 'px-4 sm:px-6 tz-btn-ghost' : 'px-6 tz-btn-primary'}`}>
                   See packages <ArrowDown className="w-4 h-4" />
                 </a>
-                <a href={tel} className="h-12 px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
+                {!heroText && <a href={tel} className="h-12 px-6 rounded-xl text-sm font-bold font-montserrat inline-flex items-center gap-2 tz-btn tz-btn-ghost">
                   <Phone className="w-4 h-4" /> Call {COMPANY.phone}
-                </a>
+                </a>}
               </div>
 
-              <ul className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3" aria-label="Platforms we build on">
+              {!heroText && <ul className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3" aria-label="Platforms we build on">
                 {['Next.js', 'React', 'Node.js', 'WordPress', 'Shopify'].map((name) => (
                   <li key={name} className="flex items-center gap-2 text-white/80">
                     <TechMark name={name} className="w-5 h-5" />
                     <span className="text-sm font-semibold">{name}</span>
                   </li>
                 ))}
-              </ul>
+              </ul>}
 
               <div className={`mt-8 w-full max-w-115 sm:max-w-135 lg:max-w-140 ${heroForm ? 'hidden lg:block' : ''}`}>
                 <Image

@@ -92,6 +92,7 @@ export function DevelopmentLanding() {
       <WebsiteDevelopmentPage
         buildSection={<ServiceCards onEnquire={enquireAbout} />}
         heroForm={<DevelopmentLeadForm service={service} onServiceChange={setService} />}
+        heroText={{ title: "Websites, apps, CRM and ERP.", line: "Built around your business, with 1 year of free support." }}
         packages={PACKAGES}
         pricingLead="One fixed fee with a year of free support. App, CRM and ERP prices are starting prices."
         highlightSupport

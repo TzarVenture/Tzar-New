@@ -181,7 +181,7 @@ export function DevelopmentLeadForm({ service, onServiceChange }: { service: str
 
   return (
     <div className="relative w-full rounded-2xl border border-white/12 bg-[#0E2015] text-white text-left shadow-xl p-4 sm:p-6">
-      <h2 className="font-montserrat font-black text-xl tracking-tight leading-snug mb-4">Web Project Consultation</h2>
+      <h2 className="font-montserrat font-black text-xl tracking-tight leading-snug mb-4">Get a quote</h2>
 
       {status === "sent" ? (
         <div className="py-8 text-center">

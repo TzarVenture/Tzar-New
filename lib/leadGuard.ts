@@ -1,14 +1,15 @@
-import { createHmac, randomBytes, timingSafeEqual } from "crypto";
+import { createHmac, timingSafeEqual } from "crypto";
 
 /* Signals that an enquiry may be fake. A signal never deletes a lead: it is
    saved with the reason next to it, so a person can decide. */
 
-// Signed with a server-only value that already exists, so there is nothing new to set up.
+// Every server must share the same value, or real visitors would fail the check.
+// The last fallback is not secret, so set LEAD_FORM_SECRET on the live site.
 const SECRET =
   process.env.LEAD_FORM_SECRET ||
   process.env.MONGODB_URL ||
   process.env.TZAR_INGEST_API_KEY ||
-  randomBytes(32).toString("hex");
+  "tzar-development-form";
 
 const sign = (value: string) => createHmac("sha256", SECRET).update(`lead-form:${value}`).digest("hex");
 

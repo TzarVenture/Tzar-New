@@ -8,7 +8,7 @@ const url = "https://www.tzar.co/development-services";
 export const metadata: Metadata = {
   title,
   description,
-  // For ads only: it overlaps with /website-development-services, which is the page Google should show.
+  // Hidden from Google: it overlaps with /website-development-services, which is the page Google should show.
   robots: { index: false, follow: true },
   alternates: { canonical: url },
   openGraph: {
